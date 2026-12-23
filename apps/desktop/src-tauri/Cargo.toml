@@ -1,6 +1,6 @@
 [package]
 name = "biovia-desktop"
-version = "0.1.0"
+version = "1.0.0"
 description = "Biovia desktop shell"
 authors = ["Amin"]
 edition = "2021"

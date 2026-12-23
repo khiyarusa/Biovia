@@ -951,5 +951,16 @@
   "perf.tier": "Tier",
   "settings.highContrast": "High contrast",
   "settings.largeText": "Larger text",
-  "settings.colorblindSafe": "Colorblind-safe palette"
+  "settings.colorblindSafe": "Colorblind-safe palette",
+  "library.help": "Help",
+  "help.title": "Help and user guide",
+  "help.intro": "Short guide, FAQ, troubleshooting and release notes for Biovia.",
+  "help.localOnly": "Works offline on this device",
+  "help.guide": "User guide",
+  "help.faq": "FAQ",
+  "help.troubleshooting": "Troubleshooting",
+  "help.releaseNotes": "Release notes",
+  "help.verified": "Verified in this release",
+  "help.simplified": "Simplified or illustrative",
+  "help.limits": "Known limits"
 }

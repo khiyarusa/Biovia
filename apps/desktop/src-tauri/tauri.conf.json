@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Biovia",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "identifier": "app.biovia.lab",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -18,11 +18,25 @@
         "resizable": true
       }
     ],
-    "security": { "csp": null }
+    "security": {
+      "csp": null
+    }
   },
   "bundle": {
     "active": true,
-    "targets": "all",
-    "icon": ["icons/icon.png"]
+    "targets": ["nsis", "msi", "dmg", "appimage", "deb"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/512x512.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ],
+    "publisher": "Amin",
+    "copyright": "© 2026 Amin",
+    "category": "Education",
+    "shortDescription": "Playful, honest biology lab from body to DNA",
+    "longDescription": "Biovia is a local-first, bilingual Persian/English biology lab with a continuous zoom from the human body to DNA, with sourced content, honesty labels, missions, quizzes, flashcards, evolution, microbiology, plant labs and a free scene lab."
   }
 }

@@ -951,5 +951,16 @@
   "perf.tier": "سطح",
   "settings.highContrast": "کنتراست بالا",
   "settings.largeText": "متن بزرگ‌تر",
-  "settings.colorblindSafe": "پالت مناسب کوررنگی"
+  "settings.colorblindSafe": "پالت مناسب کوررنگی",
+  "library.help": "راهنما",
+  "help.title": "راهنما و راهنمای کاربر",
+  "help.intro": "راهنمای کوتاه، پرسش‌های پرتکرار، عیب‌یابی و یادداشت انتشار برای بیوویا.",
+  "help.localOnly": "روی این دستگاه و آفلاین کار می‌کند",
+  "help.guide": "راهنمای کاربر",
+  "help.faq": "پرسش‌های پرتکرار",
+  "help.troubleshooting": "عیب‌یابی",
+  "help.releaseNotes": "یادداشت انتشار",
+  "help.verified": "تأییدشده در این نسخه",
+  "help.simplified": "ساده‌شده یا تصویری",
+  "help.limits": "محدودیت‌های شناخته‌شده"
 }

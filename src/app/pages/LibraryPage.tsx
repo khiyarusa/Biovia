@@ -8,9 +8,10 @@ import { FreeLab } from '@/features/freelab/FreeLab';
 import { Gallery } from '@/features/freelab/Gallery';
 import { CreatorCorner } from '@/features/freelab/CreatorCorner';
 import { GlossaryView } from '@/features/search/GlossaryView';
+import { HelpView } from '@/features/help/HelpView';
 
 type LibraryView =
-  'quizzes' | 'flashcards' | 'glossary' | 'lab' | 'gallery' | 'creator' | 'settings';
+  'quizzes' | 'flashcards' | 'glossary' | 'lab' | 'gallery' | 'creator' | 'help' | 'settings';
 
 export function LibraryPage({ standaloneSettings = false }: { standaloneSettings?: boolean }) {
   const { t } = useI18n();
@@ -63,6 +64,13 @@ export function LibraryPage({ standaloneSettings = false }: { standaloneSettings
             {t('library.creator')}
           </Button>
           <Button
+            variant={view === 'help' ? 'primary' : 'default'}
+            aria-pressed={view === 'help'}
+            onClick={() => setView('help')}
+          >
+            {t('library.help')}
+          </Button>
+          <Button
             variant={view === 'settings' ? 'primary' : 'default'}
             aria-pressed={view === 'settings'}
             onClick={() => setView('settings')}
@@ -76,6 +84,7 @@ export function LibraryPage({ standaloneSettings = false }: { standaloneSettings
         {view === 'lab' && <FreeLab />}
         {view === 'gallery' && <Gallery />}
         {view === 'creator' && <CreatorCorner />}
+        {view === 'help' && <HelpView />}
         {view === 'settings' && <SettingsPanel onClose={() => setView('quizzes')} />}
       </div>
     </main>

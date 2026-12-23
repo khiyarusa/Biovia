@@ -490,6 +490,36 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '38' || stage === '39') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(250);
+      await p.screenshot({ path: `${outDir}/first-run-fa.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Creator corner', exact: true }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/about-v1.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1100 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Help', exact: true }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/release-notes.png`, fullPage: true });
+      await ctx.close();
+    }
   } else if (stage === '36' || stage === '37') {
     const base = 'http://127.0.0.1:4173';
     {
