@@ -35,3 +35,12 @@ test('ecology lab renders in Persian RTL', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByTestId('ecology-lab')).toContainText('کتابخانهٔ گونه‌ها');
 });
+
+test('climate and biodiversity controls update results', async ({ page }) => {
+  await openEco(page);
+  await page.getByRole('tab', { name: 'Climate' }).click();
+  await page.getByRole('slider', { name: 'Rainfall' }).fill('5');
+  await expect(page.getByTestId('climate-result')).toContainText('Drought');
+  await page.getByRole('slider', { name: 'Share for Species D' }).fill('100');
+  await expect(page.getByTestId('biodiversity-result')).toContainText('Shannon');
+});

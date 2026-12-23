@@ -90,7 +90,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 18 — Physiology III: Digestion, Breathing, Immune & Endocrine (Part A — core build) — `docs/stages/stage-18.md`
 - [x] Stage 19 — Physiology III: Digestion, Breathing, Immune & Endocrine (Part B — complete, harden & prove) — `docs/stages/stage-19.md`
 - [x] Stage 20 — Ecology Simulator: Food Webs, Populations & Climate (Part A — core build) — `docs/stages/stage-20.md`
-- [ ] Stage 21 — Ecology Simulator: Food Webs, Populations & Climate (Part B — complete, harden & prove) — `docs/stages/stage-21.md`
+- [x] Stage 21 — Ecology Simulator: Food Webs, Populations & Climate (Part B — complete, harden & prove) — `docs/stages/stage-21.md`
 - [ ] Stage 22 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part A — core build) — `docs/stages/stage-22.md`
 - [ ] Stage 23 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part B — complete, harden & prove) — `docs/stages/stage-23.md`
 - [ ] Stage 24 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part A — core build) — `docs/stages/stage-24.md`
@@ -302,6 +302,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 18 | `docs/stage-reports/stage-18.md`, `docs/screenshots/stage-18/` | SVG/DOM | Enzyme pH/temp toy, breathing CO2 feedback, immune timeline + antibody match, vaccine explainer; 110 unit + 6 physiology E2E pass |
 | 2026-12-23 | 19 | `docs/stage-reports/stage-19.md`, `docs/screenshots/stage-19/` | SVG/DOM | Glucose-insulin loop, thyroid feedback, homeostasis dashboard; 112 unit + 7 physiology E2E pass |
 | 2026-12-23 | 20 | `docs/stage-reports/stage-20.md`, `docs/screenshots/stage-20/` | SVG/DOM | Species library, food-web validation, 10% pyramid, logistic + predator-prey sims; 116 unit + 2 ecology E2E pass |
+| 2026-12-23 | 21 | `docs/stage-reports/stage-21.md`, `docs/screenshots/stage-21/` | SVG/DOM | Climate controls, drought/flood flags, Shannon diversity + ecosystem health; 117 unit + 3 ecology E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -323,6 +324,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 18 | `docs/stage-reports/stage-18.md`, `docs/screenshots/stage-18/` | SVG/DOM | Enzyme pH/temp toy, breathing CO2 feedback, immune timeline + antibody match, vaccine explainer; 110 unit + 6 physiology E2E pass |
 | 2026-12-23 | 19 | `docs/stage-reports/stage-19.md`, `docs/screenshots/stage-19/` | SVG/DOM | Glucose-insulin loop, thyroid feedback, homeostasis dashboard; 112 unit + 7 physiology E2E pass |
 | 2026-12-23 | 20 | `docs/stage-reports/stage-20.md`, `docs/screenshots/stage-20/` | SVG/DOM | Species library, food-web validation, 10% pyramid, logistic + predator-prey sims; 116 unit + 2 ecology E2E pass |
+| 2026-12-23 | 21 | `docs/stage-reports/stage-21.md`, `docs/screenshots/stage-21/` | SVG/DOM | Climate controls, drought/flood flags, Shannon diversity + ecosystem health; 117 unit + 3 ecology E2E pass |
 
 ## Decision summary
 

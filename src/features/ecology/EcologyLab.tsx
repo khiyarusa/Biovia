@@ -11,7 +11,7 @@ import {
   validateFoodWeb,
 } from '@/sim/ecology';
 
-type EcoTab = 'species' | 'web' | 'populations';
+type EcoTab = 'species' | 'web' | 'populations' | 'climate';
 
 export function EcologyLab() {
   const { t, locale } = useI18n();
@@ -26,6 +26,10 @@ export function EcologyLab() {
     { prey: 40, predator: 8 },
   ]);
   const [note, setNote] = useState('');
+  const [temperature, setTemperature] = useState(22);
+  const [rainfall, setRainfall] = useState(55);
+  const [co2, setCo2] = useState(420);
+  const [shares, setShares] = useState([40, 30, 20, 10]);
   const webCheck = useMemo(
     () =>
       validateFoodWeb(
@@ -35,6 +39,11 @@ export function EcologyLab() {
     [web],
   );
   const pyramid = energyPyramid(1000, 4);
+  const climate = simulateClimate({ temperature, rainfall, co2 });
+  const diversity = shannonIndex(shares);
+  const health = ecosystemHealth(climate.producerGrowth, diversity);
+  const updateShare = (idx: number, val: number) =>
+    setShares(shares.map((s, i) => (i === idx ? val : s)));
 
   const stepPop = () => {
     let p = pop;
@@ -264,6 +273,72 @@ export function EcologyLab() {
               <p className="badge" data-testid="pp-result">
                 {t('eco.pop.prey')}: {pp.prey} · {t('eco.pop.predator')}: {pp.predator}{' '}
                 {note && `· ${t('eco.pop.invasiveNote')}`}
+              </p>
+            </Panel>
+          </div>
+        )}
+        {tab === 'climate' && (
+          <div className="stack">
+            <Panel title={t('climate.title')}>
+              <p>{t('climate.hint')}</p>
+              <Slider
+                label={t('climate.temp')}
+                value={temperature}
+                min={-10}
+                max={50}
+                onChange={setTemperature}
+                valueText={`${temperature} °C`}
+              />
+              <Slider
+                label={t('climate.rain')}
+                value={rainfall}
+                min={0}
+                max={100}
+                onChange={setRainfall}
+                valueText={`${rainfall}%`}
+              />
+              <Slider
+                label={t('climate.co2')}
+                value={co2}
+                min={300}
+                max={1000}
+                step={10}
+                onChange={setCo2}
+                valueText={`${co2} ppm`}
+              />
+              <div className="row" data-testid="climate-result" aria-live="polite">
+                <span className="badge">
+                  {t('climate.growth')}: {climate.producerGrowth}%
+                </span>
+                <span className="badge">{t(climate.labelKey as Parameters<typeof t>[0])}</span>
+              </div>
+              <p style={{ fontSize: 'var(--text-small)', color: 'var(--color-muted)' }}>
+                {t('climate.note')}
+              </p>
+            </Panel>
+            <Panel title={t('bio.title')}>
+              <p>{t('bio.hint')}</p>
+              {['Species A', 'Species B', 'Species C', 'Species D'].map((name, i) => (
+                <Slider
+                  key={name}
+                  label={`${t('bio.share')} ${name}`}
+                  value={shares[i] ?? 0}
+                  min={0}
+                  max={100}
+                  onChange={(v) => updateShare(i, v)}
+                  valueText={`${shares[i]}%`}
+                />
+              ))}
+              <div className="row" data-testid="biodiversity-result" aria-live="polite">
+                <span className="badge">
+                  {t('bio.shannon')}: {diversity}
+                </span>
+                <span className="badge">
+                  {t('bio.health')}: {health}/100
+                </span>
+              </div>
+              <p style={{ fontSize: 'var(--text-small)', color: 'var(--color-muted)' }}>
+                {t('bio.note')}
               </p>
             </Panel>
           </div>

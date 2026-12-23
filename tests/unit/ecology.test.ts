@@ -33,3 +33,16 @@ describe('ecology sims', () => {
     expect(s.predator).toBeGreaterThanOrEqual(0);
   });
 });
+
+describe('climate and biodiversity', () => {
+  it('drought and flood flags follow rainfall extremes and growth responds to temperature', async () => {
+    const { simulateClimate, shannonIndex, ecosystemHealth } = await import('@/sim/ecology');
+    expect(simulateClimate({ temperature: 22, rainfall: 10, co2: 420 }).drought).toBe(true);
+    expect(simulateClimate({ temperature: 22, rainfall: 95, co2: 420 }).flood).toBe(true);
+    expect(
+      simulateClimate({ temperature: 22, rainfall: 55, co2: 420 }).producerGrowth,
+    ).toBeGreaterThan(simulateClimate({ temperature: 45, rainfall: 55, co2: 420 }).producerGrowth);
+    expect(shannonIndex([25, 25, 25, 25])).toBeGreaterThan(shannonIndex([97, 1, 1, 1]));
+    expect(ecosystemHealth(80, 1.4)).toBeGreaterThan(50);
+  });
+});

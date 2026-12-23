@@ -534,5 +534,22 @@
   "eco.pop.graphPP": "Predator-prey graph (green prey, red predator)",
   "eco.pop.prey": "Prey",
   "eco.pop.predator": "Predators",
-  "eco.pop.invasiveNote": "invasive event changed the balance"
+  "eco.pop.invasiveNote": "invasive event changed the balance",
+  "eco.tab.climate": "Climate",
+  "climate.title": "Climate controls",
+  "climate.hint": "Change temperature, rainfall and CO2 to see a toy producer-growth response. Very dry conditions trigger drought; very wet conditions trigger flood.",
+  "climate.temp": "Temperature",
+  "climate.rain": "Rainfall",
+  "climate.co2": "CO₂",
+  "climate.growth": "Producer growth index",
+  "climate.drought": "Drought event",
+  "climate.flood": "Flood event",
+  "climate.normal": "Normal conditions",
+  "climate.note": "Toy climate-response model for learning; not a climate forecast or policy tool.",
+  "bio.title": "Biodiversity and ecosystem health",
+  "bio.hint": "Set relative shares of four species. The Shannon index rises when species are more evenly balanced.",
+  "bio.share": "Share for",
+  "bio.shannon": "Shannon diversity H",
+  "bio.health": "Ecosystem health score",
+  "bio.note": "Shannon index and health score are simplified teaching metrics."
 }
