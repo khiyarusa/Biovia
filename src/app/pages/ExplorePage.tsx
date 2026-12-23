@@ -18,8 +18,11 @@ const PhysiologyLab = lazy(() =>
 const EcologyLab = lazy(() =>
   import('@/features/ecology/EcologyLab').then((m) => ({ default: m.EcologyLab })),
 );
+const EvolutionLab = lazy(() =>
+  import('@/features/evolution/EvolutionLab').then((m) => ({ default: m.EvolutionLab })),
+);
 
-type ExploreSection = 'body' | 'cell' | 'dna' | 'genetics' | 'physiology' | 'ecology';
+type ExploreSection = 'body' | 'cell' | 'dna' | 'genetics' | 'physiology' | 'ecology' | 'evolution';
 
 function initialSection(): ExploreSection {
   if (typeof window === 'undefined') return 'body';
@@ -28,6 +31,7 @@ function initialSection(): ExploreSection {
   if (window.location.hash.includes('/explore/genetics')) return 'genetics';
   if (window.location.hash.includes('/explore/physiology')) return 'physiology';
   if (window.location.hash.includes('/explore/ecology')) return 'ecology';
+  if (window.location.hash.includes('/explore/evolution')) return 'evolution';
   return 'body';
 }
 
@@ -38,6 +42,7 @@ const NAV: { id: ExploreSection; key: string }[] = [
   { id: 'genetics', key: 'explore.sectionGenetics' },
   { id: 'physiology', key: 'explore.sectionPhysiology' },
   { id: 'ecology', key: 'explore.sectionEcology' },
+  { id: 'evolution', key: 'explore.sectionEvolution' },
 ];
 
 export function ExplorePage() {
@@ -91,6 +96,7 @@ export function ExplorePage() {
             {section === 'genetics' && <GeneticsLab />}
             {section === 'physiology' && <PhysiologyLab />}
             {section === 'ecology' && <EcologyLab />}
+            {section === 'evolution' && <EvolutionLab />}
           </main>
         )}
       </Suspense>

@@ -6,6 +6,8 @@ import { validateTours } from '../src/content/toursSchema';
 import { GUIDED_TOURS } from '../src/content/tours';
 import { validateCellData } from '../src/content/cellsSchema';
 import { CELL_TYPES, ORGANELLES, MISCONCEPTIONS } from '../src/content/cells';
+import { validateEvolutionData } from '../src/content/evolutionSchema';
+import { TREE_NODES, FOSSILS, MYTHS } from '../src/content/evolution';
 
 const entities = validateEntities(JSON.parse(readFileSync('content/fixture.json', 'utf8')));
 const atlas = validateAtlas(ATLAS_ITEMS);
@@ -15,6 +17,7 @@ const cells = validateCellData({
   organelles: ORGANELLES,
   misconceptions: MISCONCEPTIONS,
 });
+const evolution = validateEvolutionData({ tree: TREE_NODES, fossils: FOSSILS, myths: MYTHS });
 const enKeys = Object.keys(JSON.parse(readFileSync('src/i18n/en.json', 'utf8')));
 const faKeys = Object.keys(JSON.parse(readFileSync('src/i18n/fa.json', 'utf8')));
 const missingFa = enKeys.filter((k) => !faKeys.includes(k));
@@ -25,5 +28,5 @@ if (missingFa.length || missingEn.length) {
   );
 }
 console.log(
-  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${enKeys.length} i18n keys with parity.`,
+  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${enKeys.length} i18n keys with parity.`,
 );

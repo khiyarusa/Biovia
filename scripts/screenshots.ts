@@ -490,6 +490,60 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '22' || stage === '23') {
+    const base = 'http://127.0.0.1:4173';
+    const shoot = async ({
+      lang,
+      theme,
+      name,
+      tab,
+      home = false,
+    }: {
+      lang: 'en' | 'fa';
+      theme: 'light' | 'dark';
+      name: string;
+      tab?: string;
+      home?: boolean;
+    }) => {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: lang, theme, quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(
+        home
+          ? `${base}/${lang === 'fa' ? '?lang=fa' : ''}#/`
+          : `${base}/${lang === 'fa' ? '?lang=fa' : ''}#/explore/evolution`,
+        { waitUntil: 'networkidle' },
+      );
+      if (tab) await p.getByRole('tab', { name: tab, exact: true }).click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    };
+    await shoot({ lang: 'en', theme: 'light', name: 'home-en.png', home: true });
+    await shoot({ lang: 'fa', theme: 'light', name: 'home-fa.png', home: true });
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/evolution`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Run 15 generations' }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/selection-sim.png`, fullPage: true });
+      await ctx.close();
+    }
+    await shoot({ lang: 'en', theme: 'dark', name: 'tree-of-life.png', tab: 'Tree of life' });
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'fa', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa#/explore/evolution`, { waitUntil: 'networkidle' });
+      await p.getByRole('tab', { name: 'خط زمانی سنگواره‌ها', exact: true }).click();
+      await p.getByRole('button', { name: 'نمایش جزئیات سنگواره' }).nth(1).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/fossil-timeline.png`, fullPage: true });
+      await ctx.close();
+    }
+    await shoot({ lang: 'fa', theme: 'dark', name: 'common-ancestor-fa.png', tab: 'درخت زندگی' });
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light

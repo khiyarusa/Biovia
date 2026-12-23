@@ -91,7 +91,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 19 — Physiology III: Digestion, Breathing, Immune & Endocrine (Part B — complete, harden & prove) — `docs/stages/stage-19.md`
 - [x] Stage 20 — Ecology Simulator: Food Webs, Populations & Climate (Part A — core build) — `docs/stages/stage-20.md`
 - [x] Stage 21 — Ecology Simulator: Food Webs, Populations & Climate (Part B — complete, harden & prove) — `docs/stages/stage-21.md`
-- [ ] Stage 22 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part A — core build) — `docs/stages/stage-22.md`
+- [x] Stage 22 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part A — core build) — `docs/stages/stage-22.md`
 - [ ] Stage 23 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part B — complete, harden & prove) — `docs/stages/stage-23.md`
 - [ ] Stage 24 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part A — core build) — `docs/stages/stage-24.md`
 - [ ] Stage 25 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part B — complete, harden & prove) — `docs/stages/stage-25.md`
@@ -217,6 +217,7 @@ Named early, owned clearly.
 Why things are the way they are, so they are not re-argued weekly.
 
 - 2026-12-23 (Stage 02): Home cards follow AGENTS.md — Explore / Missions / Library — not the stage-02 sample labels, because the three-choice rule is a non-negotiable.
+- 2026-12-23 (Stage 22): Evolution content lives in `src/content/evolution.ts` with a zod validator (repo convention) and pure sims in `src/sim/evolution.ts`; fossils and misconception cards shipped in Part A because the Stage 22 task list and E2E require them, hardening deferred to Stage 23. Tree labels declutter below 125% zoom to avoid collisions.
 
 - Home has three choices — Explore, Missions, Library — to prevent clutter creep
   - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
@@ -273,6 +274,7 @@ For whoever picks this up next, human or agent.
 | 17 | Content audit | not started | — |
 | 18 | Packaging | not started | — |
 | 19 | Release | not started | — |
+| 22 | Evolution & Phylogeny Part A | done | `docs/stage-reports/stage-22.md`, `docs/screenshots/stage-22/`, 126 unit + 3 evolution E2E pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -303,7 +305,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 19 | `docs/stage-reports/stage-19.md`, `docs/screenshots/stage-19/` | SVG/DOM | Glucose-insulin loop, thyroid feedback, homeostasis dashboard; 112 unit + 7 physiology E2E pass |
 | 2026-12-23 | 20 | `docs/stage-reports/stage-20.md`, `docs/screenshots/stage-20/` | SVG/DOM | Species library, food-web validation, 10% pyramid, logistic + predator-prey sims; 116 unit + 2 ecology E2E pass |
 | 2026-12-23 | 21 | `docs/stage-reports/stage-21.md`, `docs/screenshots/stage-21/` | SVG/DOM | Climate controls, drought/flood flags, Shannon diversity + ecosystem health; 117 unit + 3 ecology E2E pass |
-| 2026-12-23 | 21 | `docs/stage-reports/stage-21.md`, `docs/screenshots/stage-21/` | SVG/DOM | Climate controls, drought/flood flags, Shannon diversity + ecosystem health; 117 unit + 3 ecology E2E pass |
+| 2026-12-23 | 22 | `docs/stage-reports/stage-22.md`, `docs/screenshots/stage-22/` | SVG/DOM; sim 1000×200 ≈14 ms/run | Selection/speciation/tree/fossils/myths; 126 unit + 3 evolution E2E pass; CI green on stage commit |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -326,7 +328,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 19 | `docs/stage-reports/stage-19.md`, `docs/screenshots/stage-19/` | SVG/DOM | Glucose-insulin loop, thyroid feedback, homeostasis dashboard; 112 unit + 7 physiology E2E pass |
 | 2026-12-23 | 20 | `docs/stage-reports/stage-20.md`, `docs/screenshots/stage-20/` | SVG/DOM | Species library, food-web validation, 10% pyramid, logistic + predator-prey sims; 116 unit + 2 ecology E2E pass |
 | 2026-12-23 | 21 | `docs/stage-reports/stage-21.md`, `docs/screenshots/stage-21/` | SVG/DOM | Climate controls, drought/flood flags, Shannon diversity + ecosystem health; 117 unit + 3 ecology E2E pass |
-| 2026-12-23 | 21 | `docs/stage-reports/stage-21.md`, `docs/screenshots/stage-21/` | SVG/DOM | Climate controls, drought/flood flags, Shannon diversity + ecosystem health; 117 unit + 3 ecology E2E pass |
+| 2026-12-23 | 22 | `docs/stage-reports/stage-22.md`, `docs/screenshots/stage-22/` | SVG/DOM; sim 1000×200 ≈14 ms/run | Selection/speciation/tree/fossils/myths; 126 unit + 3 evolution E2E pass; CI green on stage commit |
 
 ## Decision summary
 
