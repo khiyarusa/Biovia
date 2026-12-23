@@ -53,3 +53,40 @@ test('quizzes render in Persian RTL', async ({ page }) => {
   await page.getByTestId('quiz-start').click();
   await expect(page.getByTestId('quiz-progress')).toContainText('پرسش 1 از 5');
 });
+
+test('flashcard reveal and grade reschedules the due queue', async ({ page }) => {
+  await openLibrary(page);
+  await page.getByRole('button', { name: 'Flashcards', exact: true }).click();
+  await expect(page.getByTestId('flash-card')).toBeVisible();
+  const firstCard = await page.getByTestId('flash-card').textContent();
+  await page.getByTestId('flash-reveal').click();
+  await expect(page.getByTestId('flash-card')).toContainText('Open this topic in Explore');
+  await page.getByTestId('flash-grade-2').click();
+  const nextCard = await page.getByTestId('flash-card').textContent();
+  expect(nextCard).not.toBe(firstCard);
+  const stored = await page.evaluate(() => localStorage.getItem('biovia:quiz'));
+  expect(stored).toContain('"reps":1');
+  await page.reload();
+  await page.getByRole('button', { name: 'Flashcards', exact: true }).click();
+  await expect(page.getByTestId('flash-card')).toHaveText(nextCard ?? '');
+});
+
+test('quiz results show mastery, weak spots and recommended mission', async ({ page }) => {
+  await openLibrary(page);
+  await page.getByTestId('quiz-start').click();
+  for (let i = 0; i < 5; i++) {
+    await page.getByTestId('quiz-option-0').click();
+    await page.getByTestId('quiz-next').click();
+  }
+  await expect(page.getByTestId('quiz-mastery')).toContainText('%');
+  await expect(
+    page.getByTestId('quiz-weak-spots').or(page.getByText('No weak spots')),
+  ).toBeVisible();
+});
+
+test('flashcards render in Persian RTL', async ({ page }) => {
+  await openLibrary(page, true);
+  await page.getByRole('button', { name: 'کارت‌ها', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByTestId('flash-card')).toBeVisible();
+});

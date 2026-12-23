@@ -3,8 +3,9 @@ import { useI18n } from '@/lib/i18n';
 import { Button } from '@/design/components';
 import { SettingsPanel } from '@/features/settings/SettingsPanel';
 import { QuizSection } from '@/features/quiz/QuizSection';
+import { FlashcardsSection } from '@/features/quiz/FlashcardsSection';
 
-type LibraryView = 'quizzes' | 'settings';
+type LibraryView = 'quizzes' | 'flashcards' | 'settings';
 
 export function LibraryPage({ standaloneSettings = false }: { standaloneSettings?: boolean }) {
   const { t } = useI18n();
@@ -22,6 +23,13 @@ export function LibraryPage({ standaloneSettings = false }: { standaloneSettings
             {t('library.quizzes')}
           </Button>
           <Button
+            variant={view === 'flashcards' ? 'primary' : 'default'}
+            aria-pressed={view === 'flashcards'}
+            onClick={() => setView('flashcards')}
+          >
+            {t('library.flashcards')}
+          </Button>
+          <Button
             variant={view === 'settings' ? 'primary' : 'default'}
             aria-pressed={view === 'settings'}
             onClick={() => setView('settings')}
@@ -30,6 +38,7 @@ export function LibraryPage({ standaloneSettings = false }: { standaloneSettings
           </Button>
         </div>
         {view === 'quizzes' && <QuizSection />}
+        {view === 'flashcards' && <FlashcardsSection />}
         {view === 'settings' && <SettingsPanel onClose={() => setView('quizzes')} />}
       </div>
     </main>

@@ -1,8 +1,22 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { Button, Panel, Progress } from '@/design/components';
 import { QUESTION_BANK, QUIZ_TOPICS, type QuizQuestion, type QuizTopic } from '@/content/quizBank';
+import { MISSIONS } from '@/content/missions';
 import { answerFeedback, buildQuiz, scoreQuiz, type QuizMode } from '@/sim/quiz';
+import { getQuizStore, masteryByTopic, saveQuizResults, subscribeQuizStore } from './quizStore';
+
+const RECOMMENDED_MISSION: Record<string, string> = {
+  body: 'curious-heart',
+  cell: 'school-cell',
+  genetics: 'school-genetics',
+  dna: 'school-dna',
+  physiology: 'school-heart',
+  ecology: 'school-ecology',
+  evolution: 'school-evolution',
+  micro: 'school-micro',
+  plants: 'school-photo',
+};
 
 function QuizRunner({
   questions,
@@ -21,7 +35,12 @@ function QuizRunner({
   const [selected, setSelected] = useState<number | null>(null);
   const [done, setDone] = useState(false);
   const q = questions[index]!;
+  const store = useSyncExternalStore(subscribeQuizStore, getQuizStore, getQuizStore);
   const result = useMemo(() => scoreQuiz(answers, questions), [answers, questions]);
+  const mastery = masteryByTopic(store);
+  const weakTopics = Object.entries(result.byTopic)
+    .filter(([, stats]) => stats.correct / Math.max(1, stats.total) < 0.6)
+    .map(([topic]) => topic);
   const feedback = selected !== null ? answerFeedback(q, selected) : null;
 
   const choose = (option: number) => {
@@ -31,6 +50,7 @@ function QuizRunner({
   };
   const next = () => {
     if (index + 1 >= questions.length) {
+      saveQuizResults(scoreQuiz(answers, questions).byTopic);
       setDone(true);
       return;
     }
@@ -58,6 +78,38 @@ function QuizRunner({
               </li>
             ))}
           </ul>
+          <h3>{t('quiz.results.mastery')}</h3>
+          <ul data-testid="quiz-mastery">
+            {Object.entries(mastery).map(([topic, pct]) => (
+              <li key={topic}>
+                {t(`quiz.topic.${topic}` as Parameters<typeof t>[0])}: {pct}%
+              </li>
+            ))}
+          </ul>
+          <p style={{ fontSize: 'var(--text-small)', color: 'var(--color-muted)' }}>
+            {t('quiz.results.statsNote')}
+          </p>
+          <h3>{t('quiz.results.weak')}</h3>
+          {weakTopics.length === 0 ? (
+            <p>{t('quiz.results.noWeak')}</p>
+          ) : (
+            <ul data-testid="quiz-weak-spots">
+              {weakTopics.map((topic) => {
+                const missionId = RECOMMENDED_MISSION[topic];
+                const mission = MISSIONS.find((m) => m.id === missionId);
+                return (
+                  <li key={topic}>
+                    {t(`quiz.topic.${topic}` as Parameters<typeof t>[0])} —{' '}
+                    {mission ? (
+                      <a href="#/missions">
+                        {t('quiz.results.recommend')}: {mission.title[locale]}
+                      </a>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
         <div className="row">
           <Button variant="primary" onClick={onExit}>
