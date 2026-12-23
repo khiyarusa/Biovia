@@ -342,6 +342,27 @@ try {
       await p.screenshot({ path: `${outDir}/pedigree-builder-fa.png`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '14') {
+    const base = 'http://127.0.0.1:4173';
+    for (const [lang, theme, name] of [
+      ['en', 'light', 'heart-lab-en.png'],
+      ['fa', 'dark', 'heart-lab-fa.png'],
+    ] as const) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: lang, theme, quality: 'high', reduceMotion: true });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/explore/physiology`, {
+        waitUntil: 'networkidle',
+      });
+      await p
+        .getByRole('button', {
+          name: lang === 'fa' ? 'دنبال کردن یک گلبول قرمز' : 'Follow a red blood cell',
+        })
+        .click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light

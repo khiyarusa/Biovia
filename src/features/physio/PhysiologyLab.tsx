@@ -1,0 +1,22 @@
+import { useState } from 'react';
+import { useI18n } from '@/lib/i18n';
+import { Tabs } from '@/design/components';
+import { HeartLab } from '@/features/physio/HeartLab';
+
+type PhysioTab = 'heart';
+
+export function PhysiologyLab() {
+  const { t } = useI18n();
+  const [tab, setTab] = useState<PhysioTab>('heart');
+  return (
+    <section className="cell-explorer" data-testid="physiology-lab">
+      <Tabs
+        label={t('physio.tabs')}
+        value={tab}
+        onChange={setTab}
+        tabs={[{ id: 'heart', label: t('physio.tab.heart') }]}
+      />
+      <div style={{ marginBlockStart: '0.75rem' }}>{tab === 'heart' && <HeartLab />}</div>
+    </section>
+  );
+}

@@ -1,0 +1,34 @@
+import { expect, test } from '@playwright/test';
+
+async function openPhys(page: import('@playwright/test').Page, fa = false) {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'biovia:onboarding',
+      JSON.stringify({ version: 1, step: 0, completed: true }),
+    );
+    localStorage.setItem(
+      'biovia:settings',
+      JSON.stringify({ version: 1, data: { language: 'en', theme: 'light', reduceMotion: true } }),
+    );
+  });
+  await page.goto(fa ? '/?lang=fa#/explore/physiology' : '/#/explore/physiology');
+}
+
+test('heart lab reacts to exercise, stenosis and red-cell follow toggle', async ({ page }) => {
+  await openPhys(page);
+  const result = page.getByTestId('heart-result');
+  await expect(result).toContainText('4.9 L/min');
+  await page.getByRole('slider', { name: 'Exercise level' }).fill('100');
+  await expect(result).toContainText('150 bpm');
+  await page.getByRole('slider', { name: 'Vessel narrowing (stenosis)' }).fill('60');
+  await expect(result).not.toContainText('Flow index: 100%');
+  const follow = page.getByRole('button', { name: 'Follow a red blood cell' });
+  await follow.click();
+  await expect(follow).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('heart lab renders in Persian RTL', async ({ page }) => {
+  await openPhys(page, true);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByTestId('physiology-lab')).toContainText('مدل اسباب‌بازی قلب');
+});

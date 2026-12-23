@@ -6,16 +6,18 @@ import { Button } from '@/design/components';
 import { CellExplorer } from '@/features/cell/CellExplorer';
 import { DnaLab } from '@/features/dna/DnaLab';
 import { GeneticsLab } from '@/features/genetics/GeneticsLab';
+import { PhysiologyLab } from '@/features/physio/PhysiologyLab';
 
 const Explore3D = lazy(() => import('@/scene/Explore3D'));
 
-type ExploreSection = 'body' | 'cell' | 'dna' | 'genetics';
+type ExploreSection = 'body' | 'cell' | 'dna' | 'genetics' | 'physiology';
 
 function initialSection(): ExploreSection {
   if (typeof window === 'undefined') return 'body';
   if (window.location.hash.includes('/explore/cell')) return 'cell';
   if (window.location.hash.includes('/explore/dna')) return 'dna';
   if (window.location.hash.includes('/explore/genetics')) return 'genetics';
+  if (window.location.hash.includes('/explore/physiology')) return 'physiology';
   return 'body';
 }
 
@@ -83,9 +85,13 @@ export function ExplorePage() {
         <main id="main-content" tabIndex={-1}>
           <DnaLab />
         </main>
-      ) : (
+      ) : section === 'genetics' ? (
         <main id="main-content" tabIndex={-1}>
           <GeneticsLab />
+        </main>
+      ) : (
+        <main id="main-content" tabIndex={-1}>
+          <PhysiologyLab />
         </main>
       )}
     </div>
