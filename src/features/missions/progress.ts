@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { createSafeStorage, type SafeStorage } from '@/lib/storage';
+import { runMigrations } from '@/lib/migrations';
 import type { AppEvent } from '@/lib/events';
 import { MISSIONS, MISSION_PATHS, type Mission } from '@/content/missions';
 
@@ -33,9 +34,12 @@ export function emptyProgress(): MissionProgress {
 }
 
 export function migrateProgress(raw: unknown): { state: MissionProgress; recovered: boolean } {
-  const parsed = progressSchema.safeParse(raw);
+  const migrated = runMigrations(raw, MISSIONS_VERSION, [
+    { from: 0, to: 1, up: (data) => ({ version: 1, ...(data as Record<string, unknown>) }) },
+  ]);
+  if (!migrated.ok) return { state: emptyProgress(), recovered: true };
+  const parsed = progressSchema.safeParse(migrated.data);
   if (!parsed.success) return { state: emptyProgress(), recovered: true };
-  if (parsed.data.version > MISSIONS_VERSION) return { state: emptyProgress(), recovered: true };
   const known = new Set(MISSIONS.map((m) => m.id));
   const state: MissionProgress = {
     version: MISSIONS_VERSION,

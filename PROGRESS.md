@@ -104,7 +104,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 32 — Free Lab, Gallery & Creator Corner (Part A — core build) — `docs/stages/stage-32.md`
 - [x] Stage 33 — Free Lab, Gallery & Creator Corner (Part B — complete, harden & prove) — `docs/stages/stage-33.md`
 - [x] Stage 34 — Content Pipeline, Offline Data & Search (Part A — core build) — `docs/stages/stage-34.md`
-- [ ] Stage 35 — Content Pipeline, Offline Data & Search (Part B — complete, harden & prove) — `docs/stages/stage-35.md`
+- [x] Stage 35 — Content Pipeline, Offline Data & Search (Part B — complete, harden & prove) — `docs/stages/stage-35.md`
 - [ ] Stage 36 — Performance, Accessibility & Polish for Weak Systems (Part A — core build) — `docs/stages/stage-36.md`
 - [ ] Stage 37 — Performance, Accessibility & Polish for Weak Systems (Part B — complete, harden & prove) — `docs/stages/stage-37.md`
 - [ ] Stage 38 — Release 1.0: Packaging, Installers, Docs & Launch QA (Part A — core build) — `docs/stages/stage-38.md`
@@ -230,6 +230,7 @@ Why things are the way they are, so they are not re-argued weekly.
 - 2026-12-23 (Stage 32): Free Lab scenes are local-only SVG toy scenes capped at 40 items; PNG export rasterises SVG via canvas; share card downloads only (no forced social).
 - 2026-12-23 (Stage 33): Creator corner lives in Library (no home choice); presets validated at CI; Free Lab item cap follows quality tier while the item list mirror stays available for keyboard/SR users.
 - 2026-12-23 (Stage 34): Search/Glossary live in a lazy GlobalSearch chunk to protect the 120 KB entry budget; search covers the five scoped types in FA/EN with fuzzy tolerance.
+- 2026-12-23 (Stage 35): Web offline uses a cache-versioned service worker registered only in production; settings/missions/scenes load through the shared migration framework; Tauri uses bundled dist assets.
 
 - Home has three choices — Explore, Missions, Library — to prevent clutter creep
   - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
@@ -299,6 +300,7 @@ For whoever picks this up next, human or agent.
 | 32 | Free Lab & Gallery Part A | done | `docs/stage-reports/stage-32.md`, `docs/screenshots/stage-32/`, 169 unit + 3 freelab E2E pass, CI green on stage commit |
 | 33 | Free Lab & Creator Corner Part B | done | `docs/stage-reports/stage-33.md`, `docs/screenshots/stage-33/`, 171 unit + 5 freelab E2E pass, CI green on stage commit |
 | 34 | Content Pipeline & Search Part A | done | `docs/stage-reports/stage-34.md`, `docs/screenshots/stage-34/`, 175 unit + 3 search E2E pass, CI green on stage commit |
+| 35 | Offline & Migration Part B | done | `docs/stage-reports/stage-35.md`, `docs/screenshots/stage-35/`, 180 unit + 1 offline E2E pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -342,6 +344,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 32 | `docs/stage-reports/stage-32.md`, `docs/screenshots/stage-32/` | DOM/SVG; initial JS 108.6 KB gzip; LibraryPage 18.7 KB gzip | Free Lab spawn/tweak/save, scene validator, gallery rename/delete, PNG/JSON/share card exports; 169 unit + 3 freelab E2E pass |
 | 2026-12-23 | 33 | `docs/stage-reports/stage-33.md`, `docs/screenshots/stage-33/` | DOM/SVG; initial JS 109.8 KB gzip; LibraryPage 20.0 KB gzip | Creator corner (Amin/@mozrd/@angosht0, honesty labels, licences), 4 validated presets, freelab tier cap + SR mirror; 171 unit + 5 freelab E2E pass |
 | 2026-12-23 | 34 | `docs/stage-reports/stage-34.md`, `docs/screenshots/stage-34/` | DOM/SVG; initial JS 110.4 KB gzip; GlobalSearch 1.6 KB gzip | CI duplicate/view validators, 33-term glossary, FA/EN fuzzy global search + glossary view; 175 unit + 3 search E2E pass |
+| 2026-12-23 | 35 | `docs/stage-reports/stage-35.md`, `docs/screenshots/stage-35/` | DOM/SVG; initial JS 110.7 KB gzip; SW cache biovia-shell-v1 | Service worker offline shell + cache versioning, migration framework wired to settings/missions/scenes, CI offline check; 180 unit + 1 offline E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -377,6 +380,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 32 | `docs/stage-reports/stage-32.md`, `docs/screenshots/stage-32/` | DOM/SVG; initial JS 108.6 KB gzip; LibraryPage 18.7 KB gzip | Free Lab spawn/tweak/save, scene validator, gallery rename/delete, PNG/JSON/share card exports; 169 unit + 3 freelab E2E pass |
 | 2026-12-23 | 33 | `docs/stage-reports/stage-33.md`, `docs/screenshots/stage-33/` | DOM/SVG; initial JS 109.8 KB gzip; LibraryPage 20.0 KB gzip | Creator corner (Amin/@mozrd/@angosht0, honesty labels, licences), 4 validated presets, freelab tier cap + SR mirror; 171 unit + 5 freelab E2E pass |
 | 2026-12-23 | 34 | `docs/stage-reports/stage-34.md`, `docs/screenshots/stage-34/` | DOM/SVG; initial JS 110.4 KB gzip; GlobalSearch 1.6 KB gzip | CI duplicate/view validators, 33-term glossary, FA/EN fuzzy global search + glossary view; 175 unit + 3 search E2E pass |
+| 2026-12-23 | 35 | `docs/stage-reports/stage-35.md`, `docs/screenshots/stage-35/` | DOM/SVG; initial JS 110.7 KB gzip; SW cache biovia-shell-v1 | Service worker offline shell + cache versioning, migration framework wired to settings/missions/scenes, CI offline check; 180 unit + 1 offline E2E pass |
 
 ## Decision summary
 

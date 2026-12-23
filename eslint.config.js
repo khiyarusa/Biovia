@@ -11,6 +11,7 @@ export default tseslint.config(
       'apps/desktop/src-tauri/target',
       'playwright-report',
       'test-results',
+      'public/sw.js',
     ],
   },
   js.configs.recommended,

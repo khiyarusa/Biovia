@@ -10,6 +10,7 @@ import { OnboardingDialog } from '@/features/onboarding/OnboardingDialog';
 import { LoadingSkeleton, OfflineBanner } from '@/design/states/States';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { subscribeAppEvents } from '@/lib/events';
+import { registerServiceWorker } from '@/lib/offline';
 import { dispatchProgressEvent } from '@/features/missions/progress';
 
 const LibraryPage = lazy(() =>
@@ -47,6 +48,10 @@ export function App() {
   }, [settings.language, setLocale]);
 
   useEffect(() => subscribeAppEvents(dispatchProgressEvent), []);
+
+  useEffect(() => {
+    void registerServiceWorker();
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;

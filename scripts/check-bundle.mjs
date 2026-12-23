@@ -27,3 +27,9 @@ if (!entry.length) throw new Error('Could not find entry JS in dist/index.html')
 if (entrySize > 120 * 1024)
   throw new Error('Initial JS bundle exceeds 120KB gzip budget (entry only)');
 if (lazySize > 1500 * 1024) throw new Error('Lazy chunks exceed 1500KB gzip budget');
+const sw = readFileSync('dist/sw.js', 'utf8');
+const offlineSource = readFileSync('src/lib/offline.ts', 'utf8');
+const version = offlineSource.match(/SW_CACHE_VERSION = '([^']+)'/)?.[1];
+if (!version || !sw.includes(version))
+  throw new Error('Offline service worker missing or cache version mismatch');
+console.log(`Offline shell present: ${version}`);

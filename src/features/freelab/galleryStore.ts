@@ -1,16 +1,11 @@
-import { z } from 'zod';
 import { createSafeStorage, type SafeStorage } from '@/lib/storage';
+import { runMigrations } from '@/lib/migrations';
 import { validateSceneList } from '@/content/freeLabSchema';
 import type { SceneDoc } from '@/content/freeLab';
 import { newScene } from '@/sim/freelab';
 
 export const SCENES_KEY = 'biovia:scenes';
 export const SCENES_VERSION = 1;
-
-const envelopeSchema = z.object({
-  version: z.number().int(),
-  scenes: z.array(z.unknown()),
-});
 
 export function loadScenes(storage: SafeStorage = createSafeStorage()): {
   scenes: SceneDoc[];
@@ -19,9 +14,12 @@ export function loadScenes(storage: SafeStorage = createSafeStorage()): {
   const raw = storage.get(SCENES_KEY);
   if (!raw) return { scenes: [], recovered: false };
   try {
-    const parsed = envelopeSchema.parse(JSON.parse(raw));
-    if (parsed.version > SCENES_VERSION) throw new Error('future');
-    const scenes = validateSceneList(parsed.scenes);
+    const migrated = runMigrations(JSON.parse(raw), SCENES_VERSION, [
+      { from: 0, to: 1, up: (data) => (Array.isArray(data) ? { scenes: data } : data) },
+    ]);
+    if (!migrated.ok) throw new Error(migrated.reason ?? 'migration');
+    const data = migrated.data as { scenes?: unknown };
+    const scenes = validateSceneList(data.scenes);
     return { scenes, recovered: false };
   } catch {
     storage.set(`${SCENES_KEY}:backup`, raw);

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { runMigrations } from '@/lib/migrations';
 import { createSafeStorage, type SafeStorage } from '@/lib/storage';
 import { QUALITY_TIERS, type QualityTier } from '@/features/quality/quality';
 
@@ -24,11 +25,6 @@ export function defaultSettings(): Settings {
   return settingsSchema.parse({});
 }
 
-interface Envelope {
-  version: number;
-  data: unknown;
-}
-
 export interface LoadResult {
   settings: Settings;
   recovered: boolean;
@@ -36,25 +32,19 @@ export interface LoadResult {
 }
 
 export function migrateSettings(raw: unknown): LoadResult {
-  if (raw === null || typeof raw !== 'object')
-    return { settings: defaultSettings(), recovered: true, reason: 'not-object' };
-  const obj = raw as Record<string, unknown>;
-  if (typeof obj.version === 'number' && 'data' in obj) {
-    const envelope = obj as unknown as Envelope;
-    if (envelope.version > SETTINGS_VERSION)
-      return { settings: defaultSettings(), recovered: true, reason: 'future-version' };
-    const parsed = settingsSchema.safeParse({
-      ...defaultSettings(),
-      ...(typeof envelope.data === 'object' && envelope.data ? envelope.data : {}),
-    });
-    if (!parsed.success)
-      return { settings: defaultSettings(), recovered: true, reason: 'invalid-data' };
-    return { settings: parsed.data, recovered: false };
-  }
-  // v0 fixture: flat object without envelope or version.
-  const parsed = settingsSchema.safeParse({ ...defaultSettings(), ...obj });
+  const migrated = runMigrations(raw, SETTINGS_VERSION, [{ from: 0, to: 1, up: (data) => data }]);
+  if (!migrated.ok)
+    return { settings: defaultSettings(), recovered: true, reason: migrated.reason };
+  const parsed = settingsSchema.safeParse({
+    ...defaultSettings(),
+    ...(typeof migrated.data === 'object' && migrated.data ? migrated.data : {}),
+  });
   if (!parsed.success)
-    return { settings: defaultSettings(), recovered: true, reason: 'invalid-v0' };
+    return {
+      settings: defaultSettings(),
+      recovered: true,
+      reason: migrated.version === 0 ? 'invalid-v0' : 'invalid-data',
+    };
   return { settings: parsed.data, recovered: false };
 }
 
