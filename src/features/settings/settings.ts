@@ -11,6 +11,7 @@ export const settingsSchema = z.object({
   highContrast: z.boolean().default(false),
   largeText: z.boolean().default(false),
   colorblindSafe: z.boolean().default(false),
+  webgpuOptIn: z.boolean().default(false),
   quality: z.enum(['auto', ...QUALITY_TIERS]).default('auto'),
 });
 

@@ -31,6 +31,7 @@ describe('settings store', () => {
     expect(res.settings.theme).toBe('dark');
     expect(res.settings.language).toBe('fa');
     expect(res.settings.quality).toBe('auto');
+    expect(res.settings.webgpuOptIn).toBe(false);
   });
   it('recovers from corrupt JSON with defaults and keeps a backup', () => {
     const storage = memoryStorage();

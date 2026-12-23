@@ -48,3 +48,14 @@ test('WebGL-unavailable device gets the 2D explanation and selectable parts', as
   await page.getByRole('button', { name: 'Brain' }).click();
   await expect(page.getByRole('complementary')).toContainText('Controls the body');
 });
+
+test('explore canvas is keyboard focusable with an accessible name', async ({ page }) => {
+  await seed(page);
+  await page.goto('/#/explore');
+  const canvas = page.locator('canvas');
+  await expect(canvas).toHaveAttribute('tabindex', '0');
+  await canvas.focus();
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('+');
+  await expect(canvas).toBeFocused();
+});

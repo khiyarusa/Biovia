@@ -13,6 +13,7 @@ import {
   QUALITY_PRESETS,
   evaluateGovernor,
   nextLowerTier,
+  postFlagsFor,
   type QualityTier,
 } from '@/features/quality/quality';
 
@@ -26,6 +27,7 @@ export interface ProjectedLabel {
 export interface SceneEngineOptions {
   tier: QualityTier;
   manualTier: boolean;
+  preferWebGPU?: boolean;
   onSelect: (id: string) => void;
   onLabels: (labels: ProjectedLabel[]) => void;
   onTier: (tier: QualityTier) => void;
@@ -163,10 +165,10 @@ export class SceneEngine {
 
   private applyPostFlags(): void {
     if (!this.post) return;
-    const p = QUALITY_PRESETS[this.tier];
-    this.post.bloom.enabled = p.bloom;
-    this.post.fxaa.enabled = p.fxaa;
-    this.post.vignette.enabled = p.vignette;
+    const flags = postFlagsFor(this.tier);
+    this.post.bloom.enabled = flags.bloom;
+    this.post.fxaa.enabled = flags.fxaa;
+    this.post.vignette.enabled = flags.vignette;
     this.post.composer.renderToScreen = true;
   }
 

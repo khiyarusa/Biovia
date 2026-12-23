@@ -82,6 +82,7 @@ export default function Explore3D() {
       const engine = new SceneEngine(canvas, {
         tier: initialTier,
         manualTier: settings.quality !== 'auto',
+        preferWebGPU: settings.webgpuOptIn,
         onSelect: (id) => setSelected(id),
         onLabels: handleLabels,
         onTier: (next) => setTier(next),
@@ -103,7 +104,14 @@ export default function Explore3D() {
       engineRef.current?.dispose();
       engineRef.current = null;
     };
-  }, [attempt, caps.webgl2, handleLabels, settings.quality, settings.reduceMotion]);
+  }, [
+    attempt,
+    caps.webgl2,
+    handleLabels,
+    settings.quality,
+    settings.reduceMotion,
+    settings.webgpuOptIn,
+  ]);
 
   useEffect(() => {
     const engine = engineRef.current;

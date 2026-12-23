@@ -121,3 +121,14 @@ export function evaluateGovernor(
   }
   return { tier, goodWindows: 0 };
 }
+
+export interface PostFlags {
+  bloom: boolean;
+  fxaa: boolean;
+  vignette: boolean;
+}
+
+export function postFlagsFor(tier: QualityTier): PostFlags {
+  const p = QUALITY_PRESETS[tier];
+  return { bloom: p.bloom, fxaa: p.fxaa, vignette: p.vignette };
+}

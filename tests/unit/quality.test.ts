@@ -5,6 +5,7 @@ import {
   nextHigherTier,
   nextLowerTier,
   pickInitialTier,
+  postFlagsFor,
 } from '@/features/quality/quality';
 
 describe('adaptive quality tiers', () => {
@@ -24,6 +25,11 @@ describe('adaptive quality tiers', () => {
     expect(pickInitialTier({ deviceMemory: 2 })).toBe('potato');
     expect(pickInitialTier({ prefersReducedMotion: true })).toBe('low');
     expect(pickInitialTier({ deviceMemory: 8, hardwareConcurrency: 8 })).toBe('high');
+  });
+  it('post effects follow the tier ladder', () => {
+    expect(postFlagsFor('ultra')).toEqual({ bloom: true, fxaa: true, vignette: true });
+    expect(postFlagsFor('medium')).toEqual({ bloom: false, fxaa: true, vignette: true });
+    expect(postFlagsFor('potato')).toEqual({ bloom: false, fxaa: false, vignette: false });
   });
   it('governor downgrades fast on slow frames and upgrades slowly', () => {
     const slow = evaluateGovernor('high', 40, 0);

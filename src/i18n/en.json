@@ -116,5 +116,6 @@
   "organ.kidneys.fn": "Filters blood and makes urine.",
   "organ.stomach.fn": "Breaks food down with acid and enzymes.",
   "explore.canvasLabel": "Interactive 3D body. Drag to rotate, scroll to zoom, click an organ to inspect it.",
-  "explore.keyboardHint": "Drag or use arrow keys to rotate. Use + and − to zoom. Pick an organ from the named list below."
+  "explore.keyboardHint": "Drag or use arrow keys to rotate. Use + and − to zoom. Pick an organ from the named list below.",
+  "settings.webgpu": "WebGPU opt-in (when available)"
 }
