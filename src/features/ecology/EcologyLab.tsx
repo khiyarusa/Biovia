@@ -13,14 +13,6 @@ import {
   speciesForHabitat,
   validateFoodWeb,
 } from '@/sim/ecology';
-import {
-  energyPyramid,
-  invasiveEvent,
-  logisticStep,
-  predatorPreyStep,
-  speciesForHabitat,
-  validateFoodWeb,
-} from '@/sim/ecology';
 
 type EcoTab = 'species' | 'web' | 'populations' | 'climate';
 
