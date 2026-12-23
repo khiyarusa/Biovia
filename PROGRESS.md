@@ -1,11 +1,11 @@
 # PROGRESS.md — Honest Build Status
 
-> The single source of truth for what Biovia is today: specification written, application not yet built. Update this file in the same change as the work it describes.
+> The single source of truth for what Biovia is today: application scaffold built (Stage 00), product in progress. Update this file in the same change as the work it describes.
 
 | Field | Value |
 |---|---|
 | Project | Biovia — interactive biology lab |
-| Status | Planning specification — not yet built |
+| Status | In progress — Stage 00 built |
 | Languages | Persian (RTL) and English (LTR), both first-class |
 | Creator | Amin |
 | Creator on Telegram | @mozrd |
@@ -69,7 +69,7 @@ Small, factual, same-change updates.
 
 Original 20 stages were split in half (Part A / Part B) so each stage is smaller. Work in order 00→39; a stage is done only with pushed commit + green CI + evidence here.
 
-- [ ] Stage 00 — Foundation, Repo & Quality Gates (Part A — core build) — `docs/stages/stage-00.md`
+- [x] Stage 00 — Foundation, Repo & Quality Gates (Part A — core build) — `docs/stages/stage-00.md`
 - [ ] Stage 01 — Foundation, Repo & Quality Gates (Part B — complete, harden & prove) — `docs/stages/stage-01.md`
 - [ ] Stage 02 — Design System, App Shell, i18n FA/EN & Onboarding (Part A — core build) — `docs/stages/stage-02.md`
 - [ ] Stage 03 — Design System, App Shell, i18n FA/EN & Onboarding (Part B — complete, harden & prove) — `docs/stages/stage-03.md`
@@ -243,7 +243,7 @@ For whoever picks this up next, human or agent.
   - Performance check: measure this on the weak-system profile before calling it done.
 - Keep this file boring and factual; excitement belongs in the app
   - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
-- **Last updated:** specification phase, before Stage 00
+- **Last updated:** 2026-12-23, Stage 00 complete
   - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
 
 ## Stage table
@@ -251,7 +251,7 @@ For whoever picks this up next, human or agent.
 | Stage | Name | Status | Evidence |
 |---|---|---|---|
 | — | Specification docs | done | README, AGENTS, docs 00–07, master prompt |
-| 00 | Scaffold, CI, i18n skeleton | not started | — |
+| 00 | Scaffold, CI, i18n skeleton | done | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/`, CI run on stage commit |
 | 01 | Zoom state and navigation | not started | — |
 | 02 | Home (3 choices) and Explore shell | not started | — |
 | 03 | WebGL renderer and quality tiers | not started | — |
@@ -279,6 +279,8 @@ Append one row per completed stage; never rewrite history.
 | Date | Stage | Evidence paths | Weak-profile result | Notes |
 |---|---|---|---|---|
 | — | Specification | `README.md`, `docs/` | n/a | Docs only; no app claimed |
+| 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
+| 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 
 ## Decision summary
 

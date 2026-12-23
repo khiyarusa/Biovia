@@ -1,0 +1,12 @@
+dist
+node_modules
+package-lock.json
+docs
+test-results
+playwright-report
+apps/desktop/src-tauri/target
+README.md
+README.fa.md
+AGENTS.md
+PROGRESS.md
+prompts
