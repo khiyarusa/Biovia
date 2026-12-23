@@ -56,3 +56,28 @@ test('DNA lab renders in Persian RTL with translated controls', async ({ page })
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByTestId('dna-lab')).toContainText('سازندهٔ مارپیچ دوگانه');
 });
+
+test('mutation lab classifies substitution, deletion and applies to DNA', async ({ page }) => {
+  await openDna(page);
+  await page.getByRole('tab', { name: 'Mutation lab' }).click();
+  const result = page.getByTestId('mutation-result');
+  await page.getByRole('button', { name: 'Deletion', exact: true }).click();
+  await expect(result).toContainText('Frameshift');
+  await page.getByRole('button', { name: 'Substitution', exact: true }).click();
+  const slider = page.locator('#mut-pos');
+  await slider.focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  await page.getByLabel('New base').selectOption('A');
+  await expect(result).toContainText('Nonsense');
+  await page.getByRole('button', { name: 'Apply mutation to DNA' }).click();
+  await expect(page.getByRole('button', { name: 'Applied' })).toBeDisabled();
+});
+
+test('protein fold toy animates and labels hydrophobic/hydrophilic residues', async ({ page }) => {
+  await openDna(page);
+  await page.getByRole('tab', { name: 'Protein fold' }).click();
+  await expect(page.getByTestId('fold-visual')).toBeVisible();
+  await expect(page.getByText(/Hydrophobic/)).toBeVisible();
+  await page.getByRole('button', { name: 'Animate folding' }).click();
+  await expect(page.getByRole('slider', { name: 'Fold amount' })).toHaveValue('100');
+});

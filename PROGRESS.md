@@ -80,7 +80,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 08 — Cell Explorer: Organelles, Membrane & Transport (Part A — core build) — `docs/stages/stage-08.md`
 - [x] Stage 09 — Cell Explorer: Organelles, Membrane & Transport (Part B — complete, harden & prove) — `docs/stages/stage-09.md`
 - [x] Stage 10 — DNA, RNA & Protein: Central Dogma Visualizer (Part A — core build) — `docs/stages/stage-10.md`
-- [ ] Stage 11 — DNA, RNA & Protein: Central Dogma Visualizer (Part B — complete, harden & prove) — `docs/stages/stage-11.md`
+- [x] Stage 11 — DNA, RNA & Protein: Central Dogma Visualizer (Part B — complete, harden & prove) — `docs/stages/stage-11.md`
 - [ ] Stage 12 — Genetics Lab: Inheritance, Punnett, Pedigree & Traits (Part A — core build) — `docs/stages/stage-12.md`
 - [ ] Stage 13 — Genetics Lab: Inheritance, Punnett, Pedigree & Traits (Part B — complete, harden & prove) — `docs/stages/stage-13.md`
 - [ ] Stage 14 — Physiology I: Heart, Circulation & Blood (Part A — core build) — `docs/stages/stage-14.md`
@@ -292,6 +292,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 08 | `docs/stage-reports/stage-08.md`, `docs/screenshots/stage-08/` | SVG cell view; initial JS 84.8 KB gzip | 3 cell types, 12 organelles, 4 transport modes sim; 71 unit + 3 cell E2E pass |
 | 2026-12-23 | 09 | `docs/stage-reports/stage-09.md`, `docs/screenshots/stage-09/` | SVG cell view; JS 84.8 KB gzip | Cutaway, zoom-to-organelle, scale bar, misconception callouts; 71 unit + 4 cell E2E pass |
 | 2026-12-23 | 10 | `docs/stage-reports/stage-10.md`, `docs/screenshots/stage-10/` | DOM/SVG DNA lab; initial JS 89.9 KB gzip | Helix builder, transcription, translation, interactive codon table; 82 unit + 4 DNA E2E pass |
+| 2026-12-23 | 11 | `docs/stage-reports/stage-11.md`, `docs/screenshots/stage-11/` | DOM/SVG lab; initial JS 92.7 KB gzip | Mutation lab + protein fold toy; 82 unit + 6 DNA E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -303,6 +304,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 08 | `docs/stage-reports/stage-08.md`, `docs/screenshots/stage-08/` | SVG cell view; initial JS 84.8 KB gzip | 3 cell types, 12 organelles, 4 transport modes sim; 71 unit + 3 cell E2E pass |
 | 2026-12-23 | 09 | `docs/stage-reports/stage-09.md`, `docs/screenshots/stage-09/` | SVG cell view; JS 84.8 KB gzip | Cutaway, zoom-to-organelle, scale bar, misconception callouts; 71 unit + 4 cell E2E pass |
 | 2026-12-23 | 10 | `docs/stage-reports/stage-10.md`, `docs/screenshots/stage-10/` | DOM/SVG DNA lab; initial JS 89.9 KB gzip | Helix builder, transcription, translation, interactive codon table; 82 unit + 4 DNA E2E pass |
+| 2026-12-23 | 11 | `docs/stage-reports/stage-11.md`, `docs/screenshots/stage-11/` | DOM/SVG lab; initial JS 92.7 KB gzip | Mutation lab + protein fold toy; 82 unit + 6 DNA E2E pass |
 
 ## Decision summary
 

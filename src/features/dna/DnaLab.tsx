@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { useSettings } from '@/features/settings/useSettings';
-import { Button, Panel, Tabs, Toggle } from '@/design/components';
+import { Button, Panel, Slider, Tabs, Toggle } from '@/design/components';
 import {
   CODON_KEYS,
+  classifyMutation,
+  foldChain,
+  type MutationType,
   INTRON_RANGE,
   codonToAminoAcid,
   complementStrand,
@@ -16,7 +19,7 @@ import {
   type DnaBase,
 } from '@/sim/dna';
 
-type DnaTab = 'build' | 'transcribe' | 'translate';
+type DnaTab = 'build' | 'transcribe' | 'translate' | 'mutate' | 'fold';
 
 const BASE_COLORS: Record<string, string> = {
   A: '#ef4444',
@@ -108,6 +111,8 @@ export function DnaLab() {
           { id: 'build', label: t('dna.tab.build') },
           { id: 'transcribe', label: t('dna.tab.transcribe') },
           { id: 'translate', label: t('dna.tab.translate') },
+          { id: 'mutate', label: t('dna.tab.mutate') },
+          { id: 'fold', label: t('dna.tab.fold') },
         ]}
       />
 
@@ -294,6 +299,20 @@ export function DnaLab() {
       )}
 
       {tab === 'translate' && <TranslationPanel mrna={mrna.join('')} splice={splice} />}
+      {tab === 'mutate' && (
+        <>
+          <MutationPanel
+            dna={dna}
+            onApply={(next) => {
+              setDna(next);
+              setTemplate(complementStrand(next));
+              setTxIndex(0);
+              setTxRunning(false);
+            }}
+          />
+        </>
+      )}
+      {tab === 'fold' && <ProteinFoldPanel />}
     </section>
   );
 }
@@ -494,5 +513,262 @@ function TranslationPanel({ mrna, splice }: { mrna: string; splice: boolean }) {
         </details>
       </Panel>
     </div>
+  );
+}
+
+function MutationPanel({ dna, onApply }: { dna: DnaBase[]; onApply: (next: DnaBase[]) => void }) {
+  const { t, locale } = useI18n();
+  const [type, setType] = useState<MutationType>('substitution');
+  const [position, setPosition] = useState(5);
+  const [base, setBase] = useState<DnaBase>('A');
+  const pos = Math.max(0, Math.min(dna.length - 1, position - 1));
+  const result = useMemo(
+    () => classifyMutation(dna, type, pos, base, true),
+    [dna, type, pos, base],
+  );
+  const [applied, setApplied] = useState(false);
+  return (
+    <Panel title={t('mutation.title')}>
+      <p>{t('mutation.hint')}</p>
+      <div className="row" role="group" aria-label={t('mutation.type')}>
+        {(['substitution', 'insertion', 'deletion'] as MutationType[]).map((m) => (
+          <Button
+            key={m}
+            variant={type === m ? 'primary' : 'default'}
+            aria-pressed={type === m}
+            onClick={() => {
+              setType(m);
+              setApplied(false);
+            }}
+          >
+            {t(`mutation.${m}` as Parameters<typeof t>[0])}
+          </Button>
+        ))}
+      </div>
+      <div className="field">
+        <label htmlFor="mut-pos">
+          {t('mutation.position')}: {position}
+        </label>
+        <input
+          id="mut-pos"
+          type="range"
+          min={1}
+          max={dna.length}
+          value={position}
+          onChange={(e) => {
+            setPosition(Number(e.target.value));
+            setApplied(false);
+          }}
+        />
+      </div>
+      {type !== 'deletion' && (
+        <div className="field">
+          <span>{t('mutation.base')}</span>
+          <select
+            aria-label={t('mutation.base')}
+            value={base}
+            onChange={(e) => {
+              setBase(e.target.value as DnaBase);
+              setApplied(false);
+            }}
+          >
+            {['A', 'T', 'C', 'G'].map((b) => (
+              <option key={b} value={b}>
+                {b}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      <div className="stack" data-testid="mutation-result" aria-live="polite">
+        <div className="row">
+          <span className="badge">
+            {t('mutation.effect')}: {t(`mutation.${result.effect}` as Parameters<typeof t>[0])}
+          </span>
+          <span className="badge">
+            {locale === 'fa' ? t('mutation.reference') : 'Reference'}:{' '}
+            {result.referenceProtein || '—'}
+          </span>
+          <span className="badge">
+            {locale === 'fa' ? t('mutation.mutant') : 'Mutant'}: {result.mutantProtein || '—'}
+          </span>
+        </div>
+        <div className="row" aria-label={t('mutation.mutatedDna')}>
+          {dna.map((b, i) => (
+            <span
+              key={i}
+              className="badge"
+              style={{
+                background: result.dna[i] !== b ? 'var(--color-warning-bg)' : undefined,
+                borderColor: i === pos ? 'var(--color-primary)' : undefined,
+              }}
+            >
+              {i + 1}:{b}→{result.dna[i] ?? '·'}
+            </span>
+          ))}
+        </div>
+        <p>{t(`mutation.explain.${result.effect}` as Parameters<typeof t>[0])}</p>
+      </div>
+      <div className="row" style={{ marginBlockStart: '0.5rem' }}>
+        <Button
+          variant="primary"
+          disabled={applied}
+          onClick={() => {
+            onApply(result.dna);
+            setApplied(true);
+          }}
+        >
+          {applied ? t('mutation.applied') : t('mutation.apply')}
+        </Button>
+        <details style={{ fontSize: 'var(--text-small)' }}>
+          <summary>{t('part.source')}</summary>
+          <p>{t('mutation.source')}</p>
+        </details>
+      </div>
+    </Panel>
+  );
+}
+
+const FOLD_DEMO_MRNA = [
+  'AUG',
+  'GUC',
+  'AUU',
+  'UUG',
+  'UUU',
+  'GAA',
+  'AAA',
+  'GAC',
+  'UGC',
+  'CAU',
+  'GGA',
+  'CCU',
+  'UAC',
+  'UAA',
+];
+
+function ProteinFoldPanel() {
+  const { t, locale } = useI18n();
+  const settings = useSettings();
+  const [foldAmount, setFoldAmount] = useState(0);
+  const [folding, setFolding] = useState(false);
+  const chain = useMemo(
+    () =>
+      translate(FOLD_DEMO_MRNA.join('').split('') as Parameters<typeof translate>[0]).aminoAcids,
+    [],
+  );
+  const folded = useMemo(() => foldChain(chain), [chain]);
+  const unfolded = useMemo(
+    () =>
+      chain.map((aa, i) => ({
+        ...folded[i]!,
+        x: -120 + (240 * i) / Math.max(1, chain.length - 1),
+        y: (i % 2 === 0 ? -1 : 1) * 12,
+        abbr: aa.abbr,
+        hydrophobic: aa.hydrophobic,
+      })),
+    [chain, folded],
+  );
+
+  useEffect(() => {
+    if (!folding) return;
+    if (foldAmount >= 100) {
+      setFolding(false);
+      return;
+    }
+    const id = window.setTimeout(() => setFoldAmount((v) => Math.min(100, v + 5)), 55);
+    return () => window.clearTimeout(id);
+  }, [folding, foldAmount]);
+
+  const startFold = () => {
+    if (settings.reduceMotion) {
+      setFoldAmount(100);
+      setFolding(false);
+      return;
+    }
+    setFoldAmount(0);
+    setFolding(true);
+  };
+
+  const points = folded.map((p, i) => {
+    const u = unfolded[i]!;
+    const k = foldAmount / 100;
+    return { ...p, x: u.x + (p.x - u.x) * k, y: u.y + (p.y - u.y) * k };
+  });
+
+  return (
+    <Panel title={t('fold.title')}>
+      <p>{t('fold.hint')}</p>
+      <p className="badge">
+        {t('fold.illustrative')} {t('honesty.simplification')}
+      </p>
+      <Slider
+        label={t('fold.amount')}
+        value={foldAmount}
+        min={0}
+        max={100}
+        onChange={setFoldAmount}
+        valueText={`${foldAmount}%`}
+      />
+      <div className="row">
+        <Button variant="primary" onClick={startFold} disabled={folding}>
+          {t('fold.animate')}
+        </Button>
+        <Button
+          onClick={() => {
+            setFoldAmount(0);
+            setFolding(false);
+          }}
+        >
+          {t('fold.reset')}
+        </Button>
+      </div>
+      <svg
+        viewBox="-150 -110 300 220"
+        role="img"
+        aria-label={t('fold.visual')}
+        data-testid="fold-visual"
+        style={{
+          inlineSize: '100%',
+          maxBlockSize: '18rem',
+          background: 'var(--color-surface-2)',
+          borderRadius: '1rem',
+          marginBlockStart: '0.5rem',
+        }}
+      >
+        <polyline
+          points={points.map((p) => `${p.x},${p.y}`).join(' ')}
+          fill="none"
+          stroke="var(--color-border)"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        {points.map((p, i) => (
+          <g key={i}>
+            <circle
+              cx={p.x}
+              cy={p.y}
+              r="11"
+              fill={p.hydrophobic ? '#f59e0b' : '#3b82f6'}
+              stroke="#fff"
+              strokeWidth="1.5"
+            />
+            <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="8" fill="#fff" fontWeight="700">
+              {p.abbr}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <p className="row" style={{ fontSize: 'var(--text-small)' }}>
+        <span className="badge" style={{ borderColor: '#f59e0b' }}>
+          {t('fold.hydrophobic')}: {chain.filter((a) => a.hydrophobic).length}
+        </span>
+        <span className="badge" style={{ borderColor: '#3b82f6' }}>
+          {t('fold.hydrophilic')}: {chain.filter((a) => !a.hydrophobic).length}
+        </span>
+      </p>
+      <p style={{ fontSize: 'var(--text-small)', color: 'var(--color-muted)' }}>
+        {chain.map((a) => (locale === 'fa' ? a.fa : a.abbr)).join(' · ')}
+      </p>
+    </Panel>
   );
 }
