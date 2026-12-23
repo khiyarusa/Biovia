@@ -310,6 +310,7 @@ For whoever picks this up next, human or agent.
 | 38 | Release 1.0 Packaging & Docs Part A | done (desktop bundle blocker recorded) | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/`, 187 unit + 2 help E2E pass, CI green on stage commit |
 | 39 | Release 1.0 Launch QA Part B | done (desktop installers unsigned/unavailable, recorded) | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, GitHub Release v1.0.0 assets+checksums, CI green on stage commit |
 | 40 | v2 truth audit, baseline, budgets & harness | done | `docs/stage-reports/stage-40.md`, `docs/v2-audit-v1.md`, `docs/budgets-v2.md`, `docs/screenshots/stage-40/`, `docs/perf/stage-40.json`, 188 unit pass, CI green on stage commit |
+| 41 | Design system 2.0 tokens/components | done | `docs/stage-reports/stage-41.md`, `docs/screenshots/stage-41/`, `docs/perf/stage-41.json`, 191 unit pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -399,6 +400,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 38 | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/` | v1.0.0; initial JS 111.3 KB gzip | Version 1.0.0 single-source, Tauri NSIS/MSI/DMG/AppImage/deb config+icons+metadata, in-app Help/FAQ/troubleshooting/release notes, repo docs+CHANGELOG; 187 unit + 2 help E2E pass; desktop installers blocked (no Rust toolchain) |
 | 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0 (tag commit 8b648f8, CI run 51462441094); desktop installers not built/signed (blocker recorded honestly) |
 | 2026-12-24 | 40 | `docs/stage-reports/stage-40.md`, `docs/v2-audit-v1.md`, `docs/budgets-v2.md`, `docs/screenshots/stage-40/`, `docs/perf/stage-40.json` | SwiftShader + 4x CPU: high 1.8 fps / potato 3.3 fps; entry JS 111.3 KB gzip | Audit, per-tier budget table, generic v2 harness + CI artifact job; 188 unit tests pass |
+| 2026-12-24 | 41 | `docs/stage-reports/stage-41.md`, `docs/screenshots/stage-41/`, `docs/perf/stage-41.json` | SwiftShader + 4x CPU: high 1.7 / potato 2.9 fps; entry JS 111.4 KB gzip | Design tokens 2.0 typed+CSS, rebuilt components, contrast+token parity tests; 191 unit tests pass |
 
 ## Decision summary
 

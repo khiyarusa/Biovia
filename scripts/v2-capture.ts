@@ -189,6 +189,8 @@ try {
     '41': [
       { name: 'kit-en-light', url: `${DEV}/__kit`, lang: 'en', theme: 'light' },
       { name: 'kit-fa-dark', url: `${DEV}/__kit?lang=fa`, lang: 'fa', theme: 'dark' },
+      { name: 'kit-fa-light', url: `${DEV}/__kit?lang=fa`, lang: 'fa', theme: 'light' },
+      { name: 'kit-en-dark', url: `${DEV}/__kit`, lang: 'en', theme: 'dark' },
       {
         name: 'body-mobile-en',
         url: exploreUrl('body', 'en'),

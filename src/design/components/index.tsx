@@ -3,16 +3,38 @@ import { useId, useState, type ReactNode } from 'react';
 export function Button({
   children,
   variant = 'default',
+  loading = false,
+  className = '',
+  disabled,
   ...rest
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'default' | 'primary' | 'ghost' | 'danger';
+  loading?: boolean;
 }) {
-  const cls = variant === 'default' ? '' : `btn-${variant}`;
+  const cls = ['btn', `btn-${variant}`, loading ? 'btn-loading' : '', className]
+    .filter(Boolean)
+    .join(' ');
   return (
-    <button className={cls} {...rest}>
+    <button
+      className={cls}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...rest}
+    >
+      {loading && <span className="btn-spinner" aria-hidden="true" />}
       {children}
     </button>
   );
+}
+
+export function Badge({
+  children,
+  tone = 'neutral',
+}: {
+  children: ReactNode;
+  tone?: 'neutral' | 'primary' | 'warning';
+}) {
+  return <span className={`badge badge-${tone}`}>{children}</span>;
 }
 
 export function Card({
@@ -25,8 +47,8 @@ export function Card({
   icon?: ReactNode;
 }) {
   return (
-    <section className="panel">
-      <h3>
+    <section className="panel card">
+      <h3 className="card-title">
         {icon}
         {title}
       </h3>
@@ -48,9 +70,9 @@ export function Panel({
 }) {
   return (
     <section className="panel" aria-label={title}>
-      <div className="row">
-        <h2 style={{ margin: 0, fontSize: '1.1rem' }}>{title}</h2>
-        <span style={{ flex: 1 }} />
+      <div className="panel-head">
+        <h2 className="panel-title">{title}</h2>
+        <span className="spacer" />
         {onClose && (
           <Button variant="ghost" onClick={onClose} aria-label={closeLabel}>
             {closeLabel ?? '×'}
@@ -85,9 +107,9 @@ export function Dialog({
       }}
     >
       <div className="dialog" role="dialog" aria-modal="true" aria-label={title}>
-        <div className="row">
-          <h2 style={{ margin: 0 }}>{title}</h2>
-          <span style={{ flex: 1 }} />
+        <div className="panel-head">
+          <h2 className="panel-title">{title}</h2>
+          <span className="spacer" />
           <Button variant="ghost" onClick={onClose} aria-label={closeLabel}>
             ×
           </Button>
@@ -110,7 +132,7 @@ export function Toast({
   return (
     <div className="toast" role="status">
       {message}
-      <button type="button" className="btn-ghost" onClick={onDismiss}>
+      <button type="button" className="btn btn-ghost" onClick={onDismiss}>
         {dismissLabel}
       </button>
     </div>
@@ -173,9 +195,11 @@ export function Toggle({
         type="button"
         role="switch"
         aria-checked={checked}
+        className="toggle-switch"
         onClick={() => onChange(!checked)}
       >
-        {checked ? '●' : '○'}
+        <span className="toggle-knob" aria-hidden="true" />
+        <span className="sr-only">{checked ? 'on' : 'off'}</span>
       </button>
     </div>
   );
@@ -197,6 +221,8 @@ export function Tabs<T extends string>({
       {tabs.map((tab) => (
         <button
           key={tab.id}
+          type="button"
+          className="tab"
           role="tab"
           aria-selected={value === tab.id}
           onClick={() => onChange(tab.id)}

@@ -30,6 +30,10 @@ export function KitGallery() {
             <Button variant="primary">{t('kit.button.primary')}</Button>
             <Button variant="ghost">{t('kit.button.ghost')}</Button>
             <Button variant="danger">{t('kit.button.danger')}</Button>
+            <Button variant="primary" loading>
+              {t('loading.label')}
+            </Button>
+            <Button disabled>{t('kit.button.default')}</Button>
           </div>
         </Card>
         <Card title={t('kit.panel')}>
@@ -52,7 +56,7 @@ export function KitGallery() {
             />
             <Progress value={slider} label={t('kit.progress')} />
             <Tooltip label={t('kit.tooltip')}>
-              <span className="badge">{t('kit.hover')}</span>
+              <span className="badge badge-primary">{t('kit.hover')}</span>
             </Tooltip>
           </div>
         </Card>
