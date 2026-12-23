@@ -43,7 +43,7 @@ Where things stand, without rounding up.
   - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
 - **Science content data:** schema specified in docs/01 and 05, content not authored
   - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
-- **Releases:** none; no version number has been earned yet
+- **Releases:** 1.0.0 web bundle published with SHA256SUMS; desktop Tauri installers configured but unbuilt/unsigned (blocker recorded)
   - Performance check: measure this on the weak-system profile before calling it done.
 - **Next action:** creator approves the spec, then Stage 00 begins
   - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
@@ -263,7 +263,7 @@ For whoever picks this up next, human or agent.
   - Performance check: measure this on the weak-system profile before calling it done.
 - Keep this file boring and factual; excitement belongs in the app
   - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
-- **Last updated:** 2026-12-23, Stage 00 complete
+- **Last updated:** 2026-12-23, Stage 39 complete — Release 1.0.0 published at https://github.com/khiyarusa/Biovia/releases/tag/v1.0.0
   - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
 
 ## Stage table
@@ -356,7 +356,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 36 | `docs/stage-reports/stage-36.md`, `docs/screenshots/stage-36/` | Initial JS 110.8 KB gzip; Explore3D 136.5 KB gzip; diagnostics within budget | Per-mode budgets in CI, 4-core medium tuning, 3D stats diagnostics, focus outline, axe 10 routes + keyboard E2E; 184 unit + 3 perf/a11y E2E pass |
 | 2026-12-23 | 37 | `docs/stage-reports/stage-37.md`, `docs/screenshots/stage-37/` | Initial JS 111.0 KB gzip; Explore3D 136.5 KB gzip; CSS 3.1 KB gzip | High contrast, larger text, colorblind palette persisted; bug-bash states/focus; 185 unit + 3 a11y E2E + 1 perf E2E pass |
 | 2026-12-23 | 38 | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/` | v1.0.0; initial JS 111.3 KB gzip | Version 1.0.0 single-source, Tauri NSIS/MSI/DMG/AppImage/deb config+icons+metadata, in-app Help/FAQ/troubleshooting/release notes, repo docs+CHANGELOG; 187 unit + 2 help E2E pass; desktop installers blocked (no Rust toolchain) |
-| 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0; desktop installers not built/signed (blocker recorded honestly) |
+| 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0 (tag commit 8b648f8, CI run 51462441094); desktop installers not built/signed (blocker recorded honestly) |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -396,7 +396,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 36 | `docs/stage-reports/stage-36.md`, `docs/screenshots/stage-36/` | Initial JS 110.8 KB gzip; Explore3D 136.5 KB gzip; diagnostics within budget | Per-mode budgets in CI, 4-core medium tuning, 3D stats diagnostics, focus outline, axe 10 routes + keyboard E2E; 184 unit + 3 perf/a11y E2E pass |
 | 2026-12-23 | 37 | `docs/stage-reports/stage-37.md`, `docs/screenshots/stage-37/` | Initial JS 111.0 KB gzip; Explore3D 136.5 KB gzip; CSS 3.1 KB gzip | High contrast, larger text, colorblind palette persisted; bug-bash states/focus; 185 unit + 3 a11y E2E + 1 perf E2E pass |
 | 2026-12-23 | 38 | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/` | v1.0.0; initial JS 111.3 KB gzip | Version 1.0.0 single-source, Tauri NSIS/MSI/DMG/AppImage/deb config+icons+metadata, in-app Help/FAQ/troubleshooting/release notes, repo docs+CHANGELOG; 187 unit + 2 help E2E pass; desktop installers blocked (no Rust toolchain) |
-| 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0; desktop installers not built/signed (blocker recorded honestly) |
+| 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0 (tag commit 8b648f8, CI run 51462441094); desktop installers not built/signed (blocker recorded honestly) |
 
 ## Decision summary
 
