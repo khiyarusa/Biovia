@@ -441,6 +441,38 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '19') {
+    const base = 'http://127.0.0.1:4173';
+    for (const [lang, theme, name] of [
+      ['en', 'light', 'endocrine-loop-en.png'],
+      ['fa', 'dark', 'homeostasis-fa.png'],
+    ] as const) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: lang, theme, quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/explore/physiology`, {
+        waitUntil: 'networkidle',
+      });
+      await p
+        .getByRole('tab', {
+          name: lang === 'fa' ? 'گوارش، تنفس و ایمنی' : 'Digestion, breathing & immune',
+        })
+        .click();
+      await p
+        .getByRole('tab', {
+          name: lang === 'fa' ? 'غدد درون‌ریز و هومئوستاز' : 'Endocrine & homeostasis',
+          exact: true,
+        })
+        .click();
+      await p
+        .getByRole('button', {
+          name: lang === 'fa' ? 'شبیه‌سازی غذا (۲۴ دقیقه)' : 'Simulate meal (24 min)',
+        })
+        .click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light

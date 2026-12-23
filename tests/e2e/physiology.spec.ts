@@ -85,3 +85,16 @@ test('digestion enzyme, breathing and immune matching work', async ({ page }) =>
   await expect(page.getByTestId('antibody-result')).toContainText('Match');
   await expect(page.getByText('How vaccines train immunity')).toBeVisible();
 });
+
+test('endocrine glucose loop and homeostasis dashboard respond to controls', async ({ page }) => {
+  await openPhys(page);
+  await page.getByRole('tab', { name: 'Digestion, breathing & immune' }).click();
+  await page.getByRole('tab', { name: 'Endocrine & homeostasis', exact: true }).click();
+  const glucose = page.getByTestId('glucose-result');
+  await expect(glucose).toContainText('90');
+  await page.getByRole('button', { name: 'Simulate meal (24 min)' }).click();
+  await expect(glucose).not.toContainText('Insulin (toy units): 10');
+  await page.getByRole('slider', { name: 'Body temperature' }).fill('35');
+  await expect(page.getByTestId('homeo-result')).toContainText('Shiver');
+  await expect(page.getByTestId('homeo-result')).toContainText('Not medical advice');
+});

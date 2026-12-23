@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { Button, Panel, Slider, Tabs } from '@/design/components';
+import { EndocrineLab } from '@/features/physio/EndocrineLab';
 import {
   ANTIBODY_KEYS,
   ENZYMES,
@@ -14,7 +15,7 @@ import {
   type EnzymeId,
 } from '@/sim/bodySystems';
 
-type SysTab = 'digestion' | 'breathing' | 'immune';
+type SysTab = 'digestion' | 'breathing' | 'immune' | 'endocrine';
 
 export function SystemsLab() {
   const { t, locale } = useI18n();
@@ -44,6 +45,7 @@ export function SystemsLab() {
           { id: 'digestion', label: t('systems.tab.digestion') },
           { id: 'breathing', label: t('systems.tab.breathing') },
           { id: 'immune', label: t('systems.tab.immune') },
+          { id: 'endocrine', label: t('systems.tab.endocrine') },
         ]}
       />
       <div style={{ marginBlockStart: '0.75rem' }}>
@@ -219,6 +221,7 @@ export function SystemsLab() {
             </p>
           </Panel>
         )}
+        {tab === 'endocrine' && <EndocrineLab />}
       </div>
     </section>
   );

@@ -34,3 +34,34 @@ describe('digestion, breathing and immune toy models', () => {
     expect(immunePhaseAt(21)).toBe('memory');
   });
 });
+
+describe('endocrine glucose feedback and homeostasis', () => {
+  it('meal raises glucose then insulin brings it down', async () => {
+    const { stepGlucose } = await import('@/sim/bodySystems');
+    let s = { glucose: 90, insulin: 10 };
+    s = stepGlucose(s, 40, 3);
+    expect(s.glucose).toBeGreaterThan(90);
+    let high = s;
+    for (let i = 0; i < 12; i++) high = stepGlucose(high, 0, 3);
+    expect(high.glucose).toBeLessThan(s.glucose);
+    expect(high.insulin).toBeGreaterThanOrEqual(0);
+  });
+  it('homeostasis responses label low/ok/high states', async () => {
+    const { homeostasisResponses } = await import('@/sim/bodySystems');
+    expect(homeostasisResponses(35, 60, 30)).toEqual({
+      tempKey: 'homeo.tempLow',
+      glucoseKey: 'homeo.glucoseLow',
+      waterKey: 'homeo.waterLow',
+    });
+    expect(homeostasisResponses(37, 95, 60)).toEqual({
+      tempKey: 'homeo.tempOk',
+      glucoseKey: 'homeo.glucoseOk',
+      waterKey: 'homeo.waterOk',
+    });
+    expect(homeostasisResponses(39.5, 180, 90)).toEqual({
+      tempKey: 'homeo.tempHigh',
+      glucoseKey: 'homeo.glucoseHigh',
+      waterKey: 'homeo.waterHigh',
+    });
+  });
+});
