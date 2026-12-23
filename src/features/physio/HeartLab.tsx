@@ -165,7 +165,7 @@ export function HeartLab() {
         style={{ marginBlockStart: '0.5rem' }}
       >
         <span className="badge">
-          {t('heart.output')}: {result.cardiacOutputLMin} L/min
+          {result.heartRate} bpm · {t('heart.output')}: {result.cardiacOutputLMin} L/min
         </span>
         <span className="badge">
           {t('heart.flow')}: {Math.round(result.flowIndex * 100)}%
