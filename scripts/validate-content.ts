@@ -15,6 +15,7 @@ import {
   GROWTH_EXAMPLES,
   VIRUS_CYCLE,
   VIRUS_CELL_COMPARE,
+  FUNGUS_LIFECYCLE,
 } from '../src/content/micro';
 
 const entities = validateEntities(JSON.parse(readFileSync('content/fixture.json', 'utf8')));
@@ -32,6 +33,7 @@ const micro = validateMicroData({
   growth: GROWTH_EXAMPLES,
   cycle: VIRUS_CYCLE,
   compare: VIRUS_CELL_COMPARE,
+  lifecycle: FUNGUS_LIFECYCLE,
 });
 const enKeys = Object.keys(JSON.parse(readFileSync('src/i18n/en.json', 'utf8')));
 const faKeys = Object.keys(JSON.parse(readFileSync('src/i18n/fa.json', 'utf8')));
@@ -43,5 +45,5 @@ if (missingFa.length || missingEn.length) {
   );
 }
 console.log(
-  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${enKeys.length} i18n keys with parity.`,
+  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${micro.lifecycle.length} fungus lifecycle steps, ${enKeys.length} i18n keys with parity.`,
 );

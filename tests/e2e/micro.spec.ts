@@ -41,3 +41,31 @@ test('micro lab renders in Persian RTL', async ({ page }) => {
   await page.getByRole('tab', { name: 'چرخهٔ ویروس' }).click();
   await expect(page.getByTestId('virus-step')).toContainText('چسبیدن');
 });
+
+test('fungi grow, decompose to empty state and step lifecycle; microbiome responds', async ({
+  page,
+}) => {
+  await openMicro(page);
+  await page.getByRole('tab', { name: 'Fungi' }).click();
+  const before = await page.getByTestId('fungi-segments').textContent();
+  await page.getByRole('button', { name: 'Grow hyphae network' }).click();
+  const after = await page.getByTestId('fungi-segments').textContent();
+  expect(after).not.toBe(before);
+  for (let i = 0; i < 4; i++)
+    await page.getByRole('button', { name: 'Next life-cycle stage' }).click();
+  await expect(page.getByTestId('fungus-lifecycle')).toContainText('New spores');
+  for (let i = 0; i < 60; i++) {
+    const btn = page.getByRole('button', { name: 'Decompose one step' });
+    if (!(await btn.isVisible())) break;
+    await btn.click();
+  }
+  await expect(page.locator('.state-card[role="status"]')).toContainText('Leaf litter is gone');
+
+  await page.getByRole('tab', { name: 'Gut microbiome' }).click();
+  await page.getByLabel('Fibre').fill('90');
+  await page.getByLabel('Antibiotics exposure').fill('0');
+  await expect(page.getByTestId('microbiome-result')).toContainText('Balanced community');
+  await page.getByLabel('Antibiotics exposure').fill('90');
+  await page.getByLabel('Fibre').fill('5');
+  await expect(page.getByTestId('microbiome-result')).toContainText('Disturbed community');
+});

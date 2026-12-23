@@ -45,18 +45,27 @@ export const compareRowSchema = z.object({
   cell: localized,
 });
 
+export const fungusLifeCycleSchema = z.object({
+  id: z.string().regex(/^[a-z-]+$/),
+  name: localized,
+  detail: localized,
+});
+
 export function validateMicroData(raw: {
   shapes: unknown;
   structures: unknown;
   growth: unknown;
   cycle: unknown;
   compare: unknown;
+  lifecycle?: unknown;
 }) {
   const shapes = z.array(bacteriaShapeSchema).parse(raw.shapes);
   const structures = z.array(bacteriaStructureSchema).parse(raw.structures);
   const growth = z.array(growthExampleSchema).parse(raw.growth);
   const cycle = z.array(virusCycleStepSchema).parse(raw.cycle);
   const compare = z.array(compareRowSchema).parse(raw.compare);
+  const lifecycle =
+    raw.lifecycle === undefined ? [] : z.array(fungusLifeCycleSchema).parse(raw.lifecycle);
 
   const unique = (ids: string[], what: string) => {
     if (new Set(ids).size !== ids.length) throw new Error(`Duplicate ${what} id`);
@@ -90,5 +99,14 @@ export function validateMicroData(raw: {
     'compare row',
   );
   if (compare.length < 3) throw new Error('Expected at least three compare rows');
-  return { shapes, structures, growth, cycle, compare };
+  if (raw.lifecycle !== undefined) {
+    unique(
+      lifecycle.map((l) => l.id),
+      'fungus lifecycle step',
+    );
+    const order = ['spore', 'hypha', 'mycelium', 'fruiting', 'spores'];
+    if (lifecycle.map((l) => l.id).join(',') !== order.join(','))
+      throw new Error('Fungus life cycle must be spore, hypha, mycelium, fruiting, spores');
+  }
+  return { shapes, structures, growth, cycle, compare, lifecycle };
 }

@@ -106,3 +106,90 @@ export function nextVirusStep(current: number, total: number): number {
 export function prevVirusStep(current: number): number {
   return Math.max(0, current - 1);
 }
+
+export interface HyphaSegment {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  depth: number;
+}
+
+/** Deterministic hyphae branching growth, bounded by maxSegments. */
+export function growHyphae(
+  segments: HyphaSegment[],
+  steps: number,
+  seed = 1,
+  maxSegments = 120,
+): HyphaSegment[] {
+  const rng = mulberry32(seed);
+  const next = [...segments];
+  const count = Math.max(0, Math.round(clamp(steps, 0, 200)));
+  for (let i = 0; i < count && next.length < maxSegments; i++) {
+    const parent = next[Math.floor(rng() * next.length)] ?? next[0];
+    if (!parent) break;
+    const angle = (rng() - 0.5) * 1.6 + (parent.x2 > parent.x1 ? 0.2 : -0.2);
+    const length = 10 + rng() * 14;
+    const x2 = clamp(parent.x2 + Math.cos(angle) * length, 4, 296);
+    const y2 = clamp(parent.y2 + Math.sin(angle) * length, 4, 196);
+    next.push({ x1: parent.x2, y1: parent.y2, x2, y2, depth: parent.depth + 1 });
+  }
+  return next.slice(0, maxSegments);
+}
+
+export function initialHyphae(): HyphaSegment[] {
+  return [{ x1: 150, y1: 100, x2: 165, y2: 92, depth: 0 }];
+}
+
+export function decomposeStep(matter: number, fungalActivity = 0.5): number {
+  const m = clamp(matter, 0, 100);
+  const a = clamp(fungalActivity, 0, 1);
+  const next = m * (1 - 0.08 - a * 0.12);
+  return Number(clamp(next < 0.5 ? 0 : next, 0, 100).toFixed(2));
+}
+
+export interface MicrobiomeInputs {
+  fiber: number; // 0..100
+  antibiotics: number; // 0..100
+  diversity: number; // 0..100
+}
+
+export interface MicrobiomeOutcome {
+  goodShare: number; // 0..1
+  diversityScore: number; // 0..1
+  state: 'balanced' | 'disturbed';
+}
+
+/** Toy gut community balance: bounded 0..1, no randomness. */
+export function microbiomeOutcome(inputs: MicrobiomeInputs): MicrobiomeOutcome {
+  const fiber = clamp(inputs.fiber, 0, 100);
+  const antibiotics = clamp(inputs.antibiotics, 0, 100);
+  const diversity = clamp(inputs.diversity, 0, 100);
+  const goodShare = clamp(
+    0.25 + fiber * 0.005 + diversity * 0.003 - antibiotics * 0.005,
+    0.05,
+    0.95,
+  );
+  const diversityScore = clamp(
+    (diversity / 100) * (1 - antibiotics * 0.006) + (fiber / 100) * 0.2,
+    0,
+    1,
+  );
+  return {
+    goodShare: Number(goodShare.toFixed(3)),
+    diversityScore: Number(diversityScore.toFixed(3)),
+    state: diversityScore >= 0.45 && goodShare >= 0.4 ? 'balanced' : 'disturbed',
+  };
+}
+
+export interface MicroLod {
+  maxHyphaeSegments: number;
+  showRoleCards: boolean;
+}
+
+export function microLod(tier: 'ultra' | 'high' | 'medium' | 'low' | 'potato'): MicroLod {
+  if (tier === 'potato') return { maxHyphaeSegments: 24, showRoleCards: false };
+  if (tier === 'low') return { maxHyphaeSegments: 48, showRoleCards: false };
+  if (tier === 'medium') return { maxHyphaeSegments: 80, showRoleCards: true };
+  return { maxHyphaeSegments: 120, showRoleCards: true };
+}

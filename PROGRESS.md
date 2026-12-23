@@ -94,7 +94,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 22 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part A — core build) — `docs/stages/stage-22.md`
 - [x] Stage 23 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part B — complete, harden & prove) — `docs/stages/stage-23.md`
 - [x] Stage 24 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part A — core build) — `docs/stages/stage-24.md`
-- [ ] Stage 25 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part B — complete, harden & prove) — `docs/stages/stage-25.md`
+- [x] Stage 25 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part B — complete, harden & prove) — `docs/stages/stage-25.md`
 - [ ] Stage 26 — Plant Biology: Photosynthesis, Growth & Life Cycles (Part A — core build) — `docs/stages/stage-26.md`
 - [ ] Stage 27 — Plant Biology: Photosynthesis, Growth & Life Cycles (Part B — complete, harden & prove) — `docs/stages/stage-27.md`
 - [ ] Stage 28 — Missions, Learning Paths & Guided Discovery (Part A — core build) — `docs/stages/stage-28.md`
@@ -220,6 +220,7 @@ Why things are the way they are, so they are not re-argued weekly.
 - 2026-12-23 (Stage 22): Evolution content lives in `src/content/evolution.ts` with a zod validator (repo convention) and pure sims in `src/sim/evolution.ts`; fossils and misconception cards shipped in Part A because the Stage 22 task list and E2E require them, hardening deferred to Stage 23. Tree labels declutter below 125% zoom to avoid collisions.
 - 2026-12-23 (Stage 23): Evolution lab is DOM/SVG only, so adaptive quality trims SVG density (histogram bars, labels, timeline markers) instead of GPU settings; defined in `evolutionLod` with unit test.
 - 2026-12-23 (Stage 24): Micro lab split per stage files — Part A ships bacteria, virus, resistance; fungi and microbiome land in Part B. SIM diagram colony limited to small SVG glyphs; 5000-instance WebGL colony not built (recorded gap).
+- 2026-12-23 (Stage 25): Micro adaptive quality caps hyphae segments and hides secondary role cards on low/potato tiers; microbiome remains a labelled non-medical toy.
 
 - Home has three choices — Explore, Missions, Library — to prevent clutter creep
   - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
@@ -279,6 +280,7 @@ For whoever picks this up next, human or agent.
 | 22 | Evolution & Phylogeny Part A | done | `docs/stage-reports/stage-22.md`, `docs/screenshots/stage-22/`, 126 unit + 3 evolution E2E pass, CI green on stage commit |
 | 23 | Evolution & Phylogeny Part B | done | `docs/stage-reports/stage-23.md`, `docs/screenshots/stage-23/`, 128 unit + 4 evolution E2E pass, CI green on stage commit |
 | 24 | Microbiology Part A | done | `docs/stage-reports/stage-24.md`, `docs/screenshots/stage-24/`, 134 unit + 3 micro E2E pass, CI green on stage commit |
+| 25 | Microbiology Part B | done | `docs/stage-reports/stage-25.md`, `docs/screenshots/stage-25/`, 138 unit + 4 micro E2E pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -312,6 +314,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 22 | `docs/stage-reports/stage-22.md`, `docs/screenshots/stage-22/` | SVG/DOM; sim 1000×200 ≈14 ms/run | Selection/speciation/tree/fossils/myths; 126 unit + 3 evolution E2E pass; CI green on stage commit |
 | 2026-12-23 | 23 | `docs/stage-reports/stage-23.md`, `docs/screenshots/stage-23/` | SVG/DOM; initial JS 86.8 KB gzip; evo chunk 9.2 KB gzip | Validators, states, keyboard/SR mirror, adaptive tier mapping; 128 unit + 4 evolution E2E pass |
 | 2026-12-23 | 24 | `docs/stage-reports/stage-24.md`, `docs/screenshots/stage-24/` | SVG/DOM; initial JS 88.9 KB gzip; micro chunk 6.1 KB gzip | Bacteria shapes/structures/growth curve, virus cycle stepper + compare, resistance sim; 134 unit + 3 micro E2E pass |
+| 2026-12-23 | 25 | `docs/stage-reports/stage-25.md`, `docs/screenshots/stage-25/` | SVG/DOM; initial JS 89.9 KB gzip; micro chunk 8.2 KB gzip | Fungi hyphae/decomposition/lifecycle, microbiome balance, validators, empty states, micro tier LOD; 138 unit + 4 micro E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -337,6 +340,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 22 | `docs/stage-reports/stage-22.md`, `docs/screenshots/stage-22/` | SVG/DOM; sim 1000×200 ≈14 ms/run | Selection/speciation/tree/fossils/myths; 126 unit + 3 evolution E2E pass; CI green on stage commit |
 | 2026-12-23 | 23 | `docs/stage-reports/stage-23.md`, `docs/screenshots/stage-23/` | SVG/DOM; initial JS 86.8 KB gzip; evo chunk 9.2 KB gzip | Validators, states, keyboard/SR mirror, adaptive tier mapping; 128 unit + 4 evolution E2E pass |
 | 2026-12-23 | 24 | `docs/stage-reports/stage-24.md`, `docs/screenshots/stage-24/` | SVG/DOM; initial JS 88.9 KB gzip; micro chunk 6.1 KB gzip | Bacteria shapes/structures/growth curve, virus cycle stepper + compare, resistance sim; 134 unit + 3 micro E2E pass |
+| 2026-12-23 | 25 | `docs/stage-reports/stage-25.md`, `docs/screenshots/stage-25/` | SVG/DOM; initial JS 89.9 KB gzip; micro chunk 8.2 KB gzip | Fungi hyphae/decomposition/lifecycle, microbiome balance, validators, empty states, micro tier LOD; 138 unit + 4 micro E2E pass |
 
 ## Decision summary
 

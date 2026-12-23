@@ -4,8 +4,10 @@ import { Tabs } from '@/design/components';
 import { BacteriaTab } from './BacteriaTab';
 import { VirusTab } from './VirusTab';
 import { ResistanceTab } from './ResistanceTab';
+import { FungiTab } from './FungiTab';
+import { MicrobiomeTab } from './MicrobiomeTab';
 
-type MicroTab = 'bacteria' | 'virus' | 'resistance';
+type MicroTab = 'bacteria' | 'virus' | 'resistance' | 'fungi' | 'microbiome';
 
 export function MicroLab() {
   const { t } = useI18n();
@@ -20,12 +22,16 @@ export function MicroLab() {
           { id: 'bacteria', label: t('micro.tab.bacteria') },
           { id: 'virus', label: t('micro.tab.virus') },
           { id: 'resistance', label: t('micro.tab.resistance') },
+          { id: 'fungi', label: t('micro.tab.fungi') },
+          { id: 'microbiome', label: t('micro.tab.microbiome') },
         ]}
       />
       <div style={{ marginBlockStart: '0.75rem' }}>
         {tab === 'bacteria' && <BacteriaTab />}
         {tab === 'virus' && <VirusTab />}
         {tab === 'resistance' && <ResistanceTab />}
+        {tab === 'fungi' && <FungiTab />}
+        {tab === 'microbiome' && <MicrobiomeTab />}
       </div>
     </section>
   );

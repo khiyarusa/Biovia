@@ -120,3 +120,63 @@ describe('microbiology content', () => {
     ).toThrow(/reversed doubling/);
   });
 });
+
+describe('fungi, microbiome and adaptive density', () => {
+  it('hyphae grow deterministically, stay bounded and respect the tier cap', async () => {
+    const { growHyphae, initialHyphae, microLod } = await import('@/sim/micro');
+    const a = growHyphae(initialHyphae(), 12, 5, 60);
+    const b = growHyphae(initialHyphae(), 12, 5, 60);
+    expect(a).toEqual(b);
+    expect(a.length).toBeGreaterThan(1);
+    expect(a.length).toBeLessThanOrEqual(60);
+    expect(microLod('potato').maxHyphaeSegments).toBeLessThan(microLod('ultra').maxHyphaeSegments);
+    for (const s of a) {
+      expect(s.x2).toBeGreaterThanOrEqual(4);
+      expect(s.x2).toBeLessThanOrEqual(296);
+      expect(s.y2).toBeGreaterThanOrEqual(4);
+      expect(s.y2).toBeLessThanOrEqual(196);
+    }
+  });
+
+  it('decomposition lowers matter and clamps at zero', async () => {
+    const { decomposeStep } = await import('@/sim/micro');
+    let m = 100;
+    for (let i = 0; i < 40; i++) m = decomposeStep(m, 1);
+    expect(m).toBe(0);
+    expect(decomposeStep(100, 0)).toBeLessThan(100);
+  });
+
+  it('microbiome outcome responds to fibre, antibiotics and diversity within bounds', async () => {
+    const { microbiomeOutcome } = await import('@/sim/micro');
+    const good = microbiomeOutcome({ fiber: 90, antibiotics: 0, diversity: 90 });
+    const poor = microbiomeOutcome({ fiber: 5, antibiotics: 90, diversity: 10 });
+    expect(good.goodShare).toBeGreaterThan(poor.goodShare);
+    expect(good.diversityScore).toBeGreaterThan(poor.diversityScore);
+    expect(good.state).toBe('balanced');
+    expect(poor.state).toBe('disturbed');
+    for (const o of [good, poor]) {
+      expect(o.goodShare).toBeGreaterThanOrEqual(0);
+      expect(o.goodShare).toBeLessThanOrEqual(1);
+      expect(o.diversityScore).toBeGreaterThanOrEqual(0);
+      expect(o.diversityScore).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('fungus lifecycle validates in order and rejects bad order', async () => {
+    const { FUNGUS_LIFECYCLE } = await import('@/content/micro');
+    const { validateMicroData } = await import('@/content/microSchema');
+    const base = {
+      shapes: BACTERIA_SHAPES,
+      structures: BACTERIA_STRUCTURES,
+      growth: GROWTH_EXAMPLES,
+      cycle: VIRUS_CYCLE,
+      compare: VIRUS_CELL_COMPARE,
+    };
+    expect(
+      validateMicroData({ ...base, lifecycle: FUNGUS_LIFECYCLE }).lifecycle.map((s) => s.id),
+    ).toEqual(['spore', 'hypha', 'mycelium', 'fruiting', 'spores']);
+    expect(() =>
+      validateMicroData({ ...base, lifecycle: [...FUNGUS_LIFECYCLE].reverse() }),
+    ).toThrow(/life cycle/i);
+  });
+});

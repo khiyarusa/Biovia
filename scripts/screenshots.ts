@@ -513,7 +513,7 @@ try {
     await shoot('en', 'dark', 'virus-cycle.png', 'Virus cycle');
     await shoot('en', 'light', 'resistance-sim.png', 'Antibiotic resistance');
     if (stage === '25') {
-      await shoot('fa', 'dark', 'microbiome-fa.png', 'روده و میکروبیوم');
+      await shoot('fa', 'dark', 'microbiome-fa.png', 'میکروبیوم روده');
     }
   } else if (stage === '22' || stage === '23') {
     const base = 'http://127.0.0.1:4173';

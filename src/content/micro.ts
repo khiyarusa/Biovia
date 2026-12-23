@@ -286,3 +286,91 @@ export const VIRUS_CELL_COMPARE: CompareRow[] = [
     },
   },
 ];
+
+export interface FungusLifeCycleStep {
+  id: string;
+  name: Localized;
+  detail: Localized;
+}
+
+export const FUNGUS_LIFECYCLE: FungusLifeCycleStep[] = [
+  {
+    id: 'spore',
+    name: { en: 'Spore', fa: 'هاگ' },
+    detail: {
+      en: 'Tiny reproductive cells drift in air or water and land on damp material.',
+      fa: 'سلول‌های تولیدمثلی ریز در هوا یا آب جابه‌جا می‌شوند و روی مواد نمناک می‌نشینند.',
+    },
+  },
+  {
+    id: 'hypha',
+    name: { en: 'Hypha', fa: 'ریسه' },
+    detail: {
+      en: 'A spore germinates into a thread-like hypha that grows at its tip.',
+      fa: 'هاگ جوانه می‌زند و ریسهٔ رشته‌ای می‌سازد که از نوک رشد می‌کند.',
+    },
+  },
+  {
+    id: 'mycelium',
+    name: { en: 'Mycelium', fa: 'میسلیوم' },
+    detail: {
+      en: 'Hyphae branch into a hidden network that releases enzymes and absorbs nutrients.',
+      fa: 'ریسه‌ها به شبکه‌ای پنهان شاخه می‌زنند که آنزیم رها می‌کند و مواد مغذی را جذب می‌کند.',
+    },
+  },
+  {
+    id: 'fruiting',
+    name: { en: 'Fruiting body', fa: 'اندام بارده' },
+    detail: {
+      en: 'A mushroom is the visible fruiting body made for spreading spores.',
+      fa: 'قارچ کلاهک‌دار اندام باردهٔ قابل‌دیدنی است که برای پخش هاگ ساخته می‌شود.',
+    },
+  },
+  {
+    id: 'spores',
+    name: { en: 'New spores', fa: 'هاگ‌های تازه' },
+    detail: {
+      en: 'The fruiting body releases new spores and the cycle begins again.',
+      fa: 'اندام بارده هاگ‌های تازه رها می‌کند و چرخه از نو آغاز می‌شود.',
+    },
+  },
+];
+
+export const FUNGUS_ROLES: {
+  id: string;
+  name: Localized;
+  detail: Localized;
+  label: HonestyLabel;
+  source: string;
+}[] = [
+  {
+    id: 'decomposer',
+    name: { en: 'Decomposers', fa: 'تجزیه‌کننده‌ها' },
+    detail: {
+      en: 'Fungi break down dead wood and leaves, recycling carbon and nutrients.',
+      fa: 'قارچ‌ها چوب و برگ مرده را تجزیه می‌کنند و کربن و مواد مغذی را بازیافت می‌کنند.',
+    },
+    label: 'Verified fact',
+    source: BIO,
+  },
+  {
+    id: 'mycorrhiza',
+    name: { en: 'Plant partners', fa: 'همراهان گیاهان' },
+    detail: {
+      en: 'Many fungi partner with plant roots and help them take up water and minerals.',
+      fa: 'بسیاری از قارچ‌ها با ریشهٔ گیاهان هم‌زیستی می‌کنند و به جذب آب و مواد معدنی کمک می‌کنند.',
+    },
+    label: 'Verified fact',
+    source: BIO,
+  },
+  {
+    id: 'yeast',
+    name: { en: 'Single-celled yeasts', fa: 'مخمرهای تک‌سلولی' },
+    detail: {
+      en: 'Some fungi are single cells that ferment sugars and are used in baking.',
+      fa: 'برخی قارچ‌ها تک‌سلولی‌اند، قندها را تخمیر می‌کنند و در نانوایی به کار می‌روند.',
+    },
+    label: 'Verified fact',
+    source: MICRO,
+  },
+];
