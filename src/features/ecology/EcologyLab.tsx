@@ -91,6 +91,7 @@ export function EcologyLab() {
           { id: 'species', label: t('eco.tab.species') },
           { id: 'web', label: t('eco.tab.web') },
           { id: 'populations', label: t('eco.tab.pop') },
+          { id: 'climate', label: t('eco.tab.climate') },
         ]}
       />
       <div style={{ marginBlockStart: '0.75rem' }}>
