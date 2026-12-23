@@ -3,6 +3,17 @@ import { useI18n } from '@/lib/i18n';
 import { Button, Panel, Slider, Tabs } from '@/design/components';
 import { SPECIES, speciesById } from '@/content/ecology';
 import {
+  ecosystemHealth,
+  energyPyramid,
+  invasiveEvent,
+  logisticStep,
+  predatorPreyStep,
+  shannonIndex,
+  simulateClimate,
+  speciesForHabitat,
+  validateFoodWeb,
+} from '@/sim/ecology';
+import {
   energyPyramid,
   invasiveEvent,
   logisticStep,
