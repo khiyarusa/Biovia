@@ -289,7 +289,7 @@ try {
       await p.screenshot({ path: `${outDir}/protein-fold-fa.png`, fullPage: true });
       await ctx.close();
     }
-  } else if (stage === '12' || stage === '13') {
+  } else if (stage === '12') {
     const base = 'http://127.0.0.1:4173';
     {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -318,6 +318,28 @@ try {
       await p.getByRole('tab', { name: 'Breeding sim' }).click();
       await p.waitForTimeout(400);
       await p.screenshot({ path: `${outDir}/breeding-sim-en.png`, fullPage: true });
+      await ctx.close();
+    }
+  } else if (stage === '13') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/genetics`, { waitUntil: 'networkidle' });
+      await p.getByRole('tab', { name: 'Pedigree builder' }).click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/pedigree-builder-en.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'fa', theme: 'dark', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa#/explore/genetics`, { waitUntil: 'networkidle' });
+      await p.getByRole('tab', { name: 'سازندهٔ شجره‌نامه' }).click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/pedigree-builder-fa.png`, fullPage: true });
       await ctx.close();
     }
   } else {

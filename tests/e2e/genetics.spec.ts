@@ -54,3 +54,19 @@ test('genetics lab renders in Persian RTL', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByTestId('genetics-lab')).toContainText('کتابخانهٔ صفت‌ها');
 });
+
+test('pedigree builder infers carriers, adds child, toggles affected and shows risk disclaimer', async ({
+  page,
+}) => {
+  await openGenetics(page);
+  await page.getByRole('tab', { name: 'Pedigree builder' }).click();
+  await expect(page.getByTestId('pedigree-inference')).toContainText('Mina: Aa');
+  await expect(page.getByTestId('pedigree-inference')).toContainText('Sara: aa');
+  await expect(page.getByTestId('family-risk')).toContainText('25%');
+  await expect(page.getByTestId('family-risk')).toContainText('not a diagnosis');
+  await page.getByRole('button', { name: 'Add child of selected parents' }).click();
+  await expect(page.getByTestId('pedigree-svg')).toContainText('Child');
+  await page.getByRole('button', { name: 'Reset pedigree' }).click();
+  await page.getByRole('button', { name: 'Mark selected as unaffected' }).click();
+  await expect(page.getByTestId('pedigree-inference')).toContainText('Sara: AA / Aa');
+});

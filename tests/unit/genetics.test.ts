@@ -58,3 +58,71 @@ describe('genetics punnett and traits', () => {
     expect(eye.note?.en).toMatch(/polygenic/i);
   });
 });
+
+describe('pedigree inference and family-risk explainer', () => {
+  it('infers carrier parents when an unaffected couple has an affected recessive child', async () => {
+    const { inferGenotypes } = await import('@/sim/pedigree');
+    const people = [
+      {
+        id: 'm',
+        name: { en: 'Mother', fa: 'مادر' },
+        sex: 'female' as const,
+        parents: [null, null] as [null, null],
+        affected: false,
+      },
+      {
+        id: 'f',
+        name: { en: 'Father', fa: 'پدر' },
+        sex: 'male' as const,
+        parents: [null, null] as [null, null],
+        affected: false,
+      },
+      {
+        id: 'c',
+        name: { en: 'Child', fa: 'فرزند' },
+        sex: 'female' as const,
+        parents: ['f', 'm'] as [string, string],
+        affected: true,
+      },
+    ];
+    const inferred = inferGenotypes(people, 'recessive');
+    expect(inferred.m).toEqual(['Aa']);
+    expect(inferred.f).toEqual(['Aa']);
+    expect(inferred.c).toEqual(['aa']);
+  });
+  it('computes recessive and dominant child risk without diagnosis language', async () => {
+    const { childRisk, isAffected } = await import('@/sim/pedigree');
+    expect(childRisk('Aa', 'Aa', 'recessive')).toBeCloseTo(0.25);
+    expect(childRisk('Aa', 'aa', 'dominant')).toBeCloseTo(0.5);
+    expect(isAffected('AA', 'dominant')).toBe(true);
+    expect(isAffected('Aa', 'dominant')).toBe(true);
+    expect(isAffected('aa', 'dominant')).toBe(false);
+  });
+  it('assigns generations from parent links', async () => {
+    const { generationsOf } = await import('@/sim/pedigree');
+    const people = [
+      {
+        id: 'a',
+        name: { en: 'A', fa: 'ا' },
+        sex: 'female' as const,
+        parents: [null, null] as [null, null],
+        affected: false,
+      },
+      {
+        id: 'b',
+        name: { en: 'B', fa: 'ب' },
+        sex: 'male' as const,
+        parents: [null, null] as [null, null],
+        affected: false,
+      },
+      {
+        id: 'c',
+        name: { en: 'C', fa: 'پ' },
+        sex: 'female' as const,
+        parents: ['b', 'a'] as [string, string],
+        affected: false,
+      },
+    ];
+    expect(generationsOf(people)).toEqual({ a: 0, b: 0, c: 1 });
+  });
+});
