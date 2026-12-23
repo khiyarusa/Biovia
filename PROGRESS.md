@@ -481,3 +481,44 @@ Each item needs evidence — a screenshot, a test, or a measurement — not an a
 Biovia is created by **Amin** — Telegram: [@mozrd](https://t.me/mozrd) · Rubika: @angosht0
 
 This document is a planning specification `[Planned]`; wherever it describes a capability that is not built yet, do not treat it as existing fact.
+
+## v2 combined huge update — stage index (40–69, authoritative)
+
+Auto-started 2026-12-24 by owner order after stages 00–39 were verified
+complete (pushed + CI green on HEAD + PROGRESS evidence; v1.0.0 released).
+Contract: `docs/90-v2-huge-update-plan.md` + `docs/stages/stage-NN.md` +
+`prompts/v2-master-prompt.md`. Graphics only (never gameplay), spacious
+tidy animated UI, extreme runtime lightness, deeper biology hidden until
+needed, design system, beginner clarity, fa/en, accessibility. A stage is
+done only with pushed commit + CI green + evidence here.
+
+- [ ] Stage 40 — Truth Audit, Visual/Perf Baseline, Budgets & Screenshot Harness — `docs/stages/stage-40.md`
+- [ ] Stage 41 — Design System 2.0 — Tokens, Typography, Color, Elevation, Themes — `docs/stages/stage-41.md`
+- [ ] Stage 42 — Spacious Shell Redesign — Canvas-Dominant, Floating Panels, ≤3 Home Choices — `docs/stages/stage-42.md`
+- [ ] Stage 43 — Animated UI System — Micro-Interactions, Transitions, Reduced Motion — `docs/stages/stage-43.md`
+- [ ] Stage 44 — Graphics Engine Core — Tiers, Adaptive Quality, LOD, Instancing Budgets — `docs/stages/stage-44.md`
+- [ ] Stage 45 — PBR Materials & Texture Pipeline — `docs/stages/stage-45.md`
+- [ ] Stage 46 — Lighting — Volumetric, Fog, HDR Tone Mapping, Soft Shadows — `docs/stages/stage-46.md`
+- [ ] Stage 47 — Post-Processing — Depth of Field, Bloom, AA, Reflections/Refraction — `docs/stages/stage-47.md`
+- [ ] Stage 48 — Particles & Instanced Life — Cells, Molecules, Ambient Motion — `docs/stages/stage-48.md`
+- [ ] Stage 49 — Body Scale — Skin SSS, Anatomy Detail, Living Idle — `docs/stages/stage-49.md`
+- [ ] Stage 50 — Organ Scale — Heart, Brain, Lungs, Liver, Kidney Detail — `docs/stages/stage-50.md`
+- [ ] Stage 51 — Tissue Scale — Epithelium, Muscle, Nerve, Blood, Bone — `docs/stages/stage-51.md`
+- [ ] Stage 52 — Cell Scale — Membrane, Cytoplasm, Cytoskeleton — `docs/stages/stage-52.md`
+- [ ] Stage 53 — Organelle Scale — Mitochondria, Nucleus, ER, Golgi, Lysosome — `docs/stages/stage-53.md`
+- [ ] Stage 54 — DNA/RNA/Protein — Helix, Transcription, Translation Visuals — `docs/stages/stage-54.md`
+- [ ] Stage 55 — Microbes, Plants, Ecology, Evolution — Scene Graphics Refresh — `docs/stages/stage-55.md`
+- [ ] Stage 56 — Physiology Labs — Circulation, Neurons, Digestion, Immunity Visuals — `docs/stages/stage-56.md`
+- [ ] Stage 57 — Biology Depth I — Body/Organ/Tissue Hand-Authored Expansion — `docs/stages/stage-57.md`
+- [ ] Stage 58 — Biology Depth II — Cell/Organelle/DNA Hand-Authored Expansion — `docs/stages/stage-58.md`
+- [ ] Stage 59 — Biology Depth III — Genetics/Physiology/Micro/Ecology + Honesty Audit — `docs/stages/stage-59.md`
+- [ ] Stage 60 — Beginner Clarity — Guided First Success, Progressive Disclosure, Plain Language — `docs/stages/stage-60.md`
+- [ ] Stage 61 — i18n RTL/LTR Full Audit + Accessibility Hardening — `docs/stages/stage-61.md`
+- [ ] Stage 62 — Runtime Lightness — Startup, Memory, CPU/GPU/Battery, Streaming — `docs/stages/stage-62.md`
+- [ ] Stage 63 — Perf Gates + Visual QA in CI — Budgets Enforced, Screenshot Regression — `docs/stages/stage-63.md`
+- [ ] Stage 64 — Animation Everywhere — Scene Journeys, Living Idle, Loading States — `docs/stages/stage-64.md`
+- [ ] Stage 65 — Responsive & Input — Touch/Mouse/Keyboard, Weak-Device Matrix — `docs/stages/stage-65.md`
+- [ ] Stage 66 — Bug Bash & Declutter — Remove Clutter, Duplicates, Jargon; Polish — `docs/stages/stage-66.md`
+- [ ] Stage 67 — Docs & Guides FA/EN, Release-Notes Preparation — `docs/stages/stage-67.md`
+- [ ] Stage 68 — Release 2.0 Packaging — GitHub Actions Heavy Builds, Checksums — `docs/stages/stage-68.md`
+- [ ] Stage 69 — Final QA & Release 2.0 — Publish, PROGRESS Evidence, Handoff — `docs/stages/stage-69.md`

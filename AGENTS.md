@@ -309,3 +309,11 @@ Biovia is created by **Amin** — Telegram: [@mozrd](https://t.me/mozrd) · Rubi
 This document is a planning specification `[Planned]`; wherever it describes a capability that is not built yet, do not treat it as existing fact.
 
 > Stages: 40 small stages (00–39) in `docs/stages/`; each original stage was split into Part A / Part B. Work one stage at a time, in order.
+
+## v2 combined huge update (stages 40–69)
+
+Stages 00–39 are complete and v1.0.0 is released. Current contract:
+`docs/90-v2-huge-update-plan.md`, stage files `docs/stages/stage-40.md`
+to `stage-69.md`, pointer prompt `prompts/v2-master-prompt.md`. Graphics
+only — never gameplay. All rules above still apply; where the v2 plan is
+stricter (budgets, evidence, declutter), the stricter rule wins.
