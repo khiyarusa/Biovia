@@ -1,10 +1,20 @@
 import { useMemo, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { useSettings } from '@/features/settings/useSettings';
+import { pickInitialTier, type QualityTier } from '@/features/quality/quality';
+import { evolutionLod } from './lod';
 import { Panel, Slider } from '@/design/components';
+import { EmptyState } from '@/design/states/States';
 import { FOSSILS } from '@/content/evolution';
 
 export function FossilsTab() {
   const { t, locale } = useI18n();
+  const settings = useSettings();
+  const tier: QualityTier =
+    settings.quality === 'auto'
+      ? pickInitialTier({ prefersReducedMotion: settings.reduceMotion })
+      : settings.quality;
+  const lod = evolutionLod(tier);
   const [maxAge, setMaxAge] = useState(3000);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -13,6 +23,10 @@ export function FossilsTab() {
     [maxAge],
   );
   const selected = shown.find((f) => f.id === selectedId) ?? null;
+  const markers =
+    lod.timelineMarkers === 'compact'
+      ? shown.filter((f) => f.transitional || f.id === selectedId)
+      : shown;
 
   return (
     <Panel title={t('evo.fossils.title')}>
@@ -40,12 +54,12 @@ export function FossilsTab() {
         role="img"
         aria-label={t('evo.fossils.label')}
       >
-        {shown.map((f) => (
+        {markers.map((f) => (
           <button
             key={f.id}
             type="button"
             title={locale === 'fa' ? f.name.fa : f.name.en}
-            aria-label={locale === 'fa' ? f.name.fa : f.name.en}
+            aria-label={`${locale === 'fa' ? f.name.fa : f.name.en} — ${f.ageMa} Ma`}
             onClick={() => setSelectedId(f.id)}
             style={{
               position: 'absolute',
@@ -61,29 +75,33 @@ export function FossilsTab() {
           />
         ))}
       </div>
-      <div className="kit-grid">
-        {shown.map((f) => (
-          <article key={f.id} className="panel" data-testid={`fossil-${f.id}`}>
-            <strong>{locale === 'fa' ? f.name.fa : f.name.en}</strong>
-            <p className="badge">
-              {f.ageMa} Ma ({f.ageRange.min}–{f.ageRange.max}) · {f.label}
-            </p>
-            <p style={{ fontSize: 'var(--text-small)' }}>
-              {locale === 'fa' ? f.significance.fa : f.significance.en}
-            </p>
-            {f.transitional && <span className="badge">{t('evo.fossils.transitional')}</span>}
-            <div>
-              <button
-                type="button"
-                onClick={() => setSelectedId(f.id)}
-                aria-pressed={selectedId === f.id}
-              >
-                {t('evo.fossils.select')}
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
+      {shown.length === 0 ? (
+        <EmptyState title={t('evo.fossils.emptyTitle')} body={t('evo.fossils.emptyBody')} />
+      ) : (
+        <div className="kit-grid">
+          {shown.map((f) => (
+            <article key={f.id} className="panel" data-testid={`fossil-${f.id}`}>
+              <strong>{locale === 'fa' ? f.name.fa : f.name.en}</strong>
+              <p className="badge">
+                {f.ageMa} Ma ({f.ageRange.min}–{f.ageRange.max}) · {f.label}
+              </p>
+              <p style={{ fontSize: 'var(--text-small)' }}>
+                {locale === 'fa' ? f.significance.fa : f.significance.en}
+              </p>
+              {f.transitional && <span className="badge">{t('evo.fossils.transitional')}</span>}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(f.id)}
+                  aria-pressed={selectedId === f.id}
+                >
+                  {t('evo.fossils.select')}
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
       <div className="state-card" data-testid="fossil-detail" aria-live="polite">
         {selected ? (
           <>

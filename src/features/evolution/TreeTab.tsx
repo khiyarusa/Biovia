@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { useSettings } from '@/features/settings/useSettings';
+import { pickInitialTier, type QualityTier } from '@/features/quality/quality';
+import { evolutionLod } from './lod';
 import { Button, Panel, Slider } from '@/design/components';
 import { TREE_NODES, type TreeNode } from '@/content/evolution';
 import { commonAncestors } from '@/sim/evolution';
@@ -55,6 +58,12 @@ function layout(nodes: TreeNode[]): Positioned[] {
 
 export function TreeTab() {
   const { t, locale } = useI18n();
+  const settings = useSettings();
+  const tier: QualityTier =
+    settings.quality === 'auto'
+      ? pickInitialTier({ prefersReducedMotion: settings.reduceMotion })
+      : settings.quality;
+  const lod = evolutionLod(tier);
   const [groupA, setGroupA] = useState('animals');
   const [groupB, setGroupB] = useState('plants');
   const [zoom, setZoom] = useState(1);
@@ -79,7 +88,13 @@ export function TreeTab() {
   const vbH = height / zoom;
   const vbX = (width - vbW) / 2 + pan.x;
   const vbY = (height - vbH) / 2 + pan.y;
-  const showAllLabels = zoom >= 1.25;
+  const showAllLabels =
+    lod.treeLabelMode === 'full'
+      ? zoom >= 1.25
+      : lod.treeLabelMode === 'medium'
+        ? zoom >= 1.6
+        : false;
+  const showDepth = lod.treeLabelMode === 'minimal' ? 0 : 1;
   const nameOf = (n: TreeNode) => (locale === 'fa' ? n.name.fa : n.name.en);
 
   return (
@@ -189,7 +204,7 @@ export function TreeTab() {
             const isA = n.id === groupA;
             const isB = n.id === groupB;
             const fill = isA ? '#2563eb' : isB ? '#0d9488' : isCommon ? '#7c3aed' : '#64748b';
-            const showLabel = showAllLabels || n.depth <= 1 || isA || isB || isCommon;
+            const showLabel = showAllLabels || n.depth <= showDepth || isA || isB || isCommon;
             return (
               <g key={n.id} data-testid={`tree-node-${n.id}`}>
                 <circle cx={n.x} cy={n.y} r={isA || isB ? 9 : 6} fill={fill} />

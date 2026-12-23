@@ -619,5 +619,7 @@
   "evo.fossils.location": "Location",
   "evo.fossils.significance": "Why it matters",
   "evo.fossils.transitional": "Transitional form",
-  "evo.fossils.pick": "Pick a fossil to see its location, meaning and dating method."
+  "evo.fossils.pick": "Pick a fossil to see its location, meaning and dating method.",
+  "evo.fossils.emptyTitle": "No fossils at this age",
+  "evo.fossils.emptyBody": "Increase the maximum fossil age on the slider to bring curated fossils back."
 }

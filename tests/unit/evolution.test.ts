@@ -149,3 +149,17 @@ describe('evolution content', () => {
     ).toThrow(/reversed age range/);
   });
 });
+
+describe('evolution adaptive quality', () => {
+  it('potato and low tiers thin histogram bars and labels, high tiers keep full detail', async () => {
+    const { evolutionLod } = await import('@/features/evolution/lod');
+    expect(evolutionLod('potato').histogramBars).toBe(6);
+    expect(evolutionLod('potato').treeLabelMode).toBe('minimal');
+    expect(evolutionLod('low').histogramBars).toBe(6);
+    expect(evolutionLod('high')).toEqual({
+      histogramBars: 12,
+      treeLabelMode: 'full',
+      timelineMarkers: 'full',
+    });
+  });
+});

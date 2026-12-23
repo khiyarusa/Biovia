@@ -50,3 +50,29 @@ test('evolution lab renders in Persian RTL', async ({ page }) => {
   await page.getByRole('tab', { name: 'خط زمانی سنگواره‌ها', exact: true }).click();
   await expect(page.getByTestId('fossil-tiktaalik')).toContainText('375');
 });
+
+test('evolution handles empty fossil filter, potato tier density and offline banner', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'biovia:onboarding',
+      JSON.stringify({ version: 1, step: 0, completed: true }),
+    );
+    localStorage.setItem(
+      'biovia:settings',
+      JSON.stringify({ version: 1, data: { language: 'en', theme: 'light', quality: 'potato' } }),
+    );
+  });
+  await page.goto('/#/explore/evolution');
+  await page.getByRole('button', { name: 'Run 15 generations' }).click();
+  await expect(page.getByTestId('histogram-bar')).toHaveCount(6);
+  await expect(page.getByTestId('histogram-text-mirror')).toContainText('potato');
+  await page.getByRole('tab', { name: 'Fossil timeline' }).click();
+  await page.getByLabel('Maximum fossil age shown').fill('1');
+  await expect(page.locator('.state-card[role="status"]')).toContainText('No fossils at this age');
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await page.context().setOffline(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await expect(page.locator('.banner')).toContainText('You are offline');
+});

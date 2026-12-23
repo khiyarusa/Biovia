@@ -619,5 +619,7 @@
   "evo.fossils.location": "مکان",
   "evo.fossils.significance": "چرا مهم است",
   "evo.fossils.transitional": "شکل گذار",
-  "evo.fossils.pick": "یک سنگواره انتخاب کن تا مکان، اهمیت و روش تاریخ‌گذاری‌اش را ببینی."
+  "evo.fossils.pick": "یک سنگواره انتخاب کن تا مکان، اهمیت و روش تاریخ‌گذاری‌اش را ببینی.",
+  "evo.fossils.emptyTitle": "در این سن سنگواره‌ای نیست",
+  "evo.fossils.emptyBody": "بیشینهٔ سن سنگواره را روی لغزنده بالا ببر تا سنگواره‌های منتخب برگردند."
 }

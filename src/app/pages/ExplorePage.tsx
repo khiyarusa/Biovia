@@ -90,14 +90,20 @@ export function ExplorePage() {
             <Explore3D />
           </ErrorBoundary>
         ) : (
-          <main id="main-content" tabIndex={-1}>
-            {section === 'cell' && <CellExplorer />}
-            {section === 'dna' && <DnaLab />}
-            {section === 'genetics' && <GeneticsLab />}
-            {section === 'physiology' && <PhysiologyLab />}
-            {section === 'ecology' && <EcologyLab />}
-            {section === 'evolution' && <EvolutionLab />}
-          </main>
+          <ErrorBoundary
+            fallbackTitle={t('error.title')}
+            fallbackBody={t('error.body')}
+            retryLabel={t('error.retry')}
+          >
+            <main id="main-content" tabIndex={-1}>
+              {section === 'cell' && <CellExplorer />}
+              {section === 'dna' && <DnaLab />}
+              {section === 'genetics' && <GeneticsLab />}
+              {section === 'physiology' && <PhysiologyLab />}
+              {section === 'ecology' && <EcologyLab />}
+              {section === 'evolution' && <EvolutionLab />}
+            </main>
+          </ErrorBoundary>
         )}
       </Suspense>
     </div>
