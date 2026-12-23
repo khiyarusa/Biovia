@@ -1,5 +1,29 @@
-{
-  "id": "heart",
-  "level": "organ",
-  "label": "Heart — pumps blood around the body"
-}
+[
+  {
+    "id": "body",
+    "level": "body",
+    "parent": null,
+    "plainName": { "en": "Human body", "fa": "بدن انسان" },
+    "scientificName": "Homo sapiens",
+    "function": {
+      "en": "The whole organism, made of organ systems that work together.",
+      "fa": "کل جاندار، ساخته‌شده از دستگاه‌های اندامی که با هم کار می‌کنند.",
+      "label": "Verified fact",
+      "source": "General anatomy reference (OpenStax Anatomy & Physiology)"
+    }
+  },
+  {
+    "id": "heart",
+    "level": "organ",
+    "parent": "body",
+    "plainName": { "en": "Heart", "fa": "قلب" },
+    "scientificName": "Cor",
+    "function": {
+      "en": "Pumps blood through the circulatory system.",
+      "fa": "خون را در دستگاه گردش خون پمپ می‌کند.",
+      "label": "Verified fact",
+      "source": "General anatomy reference (OpenStax Anatomy & Physiology)"
+    },
+    "size": { "min": 600, "max": 1000, "unit": "cm³", "label": "Estimate" }
+  }
+]

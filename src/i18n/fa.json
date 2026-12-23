@@ -69,5 +69,12 @@
   "webgl.unavailable": "سه‌بعدی روی این دستگاه در دسترس نیست. به‌جایش نمای روشن دوبعدی نشان داده می‌شود.",
   "loading.scene": "در حال آماده‌سازی صحنه…",
   "quality.label": "سطح کیفیت",
-  "retry": "تلاش دوباره"
+  "retry": "تلاش دوباره",
+  "level.body": "بدن",
+  "level.organ": "اندام",
+  "level.tissue": "بافت",
+  "level.cell": "سلول",
+  "level.organelle": "اندامک",
+  "level.dna": "DNA / پروتئین",
+  "zoom.levelLabel": "سطح بزرگ‌نمایی"
 }

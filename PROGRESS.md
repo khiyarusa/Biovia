@@ -70,7 +70,7 @@ Small, factual, same-change updates.
 Original 20 stages were split in half (Part A / Part B) so each stage is smaller. Work in order 00→39; a stage is done only with pushed commit + green CI + evidence here.
 
 - [x] Stage 00 — Foundation, Repo & Quality Gates (Part A — core build) — `docs/stages/stage-00.md`
-- [ ] Stage 01 — Foundation, Repo & Quality Gates (Part B — complete, harden & prove) — `docs/stages/stage-01.md`
+- [x] Stage 01 — Foundation, Repo & Quality Gates (Part B — complete, harden & prove) — `docs/stages/stage-01.md`
 - [ ] Stage 02 — Design System, App Shell, i18n FA/EN & Onboarding (Part A — core build) — `docs/stages/stage-02.md`
 - [ ] Stage 03 — Design System, App Shell, i18n FA/EN & Onboarding (Part B — complete, harden & prove) — `docs/stages/stage-03.md`
 - [ ] Stage 04 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part A — core build) — `docs/stages/stage-04.md`
@@ -252,7 +252,7 @@ For whoever picks this up next, human or agent.
 |---|---|---|---|
 | — | Specification docs | done | README, AGENTS, docs 00–07, master prompt |
 | 00 | Scaffold, CI, i18n skeleton | done | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/`, CI run on stage commit |
-| 01 | Zoom state and navigation | not started | — |
+| 01 | Zoom state and navigation | done | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/`, 32 unit tests pass |
 | 02 | Home (3 choices) and Explore shell | not started | — |
 | 03 | WebGL renderer and quality tiers | not started | — |
 | 04 | Body level | not started | — |
@@ -280,7 +280,9 @@ Append one row per completed stage; never rewrite history.
 |---|---|---|---|---|
 | — | Specification | `README.md`, `docs/` | n/a | Docs only; no app claimed |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
+| 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
+| 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 
 ## Decision summary
 

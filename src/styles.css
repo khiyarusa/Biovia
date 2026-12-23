@@ -72,3 +72,23 @@ button:focus-visible {
   padding: 1.5rem;
   text-align: center;
 }
+.state-card {
+  padding: 1rem;
+  border: 1px dashed #8bb8aa;
+  border-radius: 1rem;
+  max-width: 30rem;
+}
+.skeleton-row {
+  height: 0.9rem;
+  margin: 0.45rem 0;
+  border-radius: 0.45rem;
+  background: linear-gradient(90deg, #e3f1ec, #f3faf7, #e3f1ec);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

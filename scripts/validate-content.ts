@@ -1,16 +1,16 @@
 import { readFileSync } from 'node:fs';
-import { z } from 'zod';
+import { validateEntities } from '../src/content/schema';
 
-const fixtureSchema = z.object({
-  id: z.string().min(1),
-  level: z.enum(['body', 'organ', 'tissue', 'cell', 'organelle', 'dna']),
-  label: z.string().min(1),
-});
-
-export function validateFixture(raw: unknown) {
-  return fixtureSchema.parse(raw);
+const entities = validateEntities(JSON.parse(readFileSync('content/fixture.json', 'utf8')));
+const enKeys = Object.keys(JSON.parse(readFileSync('src/i18n/en.json', 'utf8')));
+const faKeys = Object.keys(JSON.parse(readFileSync('src/i18n/fa.json', 'utf8')));
+const missingFa = enKeys.filter((k) => !faKeys.includes(k));
+const missingEn = faKeys.filter((k) => !enKeys.includes(k));
+if (missingFa.length || missingEn.length) {
+  throw new Error(
+    `i18n key mismatch — missing fa: ${missingFa.join(', ')}; missing en: ${missingEn.join(', ')}`,
+  );
 }
-
-const fixture = JSON.parse(readFileSync('content/fixture.json', 'utf8'));
-validateFixture(fixture);
-console.log('Content validation passed: content/fixture.json');
+console.log(
+  `Content validation passed: ${entities.length} entities, ${enKeys.length} i18n keys with parity.`,
+);

@@ -69,5 +69,12 @@
   "webgl.unavailable": "3D is not available on this device. Showing a clear 2D view instead.",
   "loading.scene": "Preparing the scene…",
   "quality.label": "Quality tier",
-  "retry": "Try again"
+  "retry": "Try again",
+  "level.body": "Body",
+  "level.organ": "Organ",
+  "level.tissue": "Tissue",
+  "level.cell": "Cell",
+  "level.organelle": "Organelle",
+  "level.dna": "DNA / Protein",
+  "zoom.levelLabel": "Zoom level"
 }
