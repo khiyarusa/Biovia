@@ -490,6 +490,31 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '26' || stage === '27') {
+    const base = 'http://127.0.0.1:4173';
+    const shoot = async (
+      lang: 'en' | 'fa',
+      theme: 'light' | 'dark',
+      name: string,
+      tab?: string,
+    ) => {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: lang, theme, quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/explore/plants`, {
+        waitUntil: 'networkidle',
+      });
+      if (tab) await p.getByRole('tab', { name: tab, exact: true }).click();
+      await p.waitForTimeout(250);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    };
+    await shoot('en', 'light', 'photosynthesis-lab.png');
+    await shoot('en', 'dark', 'stomata.png', 'Leaf & stomata');
+    if (stage === '27') {
+      await shoot('en', 'light', 'flower-pollination.png', 'Pollination');
+      await shoot('fa', 'dark', 'seasons-fa.png', 'فصل‌ها');
+    }
   } else if (stage === '24' || stage === '25') {
     const base = 'http://127.0.0.1:4173';
     const shoot = async (

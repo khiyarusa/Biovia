@@ -1,0 +1,32 @@
+import { useState } from 'react';
+import { useI18n } from '@/lib/i18n';
+import { Tabs } from '@/design/components';
+import { PhotosynthesisTab } from './PhotosynthesisTab';
+import { GrowthTab } from './GrowthTab';
+import { StomataTab } from './StomataTab';
+
+type PlantTab = 'photosynthesis' | 'growth' | 'stomata';
+
+export function PlantsLab() {
+  const { t } = useI18n();
+  const [tab, setTab] = useState<PlantTab>('photosynthesis');
+  return (
+    <section className="cell-explorer" data-testid="plants-lab">
+      <Tabs
+        label={t('plant.tabs')}
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { id: 'photosynthesis', label: t('plant.tab.photosynthesis') },
+          { id: 'growth', label: t('plant.tab.growth') },
+          { id: 'stomata', label: t('plant.tab.stomata') },
+        ]}
+      />
+      <div style={{ marginBlockStart: '0.75rem' }}>
+        {tab === 'photosynthesis' && <PhotosynthesisTab />}
+        {tab === 'growth' && <GrowthTab />}
+        {tab === 'stomata' && <StomataTab />}
+      </div>
+    </section>
+  );
+}

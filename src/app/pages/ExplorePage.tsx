@@ -24,9 +24,20 @@ const EvolutionLab = lazy(() =>
 const MicroLab = lazy(() =>
   import('@/features/micro/MicroLab').then((m) => ({ default: m.MicroLab })),
 );
+const PlantsLab = lazy(() =>
+  import('@/features/plants/PlantsLab').then((m) => ({ default: m.PlantsLab })),
+);
 
 type ExploreSection =
-  'body' | 'cell' | 'dna' | 'genetics' | 'physiology' | 'ecology' | 'evolution' | 'micro';
+  | 'body'
+  | 'cell'
+  | 'dna'
+  | 'genetics'
+  | 'physiology'
+  | 'ecology'
+  | 'evolution'
+  | 'micro'
+  | 'plants';
 
 function initialSection(): ExploreSection {
   if (typeof window === 'undefined') return 'body';
@@ -37,6 +48,7 @@ function initialSection(): ExploreSection {
   if (window.location.hash.includes('/explore/ecology')) return 'ecology';
   if (window.location.hash.includes('/explore/evolution')) return 'evolution';
   if (window.location.hash.includes('/explore/micro')) return 'micro';
+  if (window.location.hash.includes('/explore/plants')) return 'plants';
   return 'body';
 }
 
@@ -49,6 +61,7 @@ const NAV: { id: ExploreSection; key: string }[] = [
   { id: 'ecology', key: 'explore.sectionEcology' },
   { id: 'evolution', key: 'explore.sectionEvolution' },
   { id: 'micro', key: 'explore.sectionMicro' },
+  { id: 'plants', key: 'explore.sectionPlants' },
 ];
 
 export function ExplorePage() {
@@ -109,6 +122,7 @@ export function ExplorePage() {
               {section === 'ecology' && <EcologyLab />}
               {section === 'evolution' && <EvolutionLab />}
               {section === 'micro' && <MicroLab />}
+              {section === 'plants' && <PlantsLab />}
             </main>
           </ErrorBoundary>
         )}
