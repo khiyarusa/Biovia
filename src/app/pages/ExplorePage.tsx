@@ -7,10 +7,11 @@ import { CellExplorer } from '@/features/cell/CellExplorer';
 import { DnaLab } from '@/features/dna/DnaLab';
 import { GeneticsLab } from '@/features/genetics/GeneticsLab';
 import { PhysiologyLab } from '@/features/physio/PhysiologyLab';
+import { EcologyLab } from '@/features/ecology/EcologyLab';
 
 const Explore3D = lazy(() => import('@/scene/Explore3D'));
 
-type ExploreSection = 'body' | 'cell' | 'dna' | 'genetics' | 'physiology';
+type ExploreSection = 'body' | 'cell' | 'dna' | 'genetics' | 'physiology' | 'ecology';
 
 function initialSection(): ExploreSection {
   if (typeof window === 'undefined') return 'body';
@@ -18,6 +19,7 @@ function initialSection(): ExploreSection {
   if (window.location.hash.includes('/explore/dna')) return 'dna';
   if (window.location.hash.includes('/explore/genetics')) return 'genetics';
   if (window.location.hash.includes('/explore/physiology')) return 'physiology';
+  if (window.location.hash.includes('/explore/ecology')) return 'ecology';
   return 'body';
 }
 
@@ -89,9 +91,13 @@ export function ExplorePage() {
         <main id="main-content" tabIndex={-1}>
           <GeneticsLab />
         </main>
-      ) : (
+      ) : section === 'physiology' ? (
         <main id="main-content" tabIndex={-1}>
           <PhysiologyLab />
+        </main>
+      ) : (
+        <main id="main-content" tabIndex={-1}>
+          <EcologyLab />
         </main>
       )}
     </div>
