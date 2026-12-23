@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { emitAppEvent } from '@/lib/events';
 import { useI18n } from '@/lib/i18n';
 import { useSettings } from '@/features/settings/useSettings';
 import { pickInitialTier, type QualityTier } from '@/features/quality/quality';
@@ -46,7 +47,8 @@ export function SelectionTab() {
       .join(' ');
   }, [history]);
 
-  const run = (generations: number) =>
+  const run = (generations: number) => {
+    emitAppEvent({ type: 'run-sim', target: 'evolution-selection' });
     setHistory(
       runSelection(
         {
@@ -59,6 +61,7 @@ export function SelectionTab() {
         seed,
       ),
     );
+  };
 
   const reset = () => {
     setVariation(30);

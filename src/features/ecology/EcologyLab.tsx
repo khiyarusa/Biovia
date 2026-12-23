@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { emitAppEvent } from '@/lib/events';
 import { useI18n } from '@/lib/i18n';
 import { Button, Panel, Slider, Tabs } from '@/design/components';
 import { SPECIES, speciesById } from '@/content/ecology';
@@ -49,6 +50,7 @@ export function EcologyLab() {
     setShares(shares.map((s, i) => (i === idx ? val : s)));
 
   const stepPop = () => {
+    emitAppEvent({ type: 'run-sim', target: 'ecology-logistic' });
     let p = pop;
     const next: number[] = [];
     for (let i = 0; i < 12; i++) {

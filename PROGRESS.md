@@ -97,7 +97,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 25 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part B — complete, harden & prove) — `docs/stages/stage-25.md`
 - [x] Stage 26 — Plant Biology: Photosynthesis, Growth & Life Cycles (Part A — core build) — `docs/stages/stage-26.md`
 - [x] Stage 27 — Plant Biology: Photosynthesis, Growth & Life Cycles (Part B — complete, harden & prove) — `docs/stages/stage-27.md`
-- [ ] Stage 28 — Missions, Learning Paths & Guided Discovery (Part A — core build) — `docs/stages/stage-28.md`
+- [x] Stage 28 — Missions, Learning Paths & Guided Discovery (Part A — core build) — `docs/stages/stage-28.md`
 - [ ] Stage 29 — Missions, Learning Paths & Guided Discovery (Part B — complete, harden & prove) — `docs/stages/stage-29.md`
 - [ ] Stage 30 — Quizzes, Assessment & Spaced Repetition (Part A — core build) — `docs/stages/stage-30.md`
 - [ ] Stage 31 — Quizzes, Assessment & Spaced Repetition (Part B — complete, harden & prove) — `docs/stages/stage-31.md`
@@ -223,6 +223,7 @@ Why things are the way they are, so they are not re-argued weekly.
 - 2026-12-23 (Stage 25): Micro adaptive quality caps hyphae segments and hides secondary role cards on low/potato tiers; microbiome remains a labelled non-medical toy.
 - 2026-12-23 (Stage 26): Plant lab uses SVG only; growth animation is transform-only and no leaf-particle system was built (recorded gap). Pollination/seasons tabs and screenshots land in Stage 27.
 - 2026-12-23 (Stage 27): Pollination caps bees by quality tier (`plantLod`) and shows an empty state when no seeds form; seasons are a labelled mid-latitude deciduous toy.
+- 2026-12-23 (Stage 28): Missions use a tiny typed app-event bus and versioned local progress store; 30 missions ship across three paths. Fixed `App.readRoute` so `#/missions` and `#/library` no longer fall through to Explore on reload.
 
 - Home has three choices — Explore, Missions, Library — to prevent clutter creep
   - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
@@ -285,6 +286,7 @@ For whoever picks this up next, human or agent.
 | 25 | Microbiology Part B | done | `docs/stage-reports/stage-25.md`, `docs/screenshots/stage-25/`, 138 unit + 4 micro E2E pass, CI green on stage commit |
 | 26 | Plant Biology Part A | done | `docs/stage-reports/stage-26.md`, `docs/screenshots/stage-26/`, 143 unit + 2 plants E2E pass, CI green on stage commit |
 | 27 | Plant Biology Part B | done | `docs/stage-reports/stage-27.md`, `docs/screenshots/stage-27/`, 146 unit + 3 plants E2E pass, CI green on stage commit |
+| 28 | Missions & Paths Part A | done | `docs/stage-reports/stage-28.md`, `docs/screenshots/stage-28/`, 152 unit + 2 missions E2E pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -321,6 +323,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 25 | `docs/stage-reports/stage-25.md`, `docs/screenshots/stage-25/` | SVG/DOM; initial JS 89.9 KB gzip; micro chunk 8.2 KB gzip | Fungi hyphae/decomposition/lifecycle, microbiome balance, validators, empty states, micro tier LOD; 138 unit + 4 micro E2E pass |
 | 2026-12-23 | 26 | `docs/stage-reports/stage-26.md`, `docs/screenshots/stage-26/` | SVG/DOM; initial JS 91.2 KB gzip; plants chunk 3.2 KB gzip | Photosynthesis limiting-factor lab, growth/tropism stepper, stomata/transpiration; 143 unit + 2 plants E2E pass |
 | 2026-12-23 | 27 | `docs/stage-reports/stage-27.md`, `docs/screenshots/stage-27/` | SVG/DOM; initial JS 92.2 KB gzip; plants chunk 5.6 KB gzip | Pollination bee/cover/anatomy/dispersal, seasons day/temp tree, validator + tier LOD + empty state; 146 unit + 3 plants E2E pass |
+| 2026-12-23 | 28 | `docs/stage-reports/stage-28.md`, `docs/screenshots/stage-28/` | DOM/SVG; initial JS 104.6 KB gzip | 3 paths / 30 missions, event-driven objectives, hints, XP/badges, versioned persistence, route fix; 152 unit + 2 missions E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -349,6 +352,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 25 | `docs/stage-reports/stage-25.md`, `docs/screenshots/stage-25/` | SVG/DOM; initial JS 89.9 KB gzip; micro chunk 8.2 KB gzip | Fungi hyphae/decomposition/lifecycle, microbiome balance, validators, empty states, micro tier LOD; 138 unit + 4 micro E2E pass |
 | 2026-12-23 | 26 | `docs/stage-reports/stage-26.md`, `docs/screenshots/stage-26/` | SVG/DOM; initial JS 91.2 KB gzip; plants chunk 3.2 KB gzip | Photosynthesis limiting-factor lab, growth/tropism stepper, stomata/transpiration; 143 unit + 2 plants E2E pass |
 | 2026-12-23 | 27 | `docs/stage-reports/stage-27.md`, `docs/screenshots/stage-27/` | SVG/DOM; initial JS 92.2 KB gzip; plants chunk 5.6 KB gzip | Pollination bee/cover/anatomy/dispersal, seasons day/temp tree, validator + tier LOD + empty state; 146 unit + 3 plants E2E pass |
+| 2026-12-23 | 28 | `docs/stage-reports/stage-28.md`, `docs/screenshots/stage-28/` | DOM/SVG; initial JS 104.6 KB gzip | 3 paths / 30 missions, event-driven objectives, hints, XP/badges, versioned persistence, route fix; 152 unit + 2 missions E2E pass |
 
 ## Decision summary
 

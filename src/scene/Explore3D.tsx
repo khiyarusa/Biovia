@@ -11,6 +11,7 @@ import { Inspector } from '@/app/shell/Inspector';
 import { ATLAS_ITEMS, BODY_SYSTEMS, atlasItemById, type BodySystem } from '@/content/atlas';
 import { GUIDED_TOURS } from '@/content/tours';
 import { loadSceneAsset } from '@/scene/assetPipeline';
+import { emitAppEvent } from '@/lib/events';
 
 export default function Explore3D() {
   const { t, locale } = useI18n();
@@ -44,6 +45,7 @@ export default function Explore3D() {
 
   const selectPart = useCallback((id: string) => {
     setSelected(id);
+    emitAppEvent({ type: 'select-part', target: id });
     engineRef.current?.focusEntity(id);
   }, []);
 

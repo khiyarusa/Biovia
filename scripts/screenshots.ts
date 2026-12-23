@@ -490,6 +490,45 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '28' || stage === '29') {
+    const base = 'http://127.0.0.1:4173';
+    const openMissionsCtx = async (lang: 'en' | 'fa', theme: 'light' | 'dark') => {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: lang, theme, quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/missions`, {
+        waitUntil: 'networkidle',
+      });
+      return { ctx, p };
+    };
+    {
+      const { ctx, p } = await openMissionsCtx('en', 'light');
+      await p.waitForTimeout(250);
+      await p.screenshot({ path: `${outDir}/missions-path.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const { ctx, p } = await openMissionsCtx('en', 'dark');
+      await p.getByTestId('mission-card-curious-heart').getByRole('button').click();
+      await p.getByRole('button', { name: /Select part/ }).click();
+      await p.getByRole('button', { name: /Run activity/ }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/mission-active.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const { ctx, p } = await openMissionsCtx('fa', 'light');
+      await p.getByTestId('mission-card-curious-heart').getByRole('button').click();
+      await p.getByRole('button', { name: /انتخاب بخش/ }).click();
+      await p.getByRole('button', { name: /اجرای فعالیت/ }).click();
+      await p
+        .getByRole('button', { name: /بازگشت به مسیر/ })
+        .last()
+        .click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/badges-fa.png`, fullPage: true });
+      await ctx.close();
+    }
   } else if (stage === '26' || stage === '27') {
     const base = 'http://127.0.0.1:4173';
     const shoot = async (

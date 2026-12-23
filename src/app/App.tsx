@@ -9,6 +9,8 @@ import { LibraryPage } from '@/app/pages/LibraryPage';
 import { KitGallery } from '@/app/pages/KitGallery';
 import { OnboardingDialog } from '@/features/onboarding/OnboardingDialog';
 import { OfflineBanner } from '@/design/states/States';
+import { subscribeAppEvents } from '@/lib/events';
+import { dispatchProgressEvent } from '@/features/missions/progress';
 
 type Route = 'home' | 'explore' | 'missions' | 'library' | 'kit';
 
@@ -16,13 +18,9 @@ function readRoute(): Route {
   if (typeof window === 'undefined') return 'home';
   const hash = window.location.hash.replace(/^#\/?/, '');
   if (hash === '__kit' && import.meta.env.DEV) return 'kit';
-  if (
-    hash === 'explore' ||
-    hash.startsWith('explore/') ||
-    hash === 'missions' ||
-    hash === 'library'
-  )
-    return 'explore';
+  if (hash === 'explore' || hash.startsWith('explore/')) return 'explore';
+  if (hash === 'missions') return 'missions';
+  if (hash === 'library') return 'library';
   if (window.location.pathname === '/__kit' && import.meta.env.DEV) return 'kit';
   return 'home';
 }
@@ -43,6 +41,8 @@ export function App() {
       setLocale(settings.language);
     }
   }, [settings.language, setLocale]);
+
+  useEffect(() => subscribeAppEvents(dispatchProgressEvent), []);
 
   useEffect(() => {
     const root = document.documentElement;
