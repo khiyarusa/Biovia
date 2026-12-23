@@ -305,3 +305,5 @@ Biovia برای یک لحظهٔ فهم ساخته می‌شود: لحظه‌ای
 Biovia را **امین** ساخته است — تلگرام: [@mozrd](https://t.me/mozrd) · روبیکا: @angosht0
 
 این سند مشخصات برنامه‌ریزی است `[برنامه‌ریزی‌شده]`؛ هرجا از قابلیتی سخن می‌گوید که هنوز ساخته نشده، آن را واقعیت موجود حساب نکن.
+
+> Stages: 40 small stages (00–39) in `docs/stages/`; each original stage was split into Part A / Part B. Work one stage at a time, in order.

@@ -307,3 +307,5 @@ Each item needs evidence — a screenshot, a test, or a measurement — not an a
 Biovia is created by **Amin** — Telegram: [@mozrd](https://t.me/mozrd) · Rubika: @angosht0
 
 This document is a planning specification `[Planned]`; wherever it describes a capability that is not built yet, do not treat it as existing fact.
+
+> Stages: 40 small stages (00–39) in `docs/stages/`; each original stage was split into Part A / Part B. Work one stage at a time, in order.

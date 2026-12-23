@@ -65,6 +65,51 @@ Small, factual, same-change updates.
 - If README and this file disagree, fix the README — this file wins on status
   - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
 
+## Stage index (40 small stages, authoritative)
+
+Original 20 stages were split in half (Part A / Part B) so each stage is smaller. Work in order 00→39; a stage is done only with pushed commit + green CI + evidence here.
+
+- [ ] Stage 00 — Foundation, Repo & Quality Gates (Part A — core build) — `docs/stages/stage-00.md`
+- [ ] Stage 01 — Foundation, Repo & Quality Gates (Part B — complete, harden & prove) — `docs/stages/stage-01.md`
+- [ ] Stage 02 — Design System, App Shell, i18n FA/EN & Onboarding (Part A — core build) — `docs/stages/stage-02.md`
+- [ ] Stage 03 — Design System, App Shell, i18n FA/EN & Onboarding (Part B — complete, harden & prove) — `docs/stages/stage-03.md`
+- [ ] Stage 04 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part A — core build) — `docs/stages/stage-04.md`
+- [ ] Stage 05 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part B — complete, harden & prove) — `docs/stages/stage-05.md`
+- [ ] Stage 06 — Anatomy Atlas: Skeleton, Muscles & Organs (Part A — core build) — `docs/stages/stage-06.md`
+- [ ] Stage 07 — Anatomy Atlas: Skeleton, Muscles & Organs (Part B — complete, harden & prove) — `docs/stages/stage-07.md`
+- [ ] Stage 08 — Cell Explorer: Organelles, Membrane & Transport (Part A — core build) — `docs/stages/stage-08.md`
+- [ ] Stage 09 — Cell Explorer: Organelles, Membrane & Transport (Part B — complete, harden & prove) — `docs/stages/stage-09.md`
+- [ ] Stage 10 — DNA, RNA & Protein: Central Dogma Visualizer (Part A — core build) — `docs/stages/stage-10.md`
+- [ ] Stage 11 — DNA, RNA & Protein: Central Dogma Visualizer (Part B — complete, harden & prove) — `docs/stages/stage-11.md`
+- [ ] Stage 12 — Genetics Lab: Inheritance, Punnett, Pedigree & Traits (Part A — core build) — `docs/stages/stage-12.md`
+- [ ] Stage 13 — Genetics Lab: Inheritance, Punnett, Pedigree & Traits (Part B — complete, harden & prove) — `docs/stages/stage-13.md`
+- [ ] Stage 14 — Physiology I: Heart, Circulation & Blood (Part A — core build) — `docs/stages/stage-14.md`
+- [ ] Stage 15 — Physiology I: Heart, Circulation & Blood (Part B — complete, harden & prove) — `docs/stages/stage-15.md`
+- [ ] Stage 16 — Physiology II: Brain, Neurons, Senses & Reflexes (Part A — core build) — `docs/stages/stage-16.md`
+- [ ] Stage 17 — Physiology II: Brain, Neurons, Senses & Reflexes (Part B — complete, harden & prove) — `docs/stages/stage-17.md`
+- [ ] Stage 18 — Physiology III: Digestion, Breathing, Immune & Endocrine (Part A — core build) — `docs/stages/stage-18.md`
+- [ ] Stage 19 — Physiology III: Digestion, Breathing, Immune & Endocrine (Part B — complete, harden & prove) — `docs/stages/stage-19.md`
+- [ ] Stage 20 — Ecology Simulator: Food Webs, Populations & Climate (Part A — core build) — `docs/stages/stage-20.md`
+- [ ] Stage 21 — Ecology Simulator: Food Webs, Populations & Climate (Part B — complete, harden & prove) — `docs/stages/stage-21.md`
+- [ ] Stage 22 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part A — core build) — `docs/stages/stage-22.md`
+- [ ] Stage 23 — Evolution & Phylogeny: Selection, Fossils & Tree of Life (Part B — complete, harden & prove) — `docs/stages/stage-23.md`
+- [ ] Stage 24 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part A — core build) — `docs/stages/stage-24.md`
+- [ ] Stage 25 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome (Part B — complete, harden & prove) — `docs/stages/stage-25.md`
+- [ ] Stage 26 — Plant Biology: Photosynthesis, Growth & Life Cycles (Part A — core build) — `docs/stages/stage-26.md`
+- [ ] Stage 27 — Plant Biology: Photosynthesis, Growth & Life Cycles (Part B — complete, harden & prove) — `docs/stages/stage-27.md`
+- [ ] Stage 28 — Missions, Learning Paths & Guided Discovery (Part A — core build) — `docs/stages/stage-28.md`
+- [ ] Stage 29 — Missions, Learning Paths & Guided Discovery (Part B — complete, harden & prove) — `docs/stages/stage-29.md`
+- [ ] Stage 30 — Quizzes, Assessment & Spaced Repetition (Part A — core build) — `docs/stages/stage-30.md`
+- [ ] Stage 31 — Quizzes, Assessment & Spaced Repetition (Part B — complete, harden & prove) — `docs/stages/stage-31.md`
+- [ ] Stage 32 — Free Lab, Gallery & Creator Corner (Part A — core build) — `docs/stages/stage-32.md`
+- [ ] Stage 33 — Free Lab, Gallery & Creator Corner (Part B — complete, harden & prove) — `docs/stages/stage-33.md`
+- [ ] Stage 34 — Content Pipeline, Offline Data & Search (Part A — core build) — `docs/stages/stage-34.md`
+- [ ] Stage 35 — Content Pipeline, Offline Data & Search (Part B — complete, harden & prove) — `docs/stages/stage-35.md`
+- [ ] Stage 36 — Performance, Accessibility & Polish for Weak Systems (Part A — core build) — `docs/stages/stage-36.md`
+- [ ] Stage 37 — Performance, Accessibility & Polish for Weak Systems (Part B — complete, harden & prove) — `docs/stages/stage-37.md`
+- [ ] Stage 38 — Release 1.0: Packaging, Installers, Docs & Launch QA (Part A — core build) — `docs/stages/stage-38.md`
+- [ ] Stage 39 — Release 1.0: Packaging, Installers, Docs & Launch QA (Part B — complete, harden & prove) — `docs/stages/stage-39.md`
+
 ## 3. Stages 00–04: foundations
 
 Skeleton first, beauty second, proof throughout.

@@ -1,4 +1,4 @@
-# Stage 02 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality
+# Stage 02 — Design System, App Shell, i18n FA/EN & Onboarding (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,9 +7,9 @@
 
 ## 1. Goal
 
-One reusable, glossy, fast 3D core for anatomy/cell/DNA/ecology: instancing, LOD, post-processing
-budget, picking, camera rig, and adaptive quality that keeps weak systems smooth without looking
-crude.
+A clean, modern, beginner-proof shell: home with max 3 primary choices, floating panels over a full-
+screen canvas area, full Persian RTL + English, dark/light, density, and a 5-minute guided first
+success.
 
 ### Why this stage matters
 
@@ -25,7 +25,7 @@ crude.
 
 ## 2. Prerequisites & inputs
 
-- Stages 00-01.
+- Stage 00 green CI.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -35,68 +35,41 @@ crude.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/threejs-webgl/SKILL.md`
-- `.opencode/skills/webgpu/SKILL.md`
-- `.opencode/skills/shader-effects/SKILL.md`
-- `.opencode/skills/performance-budgets/SKILL.md`
-- `.opencode/skills/visual-regression/SKILL.md`
+- `.opencode/skills/react-typescript-ui/SKILL.md`
+- `.opencode/skills/i18n-rtl-fa-en/SKILL.md`
+- `.opencode/skills/accessibility/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 01 was split into stages 02 and 03 so each stage is half the size. Do ONLY this half; the other half is stage 03. All sections below apply only to this half's scope/tasks.
 
-- Renderer abstraction: WebGL2 default, WebGPU opt-in where available, graceful fallback
-- Scene manager, camera rig (orbit/pan/zoom/focus), raycast picking, labels (HTML overlay + leader lines)
-- InstancedMesh pools, merged geometry, LOD, frustum culling, texture atlas
-- Materials: PBR-ish glossy, subsurface-look shader for tissue, fresnel rim
-- Post: bloom/FXAA-or-SMAA/vignette, each toggleable by quality tier
-- Adaptive quality: FPS governor tiers Ultra/High/Medium/Low/Potato, manual override
-- Asset pipeline: glTF draco/meshopt, procedural fallback geometry, loading progress
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Design tokens (color,type,space,radius,shadow,motion) light+dark
+- Component kit: Button,Card,Panel,Dialog,Toast,Slider,Toggle,Tabs,Tooltip,Progress
+- App shell: top bar, mode rail, floating inspector, bottom timeline stub
 
-- Final anatomy/cell models (stages 03-04 use this core)
-- Physics engine — custom light sims only
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 03's half of original stage 01.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Renderer abstraction: WebGL2 default, WebGPU opt-in where available, graceful fallback
+1. Task 1: Design tokens (color,type,space,radius,shadow,motion) light+dark
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Scene manager, camera rig (orbit/pan/zoom/focus), raycast picking, labels (HTML overlay + leader lines)
+2. Task 2: Component kit: Button,Card,Panel,Dialog,Toast,Slider,Toggle,Tabs,Tooltip,Progress
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: InstancedMesh pools, merged geometry, LOD, frustum culling, texture atlas
+3. Task 3: App shell: top bar, mode rail, floating inspector, bottom timeline stub
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Materials: PBR-ish glossy, subsurface-look shader for tissue, fresnel rim
+4. Task 4: i18n fa/en, RTL mirroring, Persian numerals option, font loading (Vazirmatn+Inter subset)
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Post: bloom/FXAA-or-SMAA/vignette, each toggleable by quality tier
+5. Task 5: Onboarding: 3-step first success, skippable, resumable
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-6. Task 6: Adaptive quality: FPS governor tiers Ultra/High/Medium/Low/Potato, manual override
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Task 7: Asset pipeline: glTF draco/meshopt, procedural fallback geometry, loading progress
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-12. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-13. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+6. Task 6: Settings: theme,density,language,reduce-motion,quality preset stub
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -116,15 +89,12 @@ crude.
 
 | Path | Purpose |
 |---|---|
-| `src/engine/renderer.ts` | createRenderer(), capability probe, context-loss recovery |
-| `src/engine/scene.ts` | scene graph helpers, disposal registry (no GPU leaks) |
-| `src/engine/camera.ts` | rig, focusOn(object), tween, limits, touch gestures |
-| `src/engine/picking.ts` | raycast, hover highlight, click select, keyboard cycle |
-| `src/engine/labels.ts` | project 3D->2D, occlusion fade, collision declutter |
-| `src/engine/quality.ts` | tier definitions, governor, persisted override |
-| `src/engine/materials/` | tissue,membrane,bone,glass,emissive shaders |
-| `src/engine/assets.ts` | loader cache, abort, progress, fallback mesh |
-| `src/features/engine-demo/` | dev-only demo: 10k instanced spheres + labeled organ proxy |
+| `src/design/tokens.css` | CSS vars, dark via [data-theme], density via [data-density] |
+| `src/design/components/` | kit + Storybook-like gallery route /__kit (dev only) |
+| `src/app/shell/` | Shell,TopBar,ModeRail,Inspector,StatusBar |
+| `src/i18n/` | fa.json,en.json, useT(), dir handling, number/date formatters |
+| `src/features/onboarding/` | flow state machine, persisted completion |
+| `src/features/settings/` | settings store (zustand+persist, versioned migration) |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -133,8 +103,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Quality tier table in code + docs; every effect declares min tier
-- Capability report object logged + shown in Settings>Diagnostics
+- Locale files typed: missing key = type error (keyof en)
+- Settings schema versioned; migration test from v0 fixture
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -142,9 +112,9 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Demo route shows FPS, draw calls, tris, tier, renderer backend
-- Quality picker with plain-language descriptions FA/EN
-- Labels readable, never overlap primary object center
+- Home: 3 big cards — Explore Body / Cell & DNA / Living World — plus small Continue, Gallery, Settings
+- No jargon on home; every icon has text label
+- Inspector floats, collapsible, never covers >40% width desktop / bottom-sheet mobile
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -157,17 +127,16 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Drag orbit, wheel zoom to cursor, pinch, two-finger pan; double-click focus
-- Hover: outline+name tooltip; click: select+inspector; Esc: deselect
-- Reduced-motion: no auto-rotate, instant camera cuts
+- Language switch flips dir instantly without reload, scroll preserved
+- Theme toggle no flash (inline pre-paint script)
+- Onboarding: Next/Back/Skip, progress dots, keyboard arrows RTL-aware
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- FPS governor: EMA frame time, hysteresis, step down fast/up slow, never oscillate >1 change/5s
-- Label declutter: greedy by priority, hide lowest on collision
+- Bidi-safe string interpolation helper; isolate Latin terms in FA with <bdi>
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -191,10 +160,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: governor tier transitions on synthetic frame series
-- Unit: disposal registry frees geometries/materials/textures
-- E2E: demo loads, select object, label visible, tier switch applies
-- Visual: demo at each tier (5 snapshots), diff threshold tuned
+- Unit: i18n parity fa/en keys identical sets
+- Unit: settings migration + corrupt-storage recovery
+- E2E: complete onboarding in fa and en; RTL snapshot
+- A11y: axe on home+settings, 0 critical
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -208,9 +177,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- 10k instanced spheres 60fps High on Iris Xe-class; Potato >=30fps
-- Draw calls demo <80; tris budget per tier documented
-- No frame >50ms during orbit after warmup (p95)
+- Home interactive <1.5s mid laptop, <2.5s weak (4x CPU throttle)
+- Font subset total <180KB; no layout shift CLS<0.05
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -219,10 +187,11 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-02/engine-demo-high.png`
-- `docs/screenshots/stage-02/engine-demo-potato.png`
-- `docs/screenshots/stage-02/labels-declutter.png`
-- `docs/screenshots/stage-02/diagnostics.png`
+- `docs/screenshots/stage-02/home-fa-light.png`
+- `docs/screenshots/stage-02/home-en-dark.png`
+- `docs/screenshots/stage-02/onboarding-step2-fa.png`
+- `docs/screenshots/stage-02/settings-rtl.png`
+- `docs/screenshots/stage-02/kit-gallery.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -230,9 +199,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- WebGPU present but broken driver -> probe render 1 frame, fallback WebGL2, remember choice
-- Context lost -> overlay with Restore, state preserved
-- Tab hidden -> pause loop, resume without dt spike (clamp dt)
+- Missing translation -> fallback en + dev warning, never raw key in prod
+- localStorage full/blocked -> in-memory fallback + toast
+- Very long FA strings -> wrap, no truncation of primary actions
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -242,7 +211,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Shader compile jank -> precompile/warmup during loading screen
+- RTL bugs in sliders/charts later -> establish logical CSS properties only, lint ban left/right
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -291,7 +260,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (3D Engine Core: Three.js, WebGPU Path & Adaptive Quality)
+## 20. Copy & localization checklist (Design System, App Shell, i18n FA/EN & Onboarding)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

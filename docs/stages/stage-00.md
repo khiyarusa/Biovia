@@ -1,4 +1,4 @@
-# Stage 00 — Foundation, Repo & Quality Gates
+# Stage 00 — Foundation, Repo & Quality Gates (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -40,21 +40,18 @@ protocol itself.
 - `.opencode/skills/performance-budgets/SKILL.md`
 - `.opencode/skills/visual-regression/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 00 was split into stages 00 and 01 so each stage is half the size. Do ONLY this half; the other half is stage 01. All sections below apply only to this half's scope/tasks.
+
+## 3. Scope — in (this half only)
 
 - Vite+React+TS app shell skeleton (no product features yet)
 - Tauri 2 shell stub that builds on Win/macOS/Linux
 - ESLint/Prettier/strict tsconfig, path aliases, env schema
-- Vitest + Playwright + visual-regression harness
-- GitHub Actions CI: lint,typecheck,unit,build,tauri-check
-- PROGRESS.md + stage-done protocol + ADR folder
 
-## 4. Scope — out (do not build now)
+## 4. Scope — out
 
-- Any biology feature, 3D scene, or real content beyond placeholder fixtures
-- Code signing, auto-update, store submission (stage 19)
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+- Everything in stage 01's half of original stage 00.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
@@ -74,24 +71,6 @@ protocol itself.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 6. Task 6: PROGRESS.md + stage-done protocol + ADR folder
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-12. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 

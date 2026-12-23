@@ -50,7 +50,7 @@ Tauri 2 desktop packaging: bundles, capabilities, icons, installers, release wor
 ## References
 
 - tauri.app v2 docs
-- stage-19
+- stage-39
 - Relevant stage file in `docs/stages/` (its §13 budgets and §14 screenshots bind).
 
 ## Workflow

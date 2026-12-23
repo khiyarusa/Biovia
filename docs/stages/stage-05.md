@@ -1,4 +1,4 @@
-# Stage 05 — DNA, RNA & Protein: Central Dogma Visualizer
+# Stage 05 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part B — complete, harden & prove)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,9 @@
 
 ## 1. Goal
 
-Build DNA base-by-base, transcribe to RNA, translate codons to amino acids, fold a simple protein,
-and see mutations change the outcome — the central dogma as a playable machine.
+One reusable, glossy, fast 3D core for anatomy/cell/DNA/ecology: instancing, LOD, post-processing
+budget, picking, camera rig, and adaptive quality that keeps weak systems smooth without looking
+crude.
 
 ### Why this stage matters
 
@@ -24,7 +25,7 @@ and see mutations change the outcome — the central dogma as a playable machine
 
 ## 2. Prerequisites & inputs
 
-- Stage 04 cell context.
+- Stages 00-01.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +35,43 @@ and see mutations change the outcome — the central dogma as a playable machine
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/dna-visualization/SKILL.md`
-- `.opencode/skills/genetics/SKILL.md`
-- `.opencode/skills/cell-rendering/SKILL.md`
+- `.opencode/skills/threejs-webgl/SKILL.md`
+- `.opencode/skills/webgpu/SKILL.md`
+- `.opencode/skills/shader-effects/SKILL.md`
+- `.opencode/skills/performance-budgets/SKILL.md`
+- `.opencode/skills/visual-regression/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 02 was split into stages 04 and 05 so each stage is half the size. Do ONLY this half; the other half is stage 04. All sections below apply only to this half's scope/tasks.
 
-- DNA double helix builder: A/T/C/G pairing rules enforced, complement auto-fill toggle
-- Transcription animation: polymerase, mRNA strand, intron/exon simplified toggle
-- Translation: ribosome, tRNA anticodons, codon table interactive, amino-acid chain
-- Mutation lab: substitution/insertion/deletion -> silent/missense/nonsense/frameshift classification
-- Protein fold toy: hydrophobic/hydrophilic chain folds to compact shape (stylized, labeled)
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Post: bloom/FXAA-or-SMAA/vignette, each toggleable by quality tier
+- Adaptive quality: FPS governor tiers Ultra/High/Medium/Low/Potato, manual override
+- Asset pipeline: glTF draco/meshopt, procedural fallback geometry, loading progress
 
-- Real folding prediction (AlphaFold claims)
-- Full genome browsing
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 04's half of original stage 02.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: DNA double helix builder: A/T/C/G pairing rules enforced, complement auto-fill toggle
+1. Wire FA + EN copy for every new string; no hard-coded UI text.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Transcription animation: polymerase, mRNA strand, intron/exon simplified toggle
+2. Add/extend data validators so bad content fails CI, not runtime.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Translation: ribosome, tRNA anticodons, codon table interactive, amino-acid chain
+3. Implement loading, empty, error, and offline states for every new surface.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Mutation lab: substitution/insertion/deletion -> silent/missense/nonsense/frameshift classification
+4. Keyboard + screen-reader mirror for every pointer/3D interaction.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Protein fold toy: hydrophobic/hydrophilic chain folds to compact shape (stylized, labeled)
+5. Adaptive-quality behavior: define what each tier changes in this stage.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+6. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,10 +91,15 @@ and see mutations change the outcome — the central dogma as a playable machine
 
 | Path | Purpose |
 |---|---|
-| `src/features/dna/` | Builder, transcription, translation, mutation lab |
-| `src/data/genetics/codons.ts` | full 64-codon table, validated |
-| `src/sim/central-dogma.ts` | transcribe(), translate(), classifyMutation() pure functions |
-| `src/engine/dna-scene.ts` | helix instancing, base colors+shapes (colorblind-safe pairing) |
+| `src/engine/renderer.ts` | createRenderer(), capability probe, context-loss recovery |
+| `src/engine/scene.ts` | scene graph helpers, disposal registry (no GPU leaks) |
+| `src/engine/camera.ts` | rig, focusOn(object), tween, limits, touch gestures |
+| `src/engine/picking.ts` | raycast, hover highlight, click select, keyboard cycle |
+| `src/engine/labels.ts` | project 3D->2D, occlusion fade, collision declutter |
+| `src/engine/quality.ts` | tier definitions, governor, persisted override |
+| `src/engine/materials/` | tissue,membrane,bone,glass,emissive shaders |
+| `src/engine/assets.ts` | loader cache, abort, progress, fallback mesh |
+| `src/features/engine-demo/` | dev-only demo: 10k instanced spheres + labeled organ proxy |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -117,8 +108,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Codon table single source; start/stop codons flagged
-- Amino acids: name, 3-letter, 1-letter, property class fa/en
+- Quality tier table in code + docs; every effect declares min tier
+- Capability report object logged + shown in Settings>Diagnostics
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -126,8 +117,9 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Sequence strip synced with 3D highlight; codon table grid clickable
-- Step controls: play/pause/step/speed for transcription+translation
+- Demo route shows FPS, draw calls, tris, tier, renderer backend
+- Quality picker with plain-language descriptions FA/EN
+- Labels readable, never overlap primary object center
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -140,16 +132,17 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Click base -> cycle/edit with pairing validation; invalid pairing shakes + explains
-- Mutation: pick position+type, before/after protein diff highlighted
+- Drag orbit, wheel zoom to cursor, pinch, two-finger pan; double-click focus
+- Hover: outline+name tooltip; click: select+inspector; Esc: deselect
+- Reduced-motion: no auto-rotate, instant camera cuts
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Complement, transcription (T->U), translation, mutation classification exact + tested
-- Fold toy: simple energy minimization on lattice, seeded, capped iterations
+- FPS governor: EMA frame time, hysteresis, step down fast/up slow, never oscillate >1 change/5s
+- Label declutter: greedy by priority, hide lowest on collision
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -173,10 +166,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: all 64 codons, mutation classes incl. frameshift, stop handling
-- Unit: pairing rules, sequence length limits
-- E2E: build ATG...TAA, translate, mutate to nonsense
-- Visual: helix, ribosome mid-translation, mutation diff
+- Unit: governor tier transitions on synthetic frame series
+- Unit: disposal registry frees geometries/materials/textures
+- E2E: demo loads, select object, label visible, tier switch applies
+- Visual: demo at each tier (5 snapshots), diff threshold tuned
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -190,8 +183,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Helix 200bp 60fps High; translation anim no dropped steps at Potato
-- Sequence ops <16ms for 10kb paste
+- 10k instanced spheres 60fps High on Iris Xe-class; Potato >=30fps
+- Draw calls demo <80; tris budget per tier documented
+- No frame >50ms during orbit after warmup (p95)
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -200,10 +194,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-05/dna-helix.png`
-- `docs/screenshots/stage-05/translation-ribosome.png`
-- `docs/screenshots/stage-05/codon-table-fa.png`
-- `docs/screenshots/stage-05/mutation-frameshift.png`
+- `docs/screenshots/stage-05/engine-demo-high.png`
+- `docs/screenshots/stage-05/engine-demo-potato.png`
+- `docs/screenshots/stage-05/labels-declutter.png`
+- `docs/screenshots/stage-05/diagnostics.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -211,9 +205,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Paste invalid chars -> strip+report positions, never crash
-- No start codon -> explain, offer insert ATG
-- Very long sequence -> virtualized strip, 3D shows window
+- WebGPU present but broken driver -> probe render 1 frame, fallback WebGL2, remember choice
+- Context lost -> overlay with Restore, state preserved
+- Tab hidden -> pause loop, resume without dt spike (clamp dt)
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -223,7 +217,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Color-only base coding -> shape+letter labels always
+- Shader compile jank -> precompile/warmup during loading screen
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -272,7 +266,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (DNA, RNA & Protein: Central Dogma Visualizer)
+## 20. Copy & localization checklist (3D Engine Core: Three.js, WebGPU Path & Adaptive Quality)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

@@ -1,4 +1,4 @@
-# Stage 03 — Anatomy Atlas: Skeleton, Muscles & Organs
+# Stage 03 — Design System, App Shell, i18n FA/EN & Onboarding (Part B — complete, harden & prove)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,9 @@
 
 ## 1. Goal
 
-Explore a layered human body: skin/muscle/skeleton/organ systems, isolate/fade/X-ray, tap any part
-for plain-language facts, and follow guided tours — accurate, hand-authored, never inflated counts.
+A clean, modern, beginner-proof shell: home with max 3 primary choices, floating panels over a full-
+screen canvas area, full Persian RTL + English, dark/light, density, and a 5-minute guided first
+success.
 
 ### Why this stage matters
 
@@ -24,7 +25,7 @@ for plain-language facts, and follow guided tours — accurate, hand-authored, n
 
 ## 2. Prerequisites & inputs
 
-- Stage 02 engine.
+- Stage 00 green CI.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +35,41 @@ for plain-language facts, and follow guided tours — accurate, hand-authored, n
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/anatomy-atlas/SKILL.md`
-- `.opencode/skills/threejs-webgl/SKILL.md`
+- `.opencode/skills/react-typescript-ui/SKILL.md`
 - `.opencode/skills/i18n-rtl-fa-en/SKILL.md`
+- `.opencode/skills/accessibility/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 01 was split into stages 02 and 03 so each stage is half the size. Do ONLY this half; the other half is stage 02. All sections below apply only to this half's scope/tasks.
 
-- Body model layers: skeleton (major bones), muscles (major groups), organs (heart,lungs,liver,brain,kidneys,stomach,intestines,skin)
-- Systems filter: skeletal,muscular,cardiovascular,respiratory,digestive,nervous,urinary
-- Part inspector: name FA/EN, what it does, fun fact, related parts, difficulty tag
-- Explode view, isolate, fade others, X-ray, slice plane (clip)
-- Guided tours: Heart Journey, Breath Path, Digestion Trip (hand-authored steps)
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- i18n fa/en, RTL mirroring, Persian numerals option, font loading (Vazirmatn+Inter subset)
+- Onboarding: 3-step first success, skippable, resumable
+- Settings: theme,density,language,reduce-motion,quality preset stub
 
-- Full 206-bone/600-muscle completeness claims — curated major parts, honestly labeled
-- Medical diagnosis/advice — educational disclaimer
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 02's half of original stage 01.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Body model layers: skeleton (major bones), muscles (major groups), organs (heart,lungs,liver,brain,kidneys,stomach,intestines,skin)
+1. Wire FA + EN copy for every new string; no hard-coded UI text.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Systems filter: skeletal,muscular,cardiovascular,respiratory,digestive,nervous,urinary
+2. Add/extend data validators so bad content fails CI, not runtime.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Part inspector: name FA/EN, what it does, fun fact, related parts, difficulty tag
+3. Implement loading, empty, error, and offline states for every new surface.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Explode view, isolate, fade others, X-ray, slice plane (clip)
+4. Keyboard + screen-reader mirror for every pointer/3D interaction.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Guided tours: Heart Journey, Breath Path, Digestion Trip (hand-authored steps)
+5. Adaptive-quality behavior: define what each tier changes in this stage.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+6. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,11 +89,12 @@ for plain-language facts, and follow guided tours — accurate, hand-authored, n
 
 | Path | Purpose |
 |---|---|
-| `src/features/anatomy/` | Atlas page, layer controls, inspector |
-| `src/data/anatomy/parts.ts` | hand-authored part records, schema-validated |
-| `src/data/anatomy/tours.ts` | tour steps referencing part ids |
-| `public/models/anatomy/` | glTF layers, draco, LODs, license file |
-| `src/engine/anatomy-scene.ts` | layer blending, clipping plane, explode offsets |
+| `src/design/tokens.css` | CSS vars, dark via [data-theme], density via [data-density] |
+| `src/design/components/` | kit + Storybook-like gallery route /__kit (dev only) |
+| `src/app/shell/` | Shell,TopBar,ModeRail,Inspector,StatusBar |
+| `src/i18n/` | fa.json,en.json, useT(), dir handling, number/date formatters |
+| `src/features/onboarding/` | flow state machine, persisted completion |
+| `src/features/settings/` | settings store (zustand+persist, versioned migration) |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -118,8 +103,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Each part: id, names fa/en, system, layer, description fa/en, fact, related[], meshName
-- Validator: every meshName exists in model; every part has both locales
+- Locale files typed: missing key = type error (keyof en)
+- Settings schema versioned; migration test from v0 fixture
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -127,9 +112,9 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Left: system chips; right floating inspector; bottom layer slider (skin->organs)
-- Search parts FA/EN with fuzzy + transliteration tolerance
-- Disclaimer footer in inspector: educational only
+- Home: 3 big cards — Explore Body / Cell & DNA / Living World — plus small Continue, Gallery, Settings
+- No jargon on home; every icon has text label
+- Inspector floats, collapsible, never covers >40% width desktop / bottom-sheet mobile
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -142,17 +127,16 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Click part -> highlight+inspector+camera focus; related chip jumps
-- Layer slider cross-fades; isolate toggle; explode slider
-- Tour: Next/Prev, auto camera, progress, exit anytime
+- Language switch flips dir instantly without reload, scroll preserved
+- Theme toggle no flash (inline pre-paint script)
+- Onboarding: Next/Back/Skip, progress dots, keyboard arrows RTL-aware
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Explode offsets precomputed per part along anatomical axis, eased
-- Search ranking: exact>prefix>fuzzy, locale-aware normalize (ی/ي, ک/ك)
+- Bidi-safe string interpolation helper; isolate Latin terms in FA with <bdi>
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -176,10 +160,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: data validator, search ranking incl. FA variants
-- E2E: search 'قلب', select heart, tour completes
-- Visual: full body, organs only, X-ray, explode 50%
-- A11y: part list keyboard navigable mirror of 3D selection
+- Unit: i18n parity fa/en keys identical sets
+- Unit: settings migration + corrupt-storage recovery
+- E2E: complete onboarding in fa and en; RTL snapshot
+- A11y: axe on home+settings, 0 critical
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -193,9 +177,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Atlas High 60fps, Medium >=45, Potato >=30 on weak iGPU
-- Model total download <25MB, per-layer lazy load
-- Selection response <100ms
+- Home interactive <1.5s mid laptop, <2.5s weak (4x CPU throttle)
+- Font subset total <180KB; no layout shift CLS<0.05
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -204,10 +187,11 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-03/atlas-full.png`
-- `docs/screenshots/stage-03/atlas-organs.png`
-- `docs/screenshots/stage-03/atlas-xray-heart.png`
-- `docs/screenshots/stage-03/tour-heart-step3-fa.png`
+- `docs/screenshots/stage-03/home-fa-light.png`
+- `docs/screenshots/stage-03/home-en-dark.png`
+- `docs/screenshots/stage-03/onboarding-step2-fa.png`
+- `docs/screenshots/stage-03/settings-rtl.png`
+- `docs/screenshots/stage-03/kit-gallery.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -215,9 +199,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Model fails to load -> procedural proxy body + retry, inspector still works
-- Part mesh missing -> validator fails build, never runtime surprise
-- Mobile small screen -> inspector bottom sheet, chips scroll row
+- Missing translation -> fallback en + dev warning, never raw key in prod
+- localStorage full/blocked -> in-memory fallback + toast
+- Very long FA strings -> wrap, no truncation of primary actions
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -227,7 +211,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Licensing of models -> only CC0/CC-BY with attribution file, or procedural
+- RTL bugs in sliders/charts later -> establish logical CSS properties only, lint ban left/right
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -276,7 +260,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Anatomy Atlas: Skeleton, Muscles & Organs)
+## 20. Copy & localization checklist (Design System, App Shell, i18n FA/EN & Onboarding)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

@@ -1,4 +1,4 @@
-# Stage 01 — Design System, App Shell, i18n FA/EN & Onboarding
+# Stage 01 — Foundation, Repo & Quality Gates (Part B — complete, harden & prove)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,9 +7,9 @@
 
 ## 1. Goal
 
-A clean, modern, beginner-proof shell: home with max 3 primary choices, floating panels over a full-
-screen canvas area, full Persian RTL + English, dark/light, density, and a 5-minute guided first
-success.
+Bootstrap a production-grade monorepo that every later stage can build on without rework: strict
+TypeScript, lint/format, unit+E2E+visual test harness, CI matrix, content validation, and the stage
+protocol itself.
 
 ### Why this stage matters
 
@@ -25,7 +25,7 @@ success.
 
 ## 2. Prerequisites & inputs
 
-- Stage 00 green CI.
+- None. This is the first stage; read README/MASTER_PLAN if present before starting.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -36,61 +36,41 @@ success.
 ### Relevant skills (read first)
 
 - `.opencode/skills/react-typescript-ui/SKILL.md`
-- `.opencode/skills/i18n-rtl-fa-en/SKILL.md`
-- `.opencode/skills/accessibility/SKILL.md`
+- `.opencode/skills/tauri-desktop/SKILL.md`
+- `.opencode/skills/performance-budgets/SKILL.md`
+- `.opencode/skills/visual-regression/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 00 was split into stages 00 and 01 so each stage is half the size. Do ONLY this half; the other half is stage 00. All sections below apply only to this half's scope/tasks.
 
-- Design tokens (color,type,space,radius,shadow,motion) light+dark
-- Component kit: Button,Card,Panel,Dialog,Toast,Slider,Toggle,Tabs,Tooltip,Progress
-- App shell: top bar, mode rail, floating inspector, bottom timeline stub
-- i18n fa/en, RTL mirroring, Persian numerals option, font loading (Vazirmatn+Inter subset)
-- Onboarding: 3-step first success, skippable, resumable
-- Settings: theme,density,language,reduce-motion,quality preset stub
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Vitest + Playwright + visual-regression harness
+- GitHub Actions CI: lint,typecheck,unit,build,tauri-check
+- PROGRESS.md + stage-done protocol + ADR folder
 
-- Real 3D content (stage 02), real biology data
-- Accounts/cloud sync — local-first only
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 00's half of original stage 00.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Design tokens (color,type,space,radius,shadow,motion) light+dark
+1. Wire FA + EN copy for every new string; no hard-coded UI text.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Component kit: Button,Card,Panel,Dialog,Toast,Slider,Toggle,Tabs,Tooltip,Progress
+2. Add/extend data validators so bad content fails CI, not runtime.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: App shell: top bar, mode rail, floating inspector, bottom timeline stub
+3. Implement loading, empty, error, and offline states for every new surface.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: i18n fa/en, RTL mirroring, Persian numerals option, font loading (Vazirmatn+Inter subset)
+4. Keyboard + screen-reader mirror for every pointer/3D interaction.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Onboarding: 3-step first success, skippable, resumable
+5. Adaptive-quality behavior: define what each tier changes in this stage.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-6. Task 6: Settings: theme,density,language,reduce-motion,quality preset stub
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-12. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+6. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -110,12 +90,15 @@ success.
 
 | Path | Purpose |
 |---|---|
-| `src/design/tokens.css` | CSS vars, dark via [data-theme], density via [data-density] |
-| `src/design/components/` | kit + Storybook-like gallery route /__kit (dev only) |
-| `src/app/shell/` | Shell,TopBar,ModeRail,Inspector,StatusBar |
-| `src/i18n/` | fa.json,en.json, useT(), dir handling, number/date formatters |
-| `src/features/onboarding/` | flow state machine, persisted completion |
-| `src/features/settings/` | settings store (zustand+persist, versioned migration) |
+| `package.json / pnpm-workspace.yaml` | workspace root, pinned versions, scripts: dev,build,test,lint,typecheck,e2e,visual |
+| `apps/desktop/` | Tauri 2 shell, tauri.conf.json, icons placeholder, capabilities minimal |
+| `src/main.tsx, src/app/App.tsx` | entry + placeholder shell with error boundary |
+| `src/lib/env.ts` | zod-validated env, fail-fast with readable message |
+| `src/lib/logger.ts` | structured logger, no console.* in prod code |
+| `tests/unit/, tests/e2e/, tests/visual/` | harnesses + one smoke test each |
+| `.github/workflows/ci.yml` | matrix ubuntu/windows/macos, cache, artifacts |
+| `docs/adr/0001-stack.md` | record stack decisions + rejected alternatives |
+| `PROGRESS.md` | stage checklist, evidence links, known blockers |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -124,8 +107,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Locale files typed: missing key = type error (keyof en)
-- Settings schema versioned; migration test from v0 fixture
+- No domain data; one fixture JSON proving schema validation pipeline
+- Version single source of truth: package.json version read by UI + Tauri
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -133,9 +116,9 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Home: 3 big cards — Explore Body / Cell & DNA / Living World — plus small Continue, Gallery, Settings
-- No jargon on home; every icon has text label
-- Inspector floats, collapsible, never covers >40% width desktop / bottom-sheet mobile
+- Placeholder home with app name Biovia, version, locale switch stub
+- Global error boundary + offline banner stub
+- Loading skeleton component reused later
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -148,16 +131,15 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Language switch flips dir instantly without reload, scroll preserved
-- Theme toggle no flash (inline pre-paint script)
-- Onboarding: Next/Back/Skip, progress dots, keyboard arrows RTL-aware
+- Keyboard: Tab order sane on placeholder; Esc closes dialogs (stub)
+- Resize: layout holds 320px..4K, no horizontal scroll
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Bidi-safe string interpolation helper; isolate Latin terms in FA with <bdi>
+- None; establish deterministic seed util src/lib/rng.ts (mulberry32) for all later sims
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -181,10 +163,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: i18n parity fa/en keys identical sets
-- Unit: settings migration + corrupt-storage recovery
-- E2E: complete onboarding in fa and en; RTL snapshot
-- A11y: axe on home+settings, 0 critical
+- Unit: env parser accepts valid, rejects missing/invalid with named field
+- E2E: app boots, title visible, no console errors
+- Visual: placeholder home snapshot at 1280x800 + 390x844
+- CI: deliberate lint error fails; reverted before merge
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -198,8 +180,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Home interactive <1.5s mid laptop, <2.5s weak (4x CPU throttle)
-- Font subset total <180KB; no layout shift CLS<0.05
+- Cold dev start <3s on mid laptop; prod bundle placeholder <250KB gzip
+- CI total <12 min with cache; no step >5 min without log output
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -208,11 +190,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-01/home-fa-light.png`
-- `docs/screenshots/stage-01/home-en-dark.png`
-- `docs/screenshots/stage-01/onboarding-step2-fa.png`
-- `docs/screenshots/stage-01/settings-rtl.png`
-- `docs/screenshots/stage-01/kit-gallery.png`
+- `docs/screenshots/stage-01/home-placeholder-desktop.png`
+- `docs/screenshots/stage-01/home-placeholder-mobile.png`
+- `docs/screenshots/stage-01/error-boundary.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -220,9 +200,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Missing translation -> fallback en + dev warning, never raw key in prod
-- localStorage full/blocked -> in-memory fallback + toast
-- Very long FA strings -> wrap, no truncation of primary actions
+- Node/pnpm version mismatch -> engines field + clear error
+- Tauri missing system deps on Linux -> docs list exact apt packages
+- Windows path length / CRLF -> .gitattributes eol=lf, core.autocrlf note
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -232,7 +212,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- RTL bugs in sliders/charts later -> establish logical CSS properties only, lint ban left/right
+- Version drift between Tauri and web -> single-source check in CI script
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -281,7 +261,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Design System, App Shell, i18n FA/EN & Onboarding)
+## 20. Copy & localization checklist (Foundation, Repo & Quality Gates)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

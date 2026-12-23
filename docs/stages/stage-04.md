@@ -1,4 +1,4 @@
-# Stage 04 — Cell Explorer: Organelles, Membrane & Transport
+# Stage 04 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,9 @@
 
 ## 1. Goal
 
-Dive inside animal/plant/bacteria cells: glossy organelles, membrane transport animation (diffusion,
-osmosis, active transport), and compare cell types side by side.
+One reusable, glossy, fast 3D core for anatomy/cell/DNA/ecology: instancing, LOD, post-processing
+budget, picking, camera rig, and adaptive quality that keeps weak systems smooth without looking
+crude.
 
 ### Why this stage matters
 
@@ -24,7 +25,7 @@ osmosis, active transport), and compare cell types side by side.
 
 ## 2. Prerequisites & inputs
 
-- Stage 02; anatomy inspector patterns from 03.
+- Stages 00-01.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +35,47 @@ osmosis, active transport), and compare cell types side by side.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/cell-rendering/SKILL.md`
 - `.opencode/skills/threejs-webgl/SKILL.md`
-- `.opencode/skills/physiology-sim/SKILL.md`
+- `.opencode/skills/webgpu/SKILL.md`
+- `.opencode/skills/shader-effects/SKILL.md`
+- `.opencode/skills/performance-budgets/SKILL.md`
+- `.opencode/skills/visual-regression/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 02 was split into stages 04 and 05 so each stage is half the size. Do ONLY this half; the other half is stage 05. All sections below apply only to this half's scope/tasks.
 
-- 3 cell types: animal, plant, bacteria — switchable, comparable
-- Organelles: nucleus,mitochondria,ribosome,ER,Golgi,lysosome,vacuole,chloroplast,cell wall,membrane,cytoskeleton,flagellum
-- Transport sim: diffusion, osmosis (tonicity slider), facilitated, active (ATP cost)
-- Cutaway + zoom-to-organelle, labels, size scale bar (µm)
-- Misconception callouts: e.g. mitochondria not 'powerhouse only' nuance, plant cells have mitochondria too
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Renderer abstraction: WebGL2 default, WebGPU opt-in where available, graceful fallback
+- Scene manager, camera rig (orbit/pan/zoom/focus), raycast picking, labels (HTML overlay + leader lines)
+- InstancedMesh pools, merged geometry, LOD, frustum culling, texture atlas
+- Materials: PBR-ish glossy, subsurface-look shader for tissue, fresnel rim
 
-- Molecular-level chemistry (stage 05)
-- Claiming scale accuracy where stylized — label 'not to scale' where true
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 05's half of original stage 02.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: 3 cell types: animal, plant, bacteria — switchable, comparable
+1. Task 1: Renderer abstraction: WebGL2 default, WebGPU opt-in where available, graceful fallback
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Organelles: nucleus,mitochondria,ribosome,ER,Golgi,lysosome,vacuole,chloroplast,cell wall,membrane,cytoskeleton,flagellum
+2. Task 2: Scene manager, camera rig (orbit/pan/zoom/focus), raycast picking, labels (HTML overlay + leader lines)
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Transport sim: diffusion, osmosis (tonicity slider), facilitated, active (ATP cost)
+3. Task 3: InstancedMesh pools, merged geometry, LOD, frustum culling, texture atlas
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Cutaway + zoom-to-organelle, labels, size scale bar (µm)
+4. Task 4: Materials: PBR-ish glossy, subsurface-look shader for tissue, fresnel rim
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Misconception callouts: e.g. mitochondria not 'powerhouse only' nuance, plant cells have mitochondria too
+5. Task 5: Post: bloom/FXAA-or-SMAA/vignette, each toggleable by quality tier
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-6. Wire FA + EN copy for every new string; no hard-coded UI text.
+6. Task 6: Adaptive quality: FPS governor tiers Ultra/High/Medium/Low/Potato, manual override
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+7. Task 7: Asset pipeline: glTF draco/meshopt, procedural fallback geometry, loading progress
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,10 +95,15 @@ osmosis, active transport), and compare cell types side by side.
 
 | Path | Purpose |
 |---|---|
-| `src/features/cell/` | Cell page, compare mode, transport controls |
-| `src/data/cell/organelles.ts` | hand-authored records fa/en per cell type presence |
-| `src/engine/cell-scene.ts` | instanced ribosomes/particles, membrane shader |
-| `src/sim/transport.ts` | particle sim, seeded RNG, fixed timestep |
+| `src/engine/renderer.ts` | createRenderer(), capability probe, context-loss recovery |
+| `src/engine/scene.ts` | scene graph helpers, disposal registry (no GPU leaks) |
+| `src/engine/camera.ts` | rig, focusOn(object), tween, limits, touch gestures |
+| `src/engine/picking.ts` | raycast, hover highlight, click select, keyboard cycle |
+| `src/engine/labels.ts` | project 3D->2D, occlusion fade, collision declutter |
+| `src/engine/quality.ts` | tier definitions, governor, persisted override |
+| `src/engine/materials/` | tissue,membrane,bone,glass,emissive shaders |
+| `src/engine/assets.ts` | loader cache, abort, progress, fallback mesh |
+| `src/features/engine-demo/` | dev-only demo: 10k instanced spheres + labeled organ proxy |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -117,8 +112,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Organelle presence matrix per cell type validated (chloroplast only plant etc.)
-- Transport params: concentration, permeability, ATP, temperature — bounded ranges
+- Quality tier table in code + docs; every effect declares min tier
+- Capability report object logged + shown in Settings>Diagnostics
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -126,8 +121,9 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Cell type tabs, organelle list synced with 3D, transport panel with live counts
-- Concentration graph mini-chart updating
+- Demo route shows FPS, draw calls, tris, tier, renderer backend
+- Quality picker with plain-language descriptions FA/EN
+- Labels readable, never overlap primary object center
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -140,16 +136,17 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Tonicity slider -> cell swell/shrink animation + explanation
-- Click organelle -> focus+facts; compare: two cells synced camera
+- Drag orbit, wheel zoom to cursor, pinch, two-finger pan; double-click focus
+- Hover: outline+name tooltip; click: select+inspector; Esc: deselect
+- Reduced-motion: no auto-rotate, instant camera cuts
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Particle Brownian motion seeded; membrane crossing probability by gradient+permeability
-- Osmosis volume change clamped, rate proportional to gradient
+- FPS governor: EMA frame time, hysteresis, step down fast/up slow, never oscillate >1 change/5s
+- Label declutter: greedy by priority, hide lowest on collision
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -173,10 +170,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: transport equilibrium reached, active moves against gradient only with ATP>0
-- Unit: presence matrix rules
-- E2E: switch plant, chloroplast selectable; osmosis shrink
-- Visual: animal/plant/bacteria, hypertonic state
+- Unit: governor tier transitions on synthetic frame series
+- Unit: disposal registry frees geometries/materials/textures
+- E2E: demo loads, select object, label visible, tier switch applies
+- Visual: demo at each tier (5 snapshots), diff threshold tuned
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -190,8 +187,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Particles: High 4000 instanced 60fps; Potato 800 >=30fps
-- Sim step <2ms; chart update throttled 10Hz
+- 10k instanced spheres 60fps High on Iris Xe-class; Potato >=30fps
+- Draw calls demo <80; tris budget per tier documented
+- No frame >50ms during orbit after warmup (p95)
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -200,10 +198,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-04/cell-animal.png`
-- `docs/screenshots/stage-04/cell-plant-compare.png`
-- `docs/screenshots/stage-04/osmosis-hypertonic.png`
-- `docs/screenshots/stage-04/transport-active-fa.png`
+- `docs/screenshots/stage-04/engine-demo-high.png`
+- `docs/screenshots/stage-04/engine-demo-potato.png`
+- `docs/screenshots/stage-04/labels-declutter.png`
+- `docs/screenshots/stage-04/diagnostics.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -211,8 +209,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Extreme slider values -> clamp + explain limit
-- Compare on mobile -> stacked, sync toggle off by default
+- WebGPU present but broken driver -> probe render 1 frame, fallback WebGL2, remember choice
+- Context lost -> overlay with Restore, state preserved
+- Tab hidden -> pause loop, resume without dt spike (clamp dt)
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -222,7 +221,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Particle count vs clarity -> density presets tied to quality tier
+- Shader compile jank -> precompile/warmup during loading screen
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -271,7 +270,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Cell Explorer: Organelles, Membrane & Transport)
+## 20. Copy & localization checklist (3D Engine Core: Three.js, WebGPU Path & Adaptive Quality)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

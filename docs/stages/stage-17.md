@@ -1,4 +1,4 @@
-# Stage 17 — Content Pipeline, Offline Data & Search
+# Stage 17 — Physiology II: Brain, Neurons, Senses & Reflexes (Part B — complete, harden & prove)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-All content validated, searchable, offline-first: schema gates, full-text search FA/EN, asset
-budget, and update-safe data migrations.
+Fire neurons, race a reflex arc, map brain regions, and test senses — action potential, synapse, and
+perception illusions with honest simplification.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ budget, and update-safe data migrations.
 
 ## 2. Prerequisites & inputs
 
-- Stages 03-16 data.
+- Stages 02,07 patterns.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +34,37 @@ budget, and update-safe data migrations.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/react-typescript-ui/SKILL.md`
-- `.opencode/skills/i18n-rtl-fa-en/SKILL.md`
-- `.opencode/skills/performance-budgets/SKILL.md`
+- `.opencode/skills/physiology-sim/SKILL.md`
+- `.opencode/skills/anatomy-atlas/SKILL.md`
+- `.opencode/skills/accessibility/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 08 was split into stages 16 and 17 so each stage is half the size. Do ONLY this half; the other half is stage 16. All sections below apply only to this half's scope/tasks.
 
-- Content schemas zod for every dataset, CI validation, duplicate/id checks
-- Global search: parts, organelles, species, terms, missions — FA/EN fuzzy
-- Glossary: hand-authored terms fa/en with examples
-- Offline: service worker (web) / bundled assets (Tauri), cache versioning
-- Data migration framework for progress/settings/scenes
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Reflex arc interactive: tap knee -> signal path timed, why reflex bypasses brain
+- Senses mini-labs: eye focus/accommodation, ear pitch, taste map myth-bust
 
-- CMS/server backend
-- Machine-translated unreviewed content
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 16's half of original stage 08.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Content schemas zod for every dataset, CI validation, duplicate/id checks
+1. Add/extend data validators so bad content fails CI, not runtime.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Global search: parts, organelles, species, terms, missions — FA/EN fuzzy
+2. Implement loading, empty, error, and offline states for every new surface.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Glossary: hand-authored terms fa/en with examples
+3. Keyboard + screen-reader mirror for every pointer/3D interaction.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Offline: service worker (web) / bundled assets (Tauri), cache versioning
+4. Adaptive-quality behavior: define what each tier changes in this stage.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Data migration framework for progress/settings/scenes
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+5. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,10 +84,9 @@ budget, and update-safe data migrations.
 
 | Path | Purpose |
 |---|---|
-| `src/data/schemas/` | zod schemas + validate script |
-| `src/features/search/` | Search UI, index builder |
-| `src/data/glossary.ts` | terms fa/en |
-| `scripts/validate-content.ts` | CI gate, readable errors |
+| `src/features/physiology/brain/` | Brain, neuron, reflex, senses |
+| `src/sim/neuron.ts` | membrane potential toy, threshold, refractory period |
+| `src/data/brain/regions.ts` | hand-authored regions fa/en |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -117,8 +95,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Search index built at build time, shipped compressed
-- Every content record: id stable, never reused
+- Neuron params: resting -70mV, threshold -55mV labeled toy
+- Region records with function, example, related[]
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -126,7 +104,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Search overlay Cmd/Ctrl+K, grouped results, keyboard nav
+- Potential graph live mV, stimulus button, synapse zoom
+- Brain region chips synced 3D/list
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -139,14 +118,15 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Type -> results <50ms; Enter deep-links; Esc closes
+- Stimulus strength slider -> subthreshold vs spike; repeated fire -> refractory visible
+- Reflex: click hammer, path animates with ms counter
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Normalize FA/Arabic chars, tokenize, rank exact>prefix>fuzzy
+- All-or-none spike, refractory absolute/relative, conduction speed myelin>unmyelinated in sim
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -170,9 +150,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: schemas reject bad fixtures, search ranking FA variants
-- E2E: search قلب/heart/DNA, open result
-- Visual: search overlay fa/en, glossary
+- Unit: threshold behavior, refractory, myelin speed ordering
+- E2E: fire neuron, reflex completes, region select
+- Visual: neuron spike, synapse, brain regions fa
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -186,7 +166,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Index <1.5MB gzip; search p95 <50ms
+- Pulse particles instanced; graph canvas throttled
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -195,9 +175,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-17/search-fa.png`
-- `docs/screenshots/stage-17/search-en.png`
-- `docs/screenshots/stage-17/glossary.png`
+- `docs/screenshots/stage-17/neuron-spike.png`
+- `docs/screenshots/stage-17/synapse.png`
+- `docs/screenshots/stage-17/brain-regions.png`
+- `docs/screenshots/stage-17/reflex-arc-fa.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -205,8 +186,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Stale cache after update -> versioned cache bust + reload prompt
-- Index build fail -> CI red, no silent empty search
+- Spam stimulus -> refractory respected, no queue explosion
+- Sound off default; pitch lab opt-in with volume cap
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -216,7 +197,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Content drift -> CODEOWNERS review for data files
+- Sensitive drug content -> educational only, reviewed copy
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -265,7 +246,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Content Pipeline, Offline Data & Search)
+## 20. Copy & localization checklist (Physiology II: Brain, Neurons, Senses & Reflexes)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

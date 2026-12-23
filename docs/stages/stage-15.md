@@ -1,4 +1,4 @@
-# Stage 15 — Quizzes, Assessment & Spaced Repetition
+# Stage 15 — Physiology I: Heart, Circulation & Blood (Part B — complete, harden & prove)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Check understanding kindly: adaptive quizzes per topic, explanation for every answer, flashcards
-with spaced repetition, and exam-style sets.
+A beating heart you can speed up, vessels you can follow, blood components and pressure/flow
+intuition — with ECG trace and exercise response.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ with spaced repetition, and exam-style sets.
 
 ## 2. Prerequisites & inputs
 
-- Stage 14.
+- Stages 02-03.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +34,37 @@ with spaced repetition, and exam-style sets.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/react-typescript-ui/SKILL.md`
-- `.opencode/skills/accessibility/SKILL.md`
-- `.opencode/skills/i18n-rtl-fa-en/SKILL.md`
+- `.opencode/skills/physiology-sim/SKILL.md`
+- `.opencode/skills/anatomy-atlas/SKILL.md`
+- `.opencode/skills/shader-effects/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 07 was split into stages 14 and 15 so each stage is half the size. Do ONLY this half; the other half is stage 14. All sections below apply only to this half's scope/tasks.
 
-- Question bank hand-authored >=300, tagged topic/difficulty/misconception
-- Quiz modes: quick 5, topic test, exam simulation timed optional
-- Every answer: explanation + link back to explorer mode
-- Flashcards SM-2-lite spaced repetition, due queue, confidence rating
-- Results: mastery per topic, weak spots -> recommended mission
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Blood explorer: RBC/WBC/platelets/plasma proportions, counts intuition
+- Blood pressure explainer: systolic/diastolic, cuff animation simplified
 
-- High-stakes exam prediction claims
-- AI-generated unreviewed questions
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 14's half of original stage 07.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Question bank hand-authored >=300, tagged topic/difficulty/misconception
+1. Add/extend data validators so bad content fails CI, not runtime.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Quiz modes: quick 5, topic test, exam simulation timed optional
+2. Implement loading, empty, error, and offline states for every new surface.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Every answer: explanation + link back to explorer mode
+3. Keyboard + screen-reader mirror for every pointer/3D interaction.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Flashcards SM-2-lite spaced repetition, due queue, confidence rating
+4. Adaptive-quality behavior: define what each tier changes in this stage.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Results: mastery per topic, weak spots -> recommended mission
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+5. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,9 +84,9 @@ with spaced repetition, and exam-style sets.
 
 | Path | Purpose |
 |---|---|
-| `src/features/quiz/` | Quiz player, flashcards, results |
-| `src/data/quiz/` | questions fa/en, validator: one correct, explanation present |
-| `src/sim/srs.ts` | SM-2-lite scheduling pure functions |
+| `src/features/physiology/heart/` | Heart page, ECG canvas, controls |
+| `src/sim/circulation.ts` | HR, stroke volume toy, pressure/flow relations bounded |
+| `src/engine/heart-scene.ts` | chamber contraction shader/morph, vessel flow particles |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -116,7 +95,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Question: stem, choices, correct, explanation, topic, difficulty, source note
+- Physiology ranges cited in data file comments (resting HR etc.), toy-model flag
+- ECG waveform template P-QRS-T generated parametrically
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -124,8 +104,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Progress bar, instant feedback color+icon, explanation panel
-- Mastery radar/bars
+- ECG strip live, BPM big number, chamber labels, flow legend
+- Exercise slider walk/run/sprint presets
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -138,14 +118,14 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Answer -> feedback+explanation; flag question; flashcard flip+grade
+- HR slider -> beat+ECG sync; follow-cell toggle; stenosis slider -> downstream flow drops + explanation
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Adaptive difficulty step, SRS intervals, mastery EMA
+- ECG phase locked to beat phase; flow particle speed ∝ flow, capped visual
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -169,9 +149,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: SRS intervals, adaptive steps, validator
-- E2E: quiz complete, flashcard grade reschedules
-- Visual: quiz feedback, results, flashcards fa
+- Unit: ECG period = 60/HR, sim bounds clamp, stenosis monotonic flow decrease
+- E2E: sprint preset raises HR, follow cell moves camera
+- Visual: heart systole/diastole, circulation loop, ECG fa
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -185,7 +165,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Question load instant local; no network
+- Flow particles High 3000 instanced; ECG canvas 60fps <1ms/frame
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -194,9 +174,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-15/quiz-feedback.png`
-- `docs/screenshots/stage-15/quiz-results.png`
-- `docs/screenshots/stage-15/flashcards-fa.png`
+- `docs/screenshots/stage-15/heart-beating.png`
+- `docs/screenshots/stage-15/circulation-loop.png`
+- `docs/screenshots/stage-15/ecg-exercise-fa.png`
+- `docs/screenshots/stage-15/blood-components.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -204,8 +185,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- All correct streak -> difficulty up, encouragement varied
-- Timer anxiety -> timer optional default off in quick mode
+- HR extreme -> clamp 30-200 with note
+- Reduced motion -> beat slowed visual, ECG still readable
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -215,7 +196,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Question quality -> review checklist, pilot stats flag ambiguous
+- Color-only oxygen coding -> icons/labels too
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -264,7 +245,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Quizzes, Assessment & Spaced Repetition)
+## 20. Copy & localization checklist (Physiology I: Heart, Circulation & Blood)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

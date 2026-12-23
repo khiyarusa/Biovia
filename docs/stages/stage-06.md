@@ -1,4 +1,4 @@
-# Stage 06 — Genetics Lab: Inheritance, Punnett, Pedigree & Traits
+# Stage 06 — Anatomy Atlas: Skeleton, Muscles & Organs (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Cross organisms, predict offspring with Punnett squares, build pedigrees, and explore
-dominant/recessive, codominance, sex-linked and polygenic traits with honest probability.
+Explore a layered human body: skin/muscle/skeleton/organ systems, isolate/fade/X-ray, tap any part
+for plain-language facts, and follow guided tours — accurate, hand-authored, never inflated counts.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ dominant/recessive, codominance, sex-linked and polygenic traits with honest pro
 
 ## 2. Prerequisites & inputs
 
-- Stage 05.
+- Stage 02 engine.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +34,41 @@ dominant/recessive, codominance, sex-linked and polygenic traits with honest pro
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/genetics/SKILL.md`
-- `.opencode/skills/dna-visualization/SKILL.md`
-- `.opencode/skills/react-typescript-ui/SKILL.md`
+- `.opencode/skills/anatomy-atlas/SKILL.md`
+- `.opencode/skills/threejs-webgl/SKILL.md`
+- `.opencode/skills/i18n-rtl-fa-en/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 03 was split into stages 06 and 07 so each stage is half the size. Do ONLY this half; the other half is stage 07. All sections below apply only to this half's scope/tasks.
 
-- Monohybrid + dihybrid Punnett, genotype/phenotype ratios, probability explanations
-- Trait library hand-authored: pea, blood type (codominance+multiple alleles), eye color simplified-labeled, sex-linked color blindness
-- Breeding sim: litter sampling vs expected ratio, chi-square-lite 'is this surprising?'
-- Pedigree builder: add parents/children, shade affected, infer possible genotypes
-- Family-risk explainer with disclaimer, no medical advice
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Body model layers: skeleton (major bones), muscles (major groups), organs (heart,lungs,liver,brain,kidneys,stomach,intestines,skin)
+- Systems filter: skeletal,muscular,cardiovascular,respiratory,digestive,nervous,urinary
+- Part inspector: name FA/EN, what it does, fun fact, related parts, difficulty tag
 
-- Real genetic counseling
-- Claiming eye-color single-gene accuracy — label simplified
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 07's half of original stage 03.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Monohybrid + dihybrid Punnett, genotype/phenotype ratios, probability explanations
+1. Task 1: Body model layers: skeleton (major bones), muscles (major groups), organs (heart,lungs,liver,brain,kidneys,stomach,intestines,skin)
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Trait library hand-authored: pea, blood type (codominance+multiple alleles), eye color simplified-labeled, sex-linked color blindness
+2. Task 2: Systems filter: skeletal,muscular,cardiovascular,respiratory,digestive,nervous,urinary
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Breeding sim: litter sampling vs expected ratio, chi-square-lite 'is this surprising?'
+3. Task 3: Part inspector: name FA/EN, what it does, fun fact, related parts, difficulty tag
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Pedigree builder: add parents/children, shade affected, infer possible genotypes
+4. Task 4: Explode view, isolate, fade others, X-ray, slice plane (clip)
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Family-risk explainer with disclaimer, no medical advice
+5. Task 5: Guided tours: Heart Journey, Breath Path, Digestion Trip (hand-authored steps)
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,9 +88,11 @@ dominant/recessive, codominance, sex-linked and polygenic traits with honest pro
 
 | Path | Purpose |
 |---|---|
-| `src/features/genetics/` | Punnett, breeding, pedigree pages |
-| `src/sim/genetics.ts` | cross(), ratios, sampling seeded, pedigree inference |
-| `src/data/genetics/traits.ts` | traits, alleles, dominance mode, notes fa/en |
+| `src/features/anatomy/` | Atlas page, layer controls, inspector |
+| `src/data/anatomy/parts.ts` | hand-authored part records, schema-validated |
+| `src/data/anatomy/tours.ts` | tour steps referencing part ids |
+| `public/models/anatomy/` | glTF layers, draco, LODs, license file |
+| `src/engine/anatomy-scene.ts` | layer blending, clipping plane, explode offsets |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -116,8 +101,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Allele model supports dominance/codominance/multiple/sex-linked
-- Pedigree persons: id, parents, sex, affected, genotype constraints
+- Each part: id, names fa/en, system, layer, description fa/en, fact, related[], meshName
+- Validator: every meshName exists in model; every part has both locales
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -125,8 +110,9 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Punnett grid animated fill, ratio bars, plain-language summary FA/EN
-- Pedigree canvas SVG, drag to arrange, export PNG
+- Left: system chips; right floating inspector; bottom layer slider (skin->organs)
+- Search parts FA/EN with fuzzy + transliteration tolerance
+- Disclaimer footer in inspector: educational only
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -139,15 +125,17 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Pick parents -> grid+ratios; Breed 100 -> histogram vs expected
-- Pedigree: click person edit; inference highlights forced genotypes
+- Click part -> highlight+inspector+camera focus; related chip jumps
+- Layer slider cross-fades; isolate toggle; explode slider
+- Tour: Next/Prev, auto camera, progress, exit anytime
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Exact Punnett enumeration; sampling seeded reproducible; inference by constraint propagation
+- Explode offsets precomputed per part along anatomical axis, eased
+- Search ranking: exact>prefix>fuzzy, locale-aware normalize (ی/ي, ک/ك)
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -171,10 +159,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: ratios mono/di, blood type ABxO, sex-linked carrier cross
-- Unit: pedigree inference known cases, impossible pedigree flagged
-- E2E: dihybrid cross, breed, pedigree build
-- Visual: punnett, histogram, pedigree fa
+- Unit: data validator, search ranking incl. FA variants
+- E2E: search 'قلب', select heart, tour completes
+- Visual: full body, organs only, X-ray, explode 50%
+- A11y: part list keyboard navigable mirror of 3D selection
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -188,7 +176,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Punnett <16ms; breed 10k <100ms; pedigree 100 persons smooth
+- Atlas High 60fps, Medium >=45, Potato >=30 on weak iGPU
+- Model total download <25MB, per-layer lazy load
+- Selection response <100ms
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -197,10 +187,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-06/punnett-dihybrid.png`
-- `docs/screenshots/stage-06/blood-type-cross.png`
-- `docs/screenshots/stage-06/pedigree-fa.png`
-- `docs/screenshots/stage-06/breeding-histogram.png`
+- `docs/screenshots/stage-06/atlas-full.png`
+- `docs/screenshots/stage-06/atlas-organs.png`
+- `docs/screenshots/stage-06/atlas-xray-heart.png`
+- `docs/screenshots/stage-06/tour-heart-step3-fa.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -208,8 +198,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Impossible pedigree (affected child, both parents homozygous normal recessive) -> flag, explain
-- All-same offspring by chance -> probability note, not 'bug'
+- Model fails to load -> procedural proxy body + retry, inspector still works
+- Part mesh missing -> validator fails build, never runtime surprise
+- Mobile small screen -> inspector bottom sheet, chips scroll row
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -219,7 +210,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Probability misconceptions -> copy reviewed, gambler's fallacy callout
+- Licensing of models -> only CC0/CC-BY with attribution file, or procedural
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -268,7 +259,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Genetics Lab: Inheritance, Punnett, Pedigree & Traits)
+## 20. Copy & localization checklist (Anatomy Atlas: Skeleton, Muscles & Organs)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

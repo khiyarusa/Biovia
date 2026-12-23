@@ -1,4 +1,4 @@
-# Stage 08 — Physiology II: Brain, Neurons, Senses & Reflexes
+# Stage 08 — Cell Explorer: Organelles, Membrane & Transport (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Fire neurons, race a reflex arc, map brain regions, and test senses — action potential, synapse, and
-perception illusions with honest simplification.
+Dive inside animal/plant/bacteria cells: glossy organelles, membrane transport animation (diffusion,
+osmosis, active transport), and compare cell types side by side.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ perception illusions with honest simplification.
 
 ## 2. Prerequisites & inputs
 
-- Stages 02,07 patterns.
+- Stage 02; anatomy inspector patterns from 03.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +34,41 @@ perception illusions with honest simplification.
 
 ### Relevant skills (read first)
 
+- `.opencode/skills/cell-rendering/SKILL.md`
+- `.opencode/skills/threejs-webgl/SKILL.md`
 - `.opencode/skills/physiology-sim/SKILL.md`
-- `.opencode/skills/anatomy-atlas/SKILL.md`
-- `.opencode/skills/accessibility/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 04 was split into stages 08 and 09 so each stage is half the size. Do ONLY this half; the other half is stage 09. All sections below apply only to this half's scope/tasks.
 
-- Neuron model: dendrite/soma/axon/myelin/synapse, action potential traveling pulse
-- Synapse: neurotransmitter vesicles, excitatory/inhibitory, drug-effect explainer (caffeine etc., educational, no instructions)
-- Brain atlas regions: lobes, cerebellum, brainstem, hippocampus, amygdala — click for function
-- Reflex arc interactive: tap knee -> signal path timed, why reflex bypasses brain
-- Senses mini-labs: eye focus/accommodation, ear pitch, taste map myth-bust
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- 3 cell types: animal, plant, bacteria — switchable, comparable
+- Organelles: nucleus,mitochondria,ribosome,ER,Golgi,lysosome,vacuole,chloroplast,cell wall,membrane,cytoskeleton,flagellum
+- Transport sim: diffusion, osmosis (tonicity slider), facilitated, active (ATP cost)
 
-- Medical/neurological diagnosis
-- Detailed pharmacology instructions
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 09's half of original stage 04.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Neuron model: dendrite/soma/axon/myelin/synapse, action potential traveling pulse
+1. Task 1: 3 cell types: animal, plant, bacteria — switchable, comparable
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Synapse: neurotransmitter vesicles, excitatory/inhibitory, drug-effect explainer (caffeine etc., educational, no instructions)
+2. Task 2: Organelles: nucleus,mitochondria,ribosome,ER,Golgi,lysosome,vacuole,chloroplast,cell wall,membrane,cytoskeleton,flagellum
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Brain atlas regions: lobes, cerebellum, brainstem, hippocampus, amygdala — click for function
+3. Task 3: Transport sim: diffusion, osmosis (tonicity slider), facilitated, active (ATP cost)
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Reflex arc interactive: tap knee -> signal path timed, why reflex bypasses brain
+4. Task 4: Cutaway + zoom-to-organelle, labels, size scale bar (µm)
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Senses mini-labs: eye focus/accommodation, ear pitch, taste map myth-bust
+5. Task 5: Misconception callouts: e.g. mitochondria not 'powerhouse only' nuance, plant cells have mitochondria too
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,9 +88,10 @@ perception illusions with honest simplification.
 
 | Path | Purpose |
 |---|---|
-| `src/features/physiology/brain/` | Brain, neuron, reflex, senses |
-| `src/sim/neuron.ts` | membrane potential toy, threshold, refractory period |
-| `src/data/brain/regions.ts` | hand-authored regions fa/en |
+| `src/features/cell/` | Cell page, compare mode, transport controls |
+| `src/data/cell/organelles.ts` | hand-authored records fa/en per cell type presence |
+| `src/engine/cell-scene.ts` | instanced ribosomes/particles, membrane shader |
+| `src/sim/transport.ts` | particle sim, seeded RNG, fixed timestep |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -116,8 +100,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Neuron params: resting -70mV, threshold -55mV labeled toy
-- Region records with function, example, related[]
+- Organelle presence matrix per cell type validated (chloroplast only plant etc.)
+- Transport params: concentration, permeability, ATP, temperature — bounded ranges
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -125,8 +109,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Potential graph live mV, stimulus button, synapse zoom
-- Brain region chips synced 3D/list
+- Cell type tabs, organelle list synced with 3D, transport panel with live counts
+- Concentration graph mini-chart updating
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -139,15 +123,16 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Stimulus strength slider -> subthreshold vs spike; repeated fire -> refractory visible
-- Reflex: click hammer, path animates with ms counter
+- Tonicity slider -> cell swell/shrink animation + explanation
+- Click organelle -> focus+facts; compare: two cells synced camera
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- All-or-none spike, refractory absolute/relative, conduction speed myelin>unmyelinated in sim
+- Particle Brownian motion seeded; membrane crossing probability by gradient+permeability
+- Osmosis volume change clamped, rate proportional to gradient
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -171,9 +156,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: threshold behavior, refractory, myelin speed ordering
-- E2E: fire neuron, reflex completes, region select
-- Visual: neuron spike, synapse, brain regions fa
+- Unit: transport equilibrium reached, active moves against gradient only with ATP>0
+- Unit: presence matrix rules
+- E2E: switch plant, chloroplast selectable; osmosis shrink
+- Visual: animal/plant/bacteria, hypertonic state
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -187,7 +173,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Pulse particles instanced; graph canvas throttled
+- Particles: High 4000 instanced 60fps; Potato 800 >=30fps
+- Sim step <2ms; chart update throttled 10Hz
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -196,10 +183,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-08/neuron-spike.png`
-- `docs/screenshots/stage-08/synapse.png`
-- `docs/screenshots/stage-08/brain-regions.png`
-- `docs/screenshots/stage-08/reflex-arc-fa.png`
+- `docs/screenshots/stage-08/cell-animal.png`
+- `docs/screenshots/stage-08/cell-plant-compare.png`
+- `docs/screenshots/stage-08/osmosis-hypertonic.png`
+- `docs/screenshots/stage-08/transport-active-fa.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -207,8 +194,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Spam stimulus -> refractory respected, no queue explosion
-- Sound off default; pitch lab opt-in with volume cap
+- Extreme slider values -> clamp + explain limit
+- Compare on mobile -> stacked, sync toggle off by default
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -218,7 +205,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Sensitive drug content -> educational only, reviewed copy
+- Particle count vs clarity -> density presets tied to quality tier
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -267,7 +254,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Physiology II: Brain, Neurons, Senses & Reflexes)
+## 20. Copy & localization checklist (Cell Explorer: Organelles, Membrane & Transport)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

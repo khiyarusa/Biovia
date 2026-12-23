@@ -1,4 +1,4 @@
-# Stage 19 — Release 1.0: Packaging, Installers, Docs & Launch QA
+# Stage 19 — Physiology III: Digestion, Breathing, Immune & Endocrine (Part B — complete, harden & prove)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Ship Biovia 1.0: signed-or-honestly-unsigned installers Win/macOS/Linux, web build, release notes,
-user guide FA/EN, final QA checklist, GitHub Release.
+Follow food, air, pathogens and hormones through body systems: enzyme action, gas exchange, immune
+response timeline, and feedback loops.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ user guide FA/EN, final QA checklist, GitHub Release.
 
 ## 2. Prerequisites & inputs
 
-- Stage 18 budgets green.
+- Stages 03,07.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +34,36 @@ user guide FA/EN, final QA checklist, GitHub Release.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/tauri-desktop/SKILL.md`
-- `.opencode/skills/visual-regression/SKILL.md`
-- `.opencode/skills/i18n-rtl-fa-en/SKILL.md`
+- `.opencode/skills/physiology-sim/SKILL.md`
+- `.opencode/skills/anatomy-atlas/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 09 was split into stages 18 and 19 so each stage is half the size. Do ONLY this half; the other half is stage 18. All sections below apply only to this half's scope/tasks.
 
-- Tauri bundles: NSIS/MSI Win, DMG macOS, AppImage+deb Linux; icons, metadata
-- Version 1.0.0 everywhere single-source; changelog; release notes fa/en
-- User guide + FAQ + troubleshooting fa/en in repo + in-app help
-- Final QA: clean-VM install test matrix, offline test, upgrade test
-- GitHub Release with artifacts + checksums; unsigned clearly labeled if no certs
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Endocrine: glands map, hormone feedback loop (glucose-insulin, thyroid) interactive graph
+- Homeostasis dashboard: temp/glucose/water sliders -> body responses
 
-- Store submission (later decision)
-- Auto-update without signing decision — document options
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 18's half of original stage 09.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Tauri bundles: NSIS/MSI Win, DMG macOS, AppImage+deb Linux; icons, metadata
+1. Add/extend data validators so bad content fails CI, not runtime.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Version 1.0.0 everywhere single-source; changelog; release notes fa/en
+2. Implement loading, empty, error, and offline states for every new surface.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: User guide + FAQ + troubleshooting fa/en in repo + in-app help
+3. Keyboard + screen-reader mirror for every pointer/3D interaction.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Final QA: clean-VM install test matrix, offline test, upgrade test
+4. Adaptive-quality behavior: define what each tier changes in this stage.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: GitHub Release with artifacts + checksums; unsigned clearly labeled if no certs
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+5. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,10 +83,9 @@ user guide FA/EN, final QA checklist, GitHub Release.
 
 | Path | Purpose |
 |---|---|
-| `apps/desktop/src-tauri/` | bundle config, icons, capabilities audit |
-| `docs/user-guide-fa.md / -en.md` | guide with screenshots |
-| `CHANGELOG.md` | 1.0.0 entry |
-| `.github/workflows/release.yml` | tag-triggered builds + checksums |
+| `src/features/physiology/systems/` | Digestion, breathing, immune, endocrine |
+| `src/sim/homeostasis.ts` | feedback loops bounded, stable equilibria |
+| `src/data/systems/` | enzymes, glands, immune steps fa/en |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -117,7 +94,7 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Release checklist file with evidence checkboxes
+- Enzyme optimum pH/temp data; hormone loop params with source notes
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -125,7 +102,7 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- About shows version, build, licenses, creator corner
+- Journey progress rail, alveoli zoom, immune timeline scrubber, feedback graph
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -138,14 +115,14 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Install -> first run onboarding; uninstall clean; upgrade preserves progress
+- Eat meal presets -> digestion stages; exercise -> breathing rate; pathogen dose -> immune timeline; glucose spike -> insulin response graph
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Checksum generation, artifact naming deterministic
+- Diffusion gradient for gas exchange; feedback negative loops converge, no oscillation blowup (damped)
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -169,8 +146,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- E2E packaged smoke (where CI allows); install matrix manual evidence
-- Full regression + visual + a11y suite on release commit
+- Unit: feedback convergence, enzyme activity curve peak, gas diffusion direction
+- E2E: glucose loop returns to range; immune timeline scrub
+- Visual: alveoli, digestion journey, immune, glucose graph fa
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -184,7 +162,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Installer sizes documented; cold start <3s weak laptop
+- All sims fixed-step <2ms; particles tiered
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -193,10 +171,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-19/installer-windows.png`
-- `docs/screenshots/stage-19/first-run-fa.png`
-- `docs/screenshots/stage-19/about-v1.png`
-- `docs/screenshots/stage-19/release-notes.png`
+- `docs/screenshots/stage-19/digestion-journey.png`
+- `docs/screenshots/stage-19/alveoli.png`
+- `docs/screenshots/stage-19/immune-timeline.png`
+- `docs/screenshots/stage-19/glucose-feedback-fa.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -204,8 +182,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- No signing certs -> SmartScreen/Gatekeeper guidance in guide, never hide
-- Release build fail one OS -> do not tag until all green or explicitly waive in notes
+- Extreme inputs clamp + explain
+- Timeline scrub backwards state consistent (pure function of t)
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -215,7 +193,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Secrets in CI -> audit, least privilege tokens
+- Health misinformation risk -> copy review checklist in PR template
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -264,7 +242,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Release 1.0: Packaging, Installers, Docs & Launch QA)
+## 20. Copy & localization checklist (Physiology III: Digestion, Breathing, Immune & Endocrine)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

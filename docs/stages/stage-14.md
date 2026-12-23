@@ -1,4 +1,4 @@
-# Stage 14 — Missions, Learning Paths & Guided Discovery
+# Stage 14 — Physiology I: Heart, Circulation & Blood (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Turn exploration into a journey: hand-authored missions across all modes, learning paths by
-age/level, hints, and progress that survives offline.
+A beating heart you can speed up, vessels you can follow, blood components and pressure/flow
+intuition — with ECG trace and exercise response.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ age/level, hints, and progress that survives offline.
 
 ## 2. Prerequisites & inputs
 
-- Stages 03-13 content exists.
+- Stages 02-03.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +34,41 @@ age/level, hints, and progress that survives offline.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/react-typescript-ui/SKILL.md`
-- `.opencode/skills/i18n-rtl-fa-en/SKILL.md`
-- `.opencode/skills/accessibility/SKILL.md`
+- `.opencode/skills/physiology-sim/SKILL.md`
+- `.opencode/skills/anatomy-atlas/SKILL.md`
+- `.opencode/skills/shader-effects/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 07 was split into stages 14 and 15 so each stage is half the size. Do ONLY this half; the other half is stage 15. All sections below apply only to this half's scope/tasks.
 
-- Mission engine: objectives checked by app events (select part, run sim, answer), hints tiers
-- Paths: Curious Kid (9-12), School (13-18), Deep Diver (adult) — curated sequences
-- Progress: XP, badges (meaningful, not grindy), streak-free (no dark patterns), resume
-- Mission authoring format + validator; >=30 hand-authored missions at launch
-- Parent/teacher view: progress summary, print-friendly
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Heart model chambers/valves, beat animation synced to ECG + lub-dub visual pulse
+- Circulation loop: pulmonary/systemic, oxygenated color+icon coding, follow-a-red-cell camera
+- Controls: heart rate, exercise level, vessel narrowing (stenosis) effect on flow/pressure toy model
 
-- Leaderboards/social pressure
-- Paywalled missions
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 15's half of original stage 07.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Mission engine: objectives checked by app events (select part, run sim, answer), hints tiers
+1. Task 1: Heart model chambers/valves, beat animation synced to ECG + lub-dub visual pulse
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Paths: Curious Kid (9-12), School (13-18), Deep Diver (adult) — curated sequences
+2. Task 2: Circulation loop: pulmonary/systemic, oxygenated color+icon coding, follow-a-red-cell camera
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Progress: XP, badges (meaningful, not grindy), streak-free (no dark patterns), resume
+3. Task 3: Controls: heart rate, exercise level, vessel narrowing (stenosis) effect on flow/pressure toy model
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Mission authoring format + validator; >=30 hand-authored missions at launch
+4. Task 4: Blood explorer: RBC/WBC/platelets/plasma proportions, counts intuition
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Parent/teacher view: progress summary, print-friendly
+5. Task 5: Blood pressure explainer: systolic/diastolic, cuff animation simplified
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,9 +88,9 @@ age/level, hints, and progress that survives offline.
 
 | Path | Purpose |
 |---|---|
-| `src/features/missions/` | Paths, mission player, badges |
-| `src/data/missions/` | mission definitions fa/en, objective DSL |
-| `src/lib/progress.ts` | versioned local progress, export/import JSON |
+| `src/features/physiology/heart/` | Heart page, ECG canvas, controls |
+| `src/sim/circulation.ts` | HR, stroke volume toy, pressure/flow relations bounded |
+| `src/engine/heart-scene.ts` | chamber contraction shader/morph, vessel flow particles |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -116,8 +99,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Objective types enumerated; validator ensures referenced ids exist
-- Mission text both locales, reading level tag
+- Physiology ranges cited in data file comments (resting HR etc.), toy-model flag
+- ECG waveform template P-QRS-T generated parametrically
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -125,8 +108,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Path map, mission card with objective checklist live ticking, hint button
-- Celebration subtle, reduce-motion aware
+- ECG strip live, BPM big number, chamber labels, flow legend
+- Exercise slider walk/run/sprint presets
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -139,14 +122,14 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Start mission -> deep-link into mode with objective overlay; complete -> next suggestion
+- HR slider -> beat+ECG sync; follow-cell toggle; stenosis slider -> downstream flow drops + explanation
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Event bus matching, partial progress persist, hint cost = none (learning first)
+- ECG phase locked to beat phase; flow particle speed ∝ flow, capped visual
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -170,9 +153,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: objective matching, validator catches bad refs, progress migration
-- E2E: complete first mission end-to-end fa
-- Visual: path map, mission overlay, badges fa
+- Unit: ECG period = 60/HR, sim bounds clamp, stenosis monotonic flow decrease
+- E2E: sprint preset raises HR, follow cell moves camera
+- Visual: heart systole/diastole, circulation loop, ECG fa
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -186,7 +169,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Mission overlay <5% CPU; progress save debounced
+- Flow particles High 3000 instanced; ECG canvas 60fps <1ms/frame
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -195,9 +178,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-14/missions-path.png`
-- `docs/screenshots/stage-14/mission-active.png`
-- `docs/screenshots/stage-14/badges-fa.png`
+- `docs/screenshots/stage-14/heart-beating.png`
+- `docs/screenshots/stage-14/circulation-loop.png`
+- `docs/screenshots/stage-14/ecg-exercise-fa.png`
+- `docs/screenshots/stage-14/blood-components.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -205,8 +189,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Mission target removed in update -> auto-skip with note
-- Corrupt progress -> backup restore prompt
+- HR extreme -> clamp 30-200 with note
+- Reduced motion -> beat slowed visual, ECG still readable
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -216,7 +200,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Badge grind design -> cap, quality over quantity review
+- Color-only oxygen coding -> icons/labels too
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -265,7 +249,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Missions, Learning Paths & Guided Discovery)
+## 20. Copy & localization checklist (Physiology I: Heart, Circulation & Blood)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

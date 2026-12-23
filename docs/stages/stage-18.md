@@ -1,4 +1,4 @@
-# Stage 18 — Performance, Accessibility & Polish for Weak Systems
+# Stage 18 — Physiology III: Digestion, Breathing, Immune & Endocrine (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Make it fly on weak hardware and work for everyone: budgets enforced, a11y audit, keyboard/screen-
-reader paths, motion/contrast options, bug bash.
+Follow food, air, pathogens and hormones through body systems: enzyme action, gas exchange, immune
+response timeline, and feedback loops.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ reader paths, motion/contrast options, bug bash.
 
 ## 2. Prerequisites & inputs
 
-- All feature stages.
+- Stages 03,07.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,59 +34,40 @@ reader paths, motion/contrast options, bug bash.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/performance-budgets/SKILL.md`
-- `.opencode/skills/accessibility/SKILL.md`
-- `.opencode/skills/visual-regression/SKILL.md`
-- `.opencode/skills/webgpu/SKILL.md`
+- `.opencode/skills/physiology-sim/SKILL.md`
+- `.opencode/skills/anatomy-atlas/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 09 was split into stages 18 and 19 so each stage is half the size. Do ONLY this half; the other half is stage 19. All sections below apply only to this half's scope/tasks.
 
-- Perf budgets per mode enforced in CI (bundle, tris, draw calls, FPS proxy)
-- Adaptive quality tuning pass on weak iGPU profile
-- A11y: focus visible, labels, roles, live regions, keyboard mirror for 3D, contrast AA
-- Options: reduce motion, high contrast, larger text, colorblind palettes
-- Bug bash: fix top issues, error states, empty states, loading states everywhere
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Digestion journey: mouth->stomach->intestine, enzymes pH/temp toy, nutrient absorption
+- Breathing: diaphragm/lungs, alveoli gas exchange diffusion, breathing rate + CO2 feedback toy
+- Immune: pathogen invasion, innate vs adaptive timeline, antibody matching, vaccine explainer
 
-- New features (freeze except fixes)
-- Removing Potato tier to chase visuals
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 19's half of original stage 09.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Perf budgets per mode enforced in CI (bundle, tris, draw calls, FPS proxy)
+1. Task 1: Digestion journey: mouth->stomach->intestine, enzymes pH/temp toy, nutrient absorption
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Adaptive quality tuning pass on weak iGPU profile
+2. Task 2: Breathing: diaphragm/lungs, alveoli gas exchange diffusion, breathing rate + CO2 feedback toy
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: A11y: focus visible, labels, roles, live regions, keyboard mirror for 3D, contrast AA
+3. Task 3: Immune: pathogen invasion, innate vs adaptive timeline, antibody matching, vaccine explainer
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Options: reduce motion, high contrast, larger text, colorblind palettes
+4. Task 4: Endocrine: glands map, hormone feedback loop (glucose-insulin, thyroid) interactive graph
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Bug bash: fix top issues, error states, empty states, loading states everywhere
+5. Task 5: Homeostasis dashboard: temp/glucose/water sliders -> body responses
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -106,10 +87,9 @@ reader paths, motion/contrast options, bug bash.
 
 | Path | Purpose |
 |---|---|
-| `docs/perf-budgets.md` | budget table + how measured |
-| `src/design/a11y.css` | focus, contrast, text scaling |
-| `tests/a11y/` | axe + keyboard journeys |
-| `scripts/bundle-budget.ts` | CI gate |
+| `src/features/physiology/systems/` | Digestion, breathing, immune, endocrine |
+| `src/sim/homeostasis.ts` | feedback loops bounded, stable equilibria |
+| `src/data/systems/` | enzymes, glands, immune steps fa/en |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -118,7 +98,7 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Budget table per route/mode/tier
+- Enzyme optimum pH/temp data; hormone loop params with source notes
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -126,7 +106,7 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Settings accessibility section plain language
+- Journey progress rail, alveoli zoom, immune timeline scrubber, feedback graph
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -139,14 +119,14 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Full app keyboard-only journey completable; SR announces selection + sim results summary
+- Eat meal presets -> digestion stages; exercise -> breathing rate; pathogen dose -> immune timeline; glucose spike -> insulin response graph
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Governor retune hysteresis; label declutter priority audit
+- Diffusion gradient for gas exchange; feedback negative loops converge, no oscillation blowup (damped)
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -170,9 +150,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Axe 0 critical all routes; keyboard E2E journeys; visual contrast snapshots
-- Perf: Lighthouse-ish lab + custom FPS harness on throttled CPU
-- Regression: full suite green
+- Unit: feedback convergence, enzyme activity curve peak, gas diffusion direction
+- E2E: glucose loop returns to range; immune timeline scrub
+- Visual: alveoli, digestion journey, immune, glucose graph fa
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -186,7 +166,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Home LCP <2s weak profile; each mode Potato >=30fps; bundle budgets in docs
+- All sims fixed-step <2ms; particles tiered
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -195,10 +175,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-18/a11y-settings.png`
-- `docs/screenshots/stage-18/high-contrast.png`
-- `docs/screenshots/stage-18/keyboard-focus.png`
-- `docs/screenshots/stage-18/perf-diagnostics.png`
+- `docs/screenshots/stage-18/digestion-journey.png`
+- `docs/screenshots/stage-18/alveoli.png`
+- `docs/screenshots/stage-18/immune-timeline.png`
+- `docs/screenshots/stage-18/glucose-feedback-fa.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -206,8 +186,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- SR + canvas -> textual mirror lists always present
-- 200% zoom layout holds
+- Extreme inputs clamp + explain
+- Timeline scrub backwards state consistent (pure function of t)
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -217,7 +197,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Polish scope creep -> freeze list enforced
+- Health misinformation risk -> copy review checklist in PR template
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -266,7 +246,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Performance, Accessibility & Polish for Weak Systems)
+## 20. Copy & localization checklist (Physiology III: Digestion, Breathing, Immune & Endocrine)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

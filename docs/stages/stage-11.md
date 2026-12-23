@@ -1,4 +1,4 @@
-# Stage 11 — Evolution & Phylogeny: Selection, Fossils & Tree of Life
+# Stage 11 — DNA, RNA & Protein: Central Dogma Visualizer (Part B — complete, harden & prove)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Run natural selection on a population, explore the tree of life, place fossils on a timeline, and
-bust evolution misconceptions.
+Build DNA base-by-base, transcribe to RNA, translate codons to amino acids, fold a simple protein,
+and see mutations change the outcome — the central dogma as a playable machine.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ bust evolution misconceptions.
 
 ## 2. Prerequisites & inputs
 
-- Stages 05-06,10.
+- Stage 04 cell context.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,57 +34,37 @@ bust evolution misconceptions.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/ecology-sim/SKILL.md`
+- `.opencode/skills/dna-visualization/SKILL.md`
 - `.opencode/skills/genetics/SKILL.md`
+- `.opencode/skills/cell-rendering/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 05 was split into stages 10 and 11 so each stage is half the size. Do ONLY this half; the other half is stage 10. All sections below apply only to this half's scope/tasks.
 
-- Selection sim: trait variation, heritability, selection pressure (predator/climate/food), generations graph
-- Speciation toy: isolated populations diverge, reproductive isolation meter
-- Tree of life explorer: zoomable phylogeny major groups, common ancestor finder
-- Fossil timeline: curated fossils, dating methods explainer, transitional forms
-- Misconception cards: 'humans from chimps', 'evolution has goal', etc.
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Mutation lab: substitution/insertion/deletion -> silent/missense/nonsense/frameshift classification
+- Protein fold toy: hydrophobic/hydrophilic chain folds to compact shape (stylized, labeled)
 
-- Religious debate content — scientific consensus, respectful tone
-- Complete species tree
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 10's half of original stage 05.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Selection sim: trait variation, heritability, selection pressure (predator/climate/food), generations graph
+1. Add/extend data validators so bad content fails CI, not runtime.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Speciation toy: isolated populations diverge, reproductive isolation meter
+2. Implement loading, empty, error, and offline states for every new surface.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Tree of life explorer: zoomable phylogeny major groups, common ancestor finder
+3. Keyboard + screen-reader mirror for every pointer/3D interaction.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Fossil timeline: curated fossils, dating methods explainer, transitional forms
+4. Adaptive-quality behavior: define what each tier changes in this stage.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Misconception cards: 'humans from chimps', 'evolution has goal', etc.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
+5. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -104,9 +84,10 @@ bust evolution misconceptions.
 
 | Path | Purpose |
 |---|---|
-| `src/features/evolution/` | Selection sim, tree, timeline |
-| `src/sim/evolution.ts` | population genetics toy, seeded, allele freq tracking |
-| `src/data/evolution/` | tree nodes, fossils fa/en with ages+source notes |
+| `src/features/dna/` | Builder, transcription, translation, mutation lab |
+| `src/data/genetics/codons.ts` | full 64-codon table, validated |
+| `src/sim/central-dogma.ts` | transcribe(), translate(), classifyMutation() pure functions |
+| `src/engine/dna-scene.ts` | helix instancing, base colors+shapes (colorblind-safe pairing) |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -115,8 +96,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Tree nodes: name, age range, children, traits; validator acyclic
-- Fossils: age Ma, location, significance fa/en
+- Codon table single source; start/stop codons flagged
+- Amino acids: name, 3-letter, 1-letter, property class fa/en
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -124,7 +105,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Trait histogram per generation, tree zoom/pan, timeline scrub
+- Sequence strip synced with 3D highlight; codon table grid clickable
+- Step controls: play/pause/step/speed for transcription+translation
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -137,14 +119,16 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Pressure sliders; isolate population toggle; click two species -> common ancestor path highlighted
+- Click base -> cycle/edit with pairing validation; invalid pairing shakes + explains
+- Mutation: pick position+type, before/after protein diff highlighted
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Selection coefficient, drift in small pops, mutation rate; allele freq bounded [0,1]
+- Complement, transcription (T->U), translation, mutation classification exact + tested
+- Fold toy: simple energy minimization on lattice, seeded, capped iterations
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -168,9 +152,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: selection increases favored allele, drift variance small>large pop, ancestor finder
-- E2E: run 50 generations, tree ancestor, fossil select
-- Visual: histogram shift, tree, timeline fa
+- Unit: all 64 codons, mutation classes incl. frameshift, stop handling
+- Unit: pairing rules, sequence length limits
+- E2E: build ATG...TAA, translate, mutate to nonsense
+- Visual: helix, ribosome mid-translation, mutation diff
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -184,7 +169,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Sim 1000 individuals x 200 gen <1s; tree 500 nodes smooth pan
+- Helix 200bp 60fps High; translation anim no dropped steps at Potato
+- Sequence ops <16ms for 10kb paste
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -193,10 +179,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-11/selection-sim.png`
-- `docs/screenshots/stage-11/tree-of-life.png`
-- `docs/screenshots/stage-11/fossil-timeline.png`
-- `docs/screenshots/stage-11/common-ancestor-fa.png`
+- `docs/screenshots/stage-11/dna-helix.png`
+- `docs/screenshots/stage-11/translation-ribosome.png`
+- `docs/screenshots/stage-11/codon-table-fa.png`
+- `docs/screenshots/stage-11/mutation-frameshift.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -204,8 +190,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Fixation/extinction end states explained
-- Tree labels overlap -> declutter by zoom level
+- Paste invalid chars -> strip+report positions, never crash
+- No start codon -> explain, offer insert ATG
+- Very long sequence -> virtualized strip, 3D shows window
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -215,7 +202,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Sensitive topic tone -> copy guidelines doc
+- Color-only base coding -> shape+letter labels always
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -264,7 +251,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Evolution & Phylogeny: Selection, Fossils & Tree of Life)
+## 20. Copy & localization checklist (DNA, RNA & Protein: Central Dogma Visualizer)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

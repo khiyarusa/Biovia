@@ -1,4 +1,4 @@
-# Stage 12 — Microbiology: Bacteria, Viruses, Fungi & the Microbiome
+# Stage 12 — Genetics Lab: Inheritance, Punnett, Pedigree & Traits (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Zoom into microbes: bacterial growth curves, virus replication cycle, antibiotic resistance
-selection, fungi networks, and gut microbiome balance.
+Cross organisms, predict offspring with Punnett squares, build pedigrees, and explore
+dominant/recessive, codominance, sex-linked and polygenic traits with honest probability.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ selection, fungi networks, and gut microbiome balance.
 
 ## 2. Prerequisites & inputs
 
-- Stages 04-05.
+- Stage 05.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +34,41 @@ selection, fungi networks, and gut microbiome balance.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/cell-rendering/SKILL.md`
 - `.opencode/skills/genetics/SKILL.md`
-- `.opencode/skills/ecology-sim/SKILL.md`
+- `.opencode/skills/dna-visualization/SKILL.md`
+- `.opencode/skills/react-typescript-ui/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 06 was split into stages 12 and 13 so each stage is half the size. Do ONLY this half; the other half is stage 13. All sections below apply only to this half's scope/tasks.
 
-- Bacteria explorer: shapes, structures, binary fission growth curve (exponential->logistic)
-- Virus cycle: attach-enter-replicate-assemble-release animation, virus vs cell compare
-- Antibiotic resistance sim: dose/adherence -> resistant fraction (educational, stewardship message)
-- Fungi: hyphae network growth, decomposition, mushroom life cycle
-- Microbiome: gut balance sliders (fiber, antibiotics, diversity) toy outcomes
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- Monohybrid + dihybrid Punnett, genotype/phenotype ratios, probability explanations
+- Trait library hand-authored: pea, blood type (codominance+multiple alleles), eye color simplified-labeled, sex-linked color blindness
+- Breeding sim: litter sampling vs expected ratio, chi-square-lite 'is this surprising?'
 
-- Pathogen bioweapon detail — general educational only, no protocols
-- Medical treatment advice
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 13's half of original stage 06.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Bacteria explorer: shapes, structures, binary fission growth curve (exponential->logistic)
+1. Task 1: Monohybrid + dihybrid Punnett, genotype/phenotype ratios, probability explanations
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Virus cycle: attach-enter-replicate-assemble-release animation, virus vs cell compare
+2. Task 2: Trait library hand-authored: pea, blood type (codominance+multiple alleles), eye color simplified-labeled, sex-linked color blindness
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Antibiotic resistance sim: dose/adherence -> resistant fraction (educational, stewardship message)
+3. Task 3: Breeding sim: litter sampling vs expected ratio, chi-square-lite 'is this surprising?'
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Fungi: hyphae network growth, decomposition, mushroom life cycle
+4. Task 4: Pedigree builder: add parents/children, shade affected, infer possible genotypes
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Microbiome: gut balance sliders (fiber, antibiotics, diversity) toy outcomes
+5. Task 5: Family-risk explainer with disclaimer, no medical advice
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,9 +88,9 @@ selection, fungi networks, and gut microbiome balance.
 
 | Path | Purpose |
 |---|---|
-| `src/features/micro/` | Bacteria, virus, resistance, fungi, microbiome |
-| `src/sim/micro.ts` | growth, resistance selection, seeded |
-| `src/data/micro/` | microbe records fa/en, biosafety-general only |
+| `src/features/genetics/` | Punnett, breeding, pedigree pages |
+| `src/sim/genetics.ts` | cross(), ratios, sampling seeded, pedigree inference |
+| `src/data/genetics/traits.ts` | traits, alleles, dominance mode, notes fa/en |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -116,7 +99,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Growth params doubling time ranges; resistance fitness cost included
+- Allele model supports dominance/codominance/multiple/sex-linked
+- Pedigree persons: id, parents, sex, affected, genotype constraints
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -124,7 +108,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- Growth curve live, cycle stepper, resistance chart
+- Punnett grid animated fill, ratio bars, plain-language summary FA/EN
+- Pedigree canvas SVG, drag to arrange, export PNG
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -137,14 +122,15 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Antibiotic dose timing controls; fiber slider; cycle play/step
+- Pick parents -> grid+ratios; Breed 100 -> histogram vs expected
+- Pedigree: click person edit; inference highlights forced genotypes
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- Exponential/logistic, selection with fitness cost, horizontal transfer simplified toggle
+- Exact Punnett enumeration; sampling seeded reproducible; inference by constraint propagation
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -168,9 +154,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: doubling, resistance rises under selection falls without (cost), cycle order
-- E2E: resistance sim, virus cycle complete
-- Visual: bacteria colony, virus cycle, resistance chart fa
+- Unit: ratios mono/di, blood type ABxO, sex-linked carrier cross
+- Unit: pedigree inference known cases, impossible pedigree flagged
+- E2E: dihybrid cross, breed, pedigree build
+- Visual: punnett, histogram, pedigree fa
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -184,7 +171,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- Colony instanced up to 5000 tiered
+- Punnett <16ms; breed 10k <100ms; pedigree 100 persons smooth
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -193,10 +180,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-12/bacteria-colony.png`
-- `docs/screenshots/stage-12/virus-cycle.png`
-- `docs/screenshots/stage-12/resistance-sim.png`
-- `docs/screenshots/stage-12/microbiome-fa.png`
+- `docs/screenshots/stage-12/punnett-dihybrid.png`
+- `docs/screenshots/stage-12/blood-type-cross.png`
+- `docs/screenshots/stage-12/pedigree-fa.png`
+- `docs/screenshots/stage-12/breeding-histogram.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -204,7 +191,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- Population overflow -> logistic cap, log scale chart option
+- Impossible pedigree (affected child, both parents homozygous normal recessive) -> flag, explain
+- All-same offspring by chance -> probability note, not 'bug'
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -214,7 +202,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Dual-use review: no culturing/pathogen protocols anywhere
+- Probability misconceptions -> copy reviewed, gambler's fallacy callout
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -263,7 +251,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Microbiology: Bacteria, Viruses, Fungi & the Microbiome)
+## 20. Copy & localization checklist (Genetics Lab: Inheritance, Punnett, Pedigree & Traits)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.

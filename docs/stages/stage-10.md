@@ -1,4 +1,4 @@
-# Stage 10 — Ecology Simulator: Food Webs, Populations & Climate
+# Stage 10 — DNA, RNA & Protein: Central Dogma Visualizer (Part A — core build)
 
 > Biovia — a playful, deep, honest biology lab. Childishly simple to start,
 > powerful enough to explore for hours. Persian (RTL) + English, local-first,
@@ -7,8 +7,8 @@
 
 ## 1. Goal
 
-Build an ecosystem, add/remove species, change climate, and watch populations rise, crash, or
-balance — Lotka-Volterra and carrying capacity made visible.
+Build DNA base-by-base, transcribe to RNA, translate codons to amino acids, fold a simple protein,
+and see mutations change the outcome — the central dogma as a playable machine.
 
 ### Why this stage matters
 
@@ -24,7 +24,7 @@ balance — Lotka-Volterra and carrying capacity made visible.
 
 ## 2. Prerequisites & inputs
 
-- Stage 02.
+- Stage 04 cell context.
 - Read before coding: `README.md`, master plan, previous stage file,
   `PROGRESS.md`, and every skill in `.opencode/skills/` relevant below.
 - Check the actual repo/server state first. Never trust a previous
@@ -34,58 +34,41 @@ balance — Lotka-Volterra and carrying capacity made visible.
 
 ### Relevant skills (read first)
 
-- `.opencode/skills/ecology-sim/SKILL.md`
-- `.opencode/skills/threejs-webgl/SKILL.md`
-- `.opencode/skills/performance-budgets/SKILL.md`
+- `.opencode/skills/dna-visualization/SKILL.md`
+- `.opencode/skills/genetics/SKILL.md`
+- `.opencode/skills/cell-rendering/SKILL.md`
 
-## 3. Scope — in
+> Split note: original stage 05 was split into stages 10 and 11 so each stage is half the size. Do ONLY this half; the other half is stage 11. All sections below apply only to this half's scope/tasks.
 
-- Species library hand-authored: producers, herbivores, predators, decomposers (temperate + desert + pond presets)
-- Food-web editor: nodes+arrows, validate producers exist, energy pyramid 10% rule
-- Population sim: logistic growth, predator-prey cycles, competition, invasive species event
-- Climate controls: temperature, rainfall, CO2 -> producer growth, drought/flood events
-- Biodiversity index (Shannon) + ecosystem health score explained
+## 3. Scope — in (this half only)
 
-## 4. Scope — out (do not build now)
+- DNA double helix builder: A/T/C/G pairing rules enforced, complement auto-fill toggle
+- Transcription animation: polymerase, mRNA strand, intron/exon simplified toggle
+- Translation: ribosome, tRNA anticodons, codon table interactive, amino-acid chain
 
-- Claiming predictive real-ecosystem accuracy — toy model labeled
-- Huge species database inflation
-- Drive-by refactors of unrelated stages. File an issue/note instead.
-- New dependencies without an ADR note: why, size, license, alternative.
+## 4. Scope — out
+
+- Everything in stage 11's half of original stage 05.
+- Drive-by refactors of unrelated stages.
 
 ## 5. Tasks (in order, small commits)
 
-1. Task 1: Species library hand-authored: producers, herbivores, predators, decomposers (temperate + desert + pond presets)
+1. Task 1: DNA double helix builder: A/T/C/G pairing rules enforced, complement auto-fill toggle
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-2. Task 2: Food-web editor: nodes+arrows, validate producers exist, energy pyramid 10% rule
+2. Task 2: Transcription animation: polymerase, mRNA strand, intron/exon simplified toggle
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-3. Task 3: Population sim: logistic growth, predator-prey cycles, competition, invasive species event
+3. Task 3: Translation: ribosome, tRNA anticodons, codon table interactive, amino-acid chain
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-4. Task 4: Climate controls: temperature, rainfall, CO2 -> producer growth, drought/flood events
+4. Task 4: Mutation lab: substitution/insertion/deletion -> silent/missense/nonsense/frameshift classification
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
-5. Task 5: Biodiversity index (Shannon) + ecosystem health score explained
+5. Task 5: Protein fold toy: hydrophobic/hydrophilic chain folds to compact shape (stylized, labeled)
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 6. Wire FA + EN copy for every new string; no hard-coded UI text.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-7. Add/extend data validators so bad content fails CI, not runtime.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-8. Implement loading, empty, error, and offline states for every new surface.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-9. Keyboard + screen-reader mirror for every pointer/3D interaction.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-10. Adaptive-quality behavior: define what each tier changes in this stage.
-   - Done when: implemented, typed, lint-clean, covered by a test
-     below, and visible in a screenshot or E2E run from this stage.
-11. Update PROGRESS.md with evidence links as tasks complete, not at the end.
    - Done when: implemented, typed, lint-clean, covered by a test
      below, and visible in a screenshot or E2E run from this stage.
 
@@ -105,9 +88,10 @@ balance — Lotka-Volterra and carrying capacity made visible.
 
 | Path | Purpose |
 |---|---|
-| `src/features/ecology/` | Web editor, sim view, charts |
-| `src/sim/ecology.ts` | ODE integration RK4 fixed step, seeded events |
-| `src/data/ecology/species.ts` | species traits, diet, rates, fa/en |
+| `src/features/dna/` | Builder, transcription, translation, mutation lab |
+| `src/data/genetics/codons.ts` | full 64-codon table, validated |
+| `src/sim/central-dogma.ts` | transcribe(), translate(), classifyMutation() pure functions |
+| `src/engine/dna-scene.ts` | helix instancing, base colors+shapes (colorblind-safe pairing) |
 | `src/i18n/fa.json`, `src/i18n/en.json` | all new strings, key parity |
 | `PROGRESS.md` | stage evidence, blockers, decisions |
 
@@ -116,8 +100,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 7. Data & content
 
-- Species: trophic level, growth, consumption, conversion efficiency bounded
-- Preset ecosystems validated stable-ish for 100 sim-years baseline
+- Codon table single source; start/stop codons flagged
+- Amino acids: name, 3-letter, 1-letter, property class fa/en
 - Schema-validate at build/CI (`scripts/validate-content.ts`).
 - IDs are stable forever; renaming an ID is a migration, not an edit.
 - Cite sources in data comments for physiological/ecological ranges.
@@ -125,8 +109,8 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 8. UI / UX specification
 
-- 2D/3D-lite habitat view with instanced organisms, population charts, web graph
-- Event log plain language FA/EN
+- Sequence strip synced with 3D highlight; codon table grid clickable
+- Step controls: play/pause/step/speed for transcription+translation
 - Canvas/content area is the hero (>=70% of viewport on desktop);
   panels float, collapse, and never trap the user.
 - Home/primary screens: max 3 primary choices. Advanced controls
@@ -139,14 +123,16 @@ public API via index only where it reduces coupling, not by ritual.
 
 ## 9. Interactions
 
-- Add/remove species mid-run; climate sliders live; speed control; reset seed
+- Click base -> cycle/edit with pairing validation; invalid pairing shakes + explains
+- Mutation: pick position+type, before/after protein diff highlighted
 - Undo/reset is always one obvious click away in sims and editors.
 - Destructive actions confirm; non-destructive never nag.
 - Hover states have focus equivalents; drag has keyboard alternative.
 
 ## 10. Algorithms & simulation rules
 
-- RK4, populations clamped >=0, extinction threshold, energy flow accounting
+- Complement, transcription (T->U), translation, mutation classification exact + tested
+- Fold toy: simple energy minimization on lattice, seeded, capped iterations
 - Fixed-timestep sims; render interpolation optional, sim never
   depends on frame rate. Clamp dt; tab-hidden pauses cleanly.
 - Seeded RNG everywhere randomness appears; seed shown/resettable
@@ -170,10 +156,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 12. Tests
 
-- Unit: logistic equilibrium=K, predator-prey oscillation, energy pyramid sums
-- Unit: removing producer collapses web (no negative pops)
-- E2E: pond preset run 50y, invasive event, chart updates
-- Visual: habitat, food web, population chart fa
+- Unit: all 64 codons, mutation classes incl. frameshift, stop handling
+- Unit: pairing rules, sequence length limits
+- E2E: build ATG...TAA, translate, mutate to nonsense
+- Visual: helix, ribosome mid-translation, mutation diff
 - Regression: full existing suite still green; no skipped tests added.
 - Test names state behavior ('osmosis shrinks cell in hypertonic'),
   not implementation ('calls updateVolume').
@@ -187,7 +173,8 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 13. Performance budgets
 
-- 500 organisms instanced 60fps High; sim 100y fast-forward <2s
+- Helix 200bp 60fps High; translation anim no dropped steps at Potato
+- Sequence ops <16ms for 10kb paste
 - Measure on: mid laptop + weak profile (4x CPU throttle, integrated
   GPU tier). Record numbers in PROGRESS.md; 'feels fast' is not data.
 - Bundle: route-level code splitting; 3D engine lazy-loaded; no
@@ -196,10 +183,10 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 14. Screenshots / visual QA
 
-- `docs/screenshots/stage-10/ecology-pond.png`
-- `docs/screenshots/stage-10/food-web.png`
-- `docs/screenshots/stage-10/population-cycles.png`
-- `docs/screenshots/stage-10/climate-drought-fa.png`
+- `docs/screenshots/stage-10/dna-helix.png`
+- `docs/screenshots/stage-10/translation-ribosome.png`
+- `docs/screenshots/stage-10/codon-table-fa.png`
+- `docs/screenshots/stage-10/mutation-frameshift.png`
 - Each shot: FA + EN where layout differs; light + dark for shell surfaces.
 - Inspect visually: overlap, truncation, RTL mirroring, label collisions,
   contrast, alignment. A generated-but-unseen screenshot proves nothing.
@@ -207,8 +194,9 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 15. Edge cases
 
-- All extinct -> end state with restart + what happened summary
-- Numerical blowup -> clamp+dt adapt, never NaN chart
+- Paste invalid chars -> strip+report positions, never crash
+- No start codon -> explain, offer insert ATG
+- Very long sequence -> virtualized strip, 3D shows window
 - Offline mid-flow: work continues, state persists locally, no data loss.
 - Rapid clicking / slider spam: debounced, no race, no duplicate effects.
 - Window resize / rotate / zoom 200%: layout adapts, canvas resizes,
@@ -218,7 +206,7 @@ PROGRESS evidence. The agent's own claim alone never counts.
 
 ## 16. Risks & mitigations
 
-- Chaotic outcomes confusing -> guided preset scenarios first
+- Color-only base coding -> shape+letter labels always
 - Scope creep: out-of-scope list §4 is binding; new ideas go to
   `docs/ideas.md`, not into this stage.
 - Content inaccuracy: source notes + review checklist; when unsure,
@@ -267,7 +255,7 @@ plainly. Never fake evidence, never mark done on hope.
   never contain personal data; there are no accounts and no tracking.
 - Optimistic UI is forbidden for saves: show saved only after write succeeds.
 
-## 20. Copy & localization checklist (Ecology Simulator: Food Webs, Populations & Climate)
+## 20. Copy & localization checklist (DNA, RNA & Protein: Central Dogma Visualizer)
 
 - [ ] Every string in fa.json + en.json; key parity test green.
 - [ ] Scientific terms: FA term + (EN term) on first use per screen.
