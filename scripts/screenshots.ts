@@ -490,6 +490,45 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '32' || stage === '33') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1100 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Free lab', exact: true }).click();
+      await p.getByTestId('spawn-animal-cell').click();
+      await p.getByTestId('spawn-leaf').click();
+      await p.getByTestId('spawn-bacterium').click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/free-lab.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'en', theme: 'dark', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Free lab', exact: true }).click();
+      await p.getByTestId('spawn-plant-cell').click();
+      await p.getByTestId('spawn-chloroplast').click();
+      await p.getByTestId('lab-save').click();
+      await p.getByRole('button', { name: 'Gallery', exact: true }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/gallery.png`, fullPage: true });
+      await ctx.close();
+    }
+    if (stage === '33') {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'fa', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'گوشهٔ سازنده', exact: true }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/creator-corner-fa.png`, fullPage: true });
+      await ctx.close();
+    }
   } else if (stage === '30' || stage === '31') {
     const base = 'http://127.0.0.1:4173';
     {

@@ -4,8 +4,10 @@ import { Button } from '@/design/components';
 import { SettingsPanel } from '@/features/settings/SettingsPanel';
 import { QuizSection } from '@/features/quiz/QuizSection';
 import { FlashcardsSection } from '@/features/quiz/FlashcardsSection';
+import { FreeLab } from '@/features/freelab/FreeLab';
+import { Gallery } from '@/features/freelab/Gallery';
 
-type LibraryView = 'quizzes' | 'flashcards' | 'settings';
+type LibraryView = 'quizzes' | 'flashcards' | 'lab' | 'gallery' | 'settings';
 
 export function LibraryPage({ standaloneSettings = false }: { standaloneSettings?: boolean }) {
   const { t } = useI18n();
@@ -30,6 +32,20 @@ export function LibraryPage({ standaloneSettings = false }: { standaloneSettings
             {t('library.flashcards')}
           </Button>
           <Button
+            variant={view === 'lab' ? 'primary' : 'default'}
+            aria-pressed={view === 'lab'}
+            onClick={() => setView('lab')}
+          >
+            {t('library.lab')}
+          </Button>
+          <Button
+            variant={view === 'gallery' ? 'primary' : 'default'}
+            aria-pressed={view === 'gallery'}
+            onClick={() => setView('gallery')}
+          >
+            {t('library.gallery')}
+          </Button>
+          <Button
             variant={view === 'settings' ? 'primary' : 'default'}
             aria-pressed={view === 'settings'}
             onClick={() => setView('settings')}
@@ -39,6 +55,8 @@ export function LibraryPage({ standaloneSettings = false }: { standaloneSettings
         </div>
         {view === 'quizzes' && <QuizSection />}
         {view === 'flashcards' && <FlashcardsSection />}
+        {view === 'lab' && <FreeLab />}
+        {view === 'gallery' && <Gallery />}
         {view === 'settings' && <SettingsPanel onClose={() => setView('quizzes')} />}
       </div>
     </main>

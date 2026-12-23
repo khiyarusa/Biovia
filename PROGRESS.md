@@ -101,7 +101,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 29 — Missions, Learning Paths & Guided Discovery (Part B — complete, harden & prove) — `docs/stages/stage-29.md`
 - [x] Stage 30 — Quizzes, Assessment & Spaced Repetition (Part A — core build) — `docs/stages/stage-30.md`
 - [x] Stage 31 — Quizzes, Assessment & Spaced Repetition (Part B — complete, harden & prove) — `docs/stages/stage-31.md`
-- [ ] Stage 32 — Free Lab, Gallery & Creator Corner (Part A — core build) — `docs/stages/stage-32.md`
+- [x] Stage 32 — Free Lab, Gallery & Creator Corner (Part A — core build) — `docs/stages/stage-32.md`
 - [ ] Stage 33 — Free Lab, Gallery & Creator Corner (Part B — complete, harden & prove) — `docs/stages/stage-33.md`
 - [ ] Stage 34 — Content Pipeline, Offline Data & Search (Part A — core build) — `docs/stages/stage-34.md`
 - [ ] Stage 35 — Content Pipeline, Offline Data & Search (Part B — complete, harden & prove) — `docs/stages/stage-35.md`
@@ -227,6 +227,7 @@ Why things are the way they are, so they are not re-argued weekly.
 - 2026-12-23 (Stage 29): Parent/teacher view is read-only and local-only with print CSS; adaptive density for Missions hides only secondary DOM blocks, never mission runner content.
 - 2026-12-23 (Stage 30): Quiz bank has 315 curated questions (32 hand-written core + 283 composed from existing sourced content records); stored in lazy LibraryPage chunk; LibraryPage moved to lazy route to stay under the 120 KB entry budget.
 - 2026-12-23 (Stage 31): SRS uses injected timestamps and bounded SM-2-lite values; flashcard queue capped by quality tier; quiz mastery and weak-spot recommendations persist locally without accounts.
+- 2026-12-23 (Stage 32): Free Lab scenes are local-only SVG toy scenes capped at 40 items; PNG export rasterises SVG via canvas; share card downloads only (no forced social).
 
 - Home has three choices — Explore, Missions, Library — to prevent clutter creep
   - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
@@ -293,6 +294,7 @@ For whoever picks this up next, human or agent.
 | 29 | Missions & Paths Part B | done | `docs/stage-reports/stage-29.md`, `docs/screenshots/stage-29/`, 154 unit + 3 missions E2E pass, CI green on stage commit |
 | 30 | Quizzes Part A | done | `docs/stage-reports/stage-30.md`, `docs/screenshots/stage-30/`, 158 unit + 3 quiz E2E pass, CI green on stage commit |
 | 31 | Quizzes Part B | done | `docs/stage-reports/stage-31.md`, `docs/screenshots/stage-31/`, 165 unit + 6 quiz E2E pass, CI green on stage commit |
+| 32 | Free Lab & Gallery Part A | done | `docs/stage-reports/stage-32.md`, `docs/screenshots/stage-32/`, 169 unit + 3 freelab E2E pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -333,6 +335,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 29 | `docs/stage-reports/stage-29.md`, `docs/screenshots/stage-29/` | DOM/SVG; initial JS 105.6 KB gzip | Mission validator + 30 missions, parent/teacher print summary, tier LOD, route ErrorBoundary; 154 unit + 3 missions E2E pass |
 | 2026-12-23 | 30 | `docs/stage-reports/stage-30.md`, `docs/screenshots/stage-30/` | DOM/SVG; initial JS 106.4 KB gzip; LibraryPage 12.4 KB gzip | 315-question tagged bank, quick/topic/timed exam modes, answer explanations + explorer links, validator; 158 unit + 3 quiz E2E pass |
 | 2026-12-23 | 31 | `docs/stage-reports/stage-31.md`, `docs/screenshots/stage-31/` | DOM/SVG; initial JS 107.2 KB gzip; LibraryPage 14.2 KB gzip | SM-2-lite flashcards, due queue, grades, versioned store, mastery/weak-spots + recommended mission, flashcard tier LOD; 165 unit + 6 quiz E2E pass |
+| 2026-12-23 | 32 | `docs/stage-reports/stage-32.md`, `docs/screenshots/stage-32/` | DOM/SVG; initial JS 108.6 KB gzip; LibraryPage 18.7 KB gzip | Free Lab spawn/tweak/save, scene validator, gallery rename/delete, PNG/JSON/share card exports; 169 unit + 3 freelab E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -365,6 +368,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 29 | `docs/stage-reports/stage-29.md`, `docs/screenshots/stage-29/` | DOM/SVG; initial JS 105.6 KB gzip | Mission validator + 30 missions, parent/teacher print summary, tier LOD, route ErrorBoundary; 154 unit + 3 missions E2E pass |
 | 2026-12-23 | 30 | `docs/stage-reports/stage-30.md`, `docs/screenshots/stage-30/` | DOM/SVG; initial JS 106.4 KB gzip; LibraryPage 12.4 KB gzip | 315-question tagged bank, quick/topic/timed exam modes, answer explanations + explorer links, validator; 158 unit + 3 quiz E2E pass |
 | 2026-12-23 | 31 | `docs/stage-reports/stage-31.md`, `docs/screenshots/stage-31/` | DOM/SVG; initial JS 107.2 KB gzip; LibraryPage 14.2 KB gzip | SM-2-lite flashcards, due queue, grades, versioned store, mastery/weak-spots + recommended mission, flashcard tier LOD; 165 unit + 6 quiz E2E pass |
+| 2026-12-23 | 32 | `docs/stage-reports/stage-32.md`, `docs/screenshots/stage-32/` | DOM/SVG; initial JS 108.6 KB gzip; LibraryPage 18.7 KB gzip | Free Lab spawn/tweak/save, scene validator, gallery rename/delete, PNG/JSON/share card exports; 169 unit + 3 freelab E2E pass |
 
 ## Decision summary
 
