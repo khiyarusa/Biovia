@@ -221,7 +221,7 @@ try {
       await p.screenshot({ path: `${outDir}/cell-compare.png`, fullPage: true });
       await ctx.close();
     }
-  } else if (stage === '10' || stage === '11') {
+  } else if (stage === '10') {
     const base = 'http://127.0.0.1:4173';
     {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -287,6 +287,37 @@ try {
       await p.getByRole('button', { name: 'پخش انیمیشن تاخوردگی' }).click();
       await p.waitForTimeout(300);
       await p.screenshot({ path: `${outDir}/protein-fold-fa.png`, fullPage: true });
+      await ctx.close();
+    }
+  } else if (stage === '12' || stage === '13') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/genetics`, { waitUntil: 'networkidle' });
+      await p.getByTestId('trait-pea-seed').getByRole('button').click();
+      await p.waitForTimeout(400);
+      await p.screenshot({ path: `${outDir}/punnett-pea-en.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'fa', theme: 'dark', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa#/explore/genetics`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(400);
+      await p.screenshot({ path: `${outDir}/trait-library-fa.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/genetics`, { waitUntil: 'networkidle' });
+      await p.getByRole('tab', { name: 'Breeding sim' }).click();
+      await p.waitForTimeout(400);
+      await p.screenshot({ path: `${outDir}/breeding-sim-en.png`, fullPage: true });
       await ctx.close();
     }
   } else {

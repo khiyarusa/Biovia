@@ -5,15 +5,17 @@ import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { Button } from '@/design/components';
 import { CellExplorer } from '@/features/cell/CellExplorer';
 import { DnaLab } from '@/features/dna/DnaLab';
+import { GeneticsLab } from '@/features/genetics/GeneticsLab';
 
 const Explore3D = lazy(() => import('@/scene/Explore3D'));
 
-type ExploreSection = 'body' | 'cell' | 'dna';
+type ExploreSection = 'body' | 'cell' | 'dna' | 'genetics';
 
 function initialSection(): ExploreSection {
   if (typeof window === 'undefined') return 'body';
   if (window.location.hash.includes('/explore/cell')) return 'cell';
   if (window.location.hash.includes('/explore/dna')) return 'dna';
+  if (window.location.hash.includes('/explore/genetics')) return 'genetics';
   return 'body';
 }
 
@@ -77,9 +79,13 @@ export function ExplorePage() {
         <main id="main-content" tabIndex={-1}>
           <CellExplorer />
         </main>
-      ) : (
+      ) : section === 'dna' ? (
         <main id="main-content" tabIndex={-1}>
           <DnaLab />
+        </main>
+      ) : (
+        <main id="main-content" tabIndex={-1}>
+          <GeneticsLab />
         </main>
       )}
     </div>
