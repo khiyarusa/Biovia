@@ -65,7 +65,7 @@ test('cutaway toggle, scale bar label and misconception callouts are present', a
   await expect(page.getByTestId('misconception-callout')).toContainText(
     'Plant cells do have mitochondria',
   );
-  await expect(page.getByTestId('scale-bar')).toContainText('Illustrative');
+  await expect(page.getByText(/On-screen size/).first()).toContainText('Illustrative');
   await page.getByText('Common mix-ups about cells').click();
   await expect(page.getByTestId('misconception-cards')).toContainText('Bacteria do have DNA');
 });
