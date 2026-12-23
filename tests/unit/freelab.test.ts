@@ -86,3 +86,17 @@ describe('free lab scenes', () => {
     }
   });
 });
+
+describe('presets and adaptive density', () => {
+  it('builds valid scenes from preset definitions and defines tier caps', async () => {
+    const { sceneFromPreset, freelabLod } = await import('@/sim/freelab');
+    const { SCENE_PRESETS } = await import('@/content/freeLab');
+    for (const preset of SCENE_PRESETS) {
+      const scene = sceneFromPreset(preset, 123);
+      expect(scene.items.length).toBe(preset.items.length);
+      expect(validateScene(JSON.parse(JSON.stringify(scene)))).toEqual(scene);
+    }
+    expect(freelabLod('potato').maxItems).toBeLessThan(freelabLod('high').maxItems);
+    expect(freelabLod('ultra').maxItems).toBe(MAX_SCENE_ITEMS);
+  });
+});

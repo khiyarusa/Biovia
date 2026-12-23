@@ -22,6 +22,8 @@ import { PLANT_STAGES, PLANT_FACTS, FLOWER_PARTS, SEED_DISPERSAL } from '../src/
 import { validateMissionsData } from '../src/content/missionsSchema';
 import { MISSIONS, MISSION_PATHS } from '../src/content/missions';
 import { validateQuizBank } from '../src/content/quizSchema';
+import { SCENE_PRESETS, SPAWN_ITEMS } from '../src/content/freeLab';
+import { validateScene } from '../src/content/freeLabSchema';
 import { QUESTION_BANK } from '../src/content/quizBank';
 
 const entities = validateEntities(JSON.parse(readFileSync('content/fixture.json', 'utf8')));
@@ -34,6 +36,19 @@ const cells = validateCellData({
 });
 const evolution = validateEvolutionData({ tree: TREE_NODES, fossils: FOSSILS, myths: MYTHS });
 const quiz = validateQuizBank(QUESTION_BANK, 300);
+const spawnIds = new Set(SPAWN_ITEMS.map((s) => s.id));
+for (const preset of SCENE_PRESETS) {
+  validateScene({
+    version: 1,
+    id: preset.id,
+    name: preset.name.en,
+    updatedAt: 0,
+    items: preset.items.map((it, i) => ({ ...it, id: `preset-${i}` })),
+  });
+  for (const item of preset.items)
+    if (!spawnIds.has(item.type))
+      throw new Error(`Preset ${preset.id} uses unknown item ${item.type}`);
+}
 const missions = validateMissionsData(
   { missions: MISSIONS, paths: MISSION_PATHS },
   { minMissions: 30 },
@@ -62,5 +77,5 @@ if (missingFa.length || missingEn.length) {
   );
 }
 console.log(
-  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${micro.lifecycle.length} fungus lifecycle steps, ${plants.stages.length} plant stages, ${plants.facts.length} plant facts, ${plants.flowerParts.length} flower parts, ${plants.dispersal.length} dispersal methods, ${missions.missions.length} missions across ${missions.paths.length} paths, ${quiz.questions.length} quiz questions, ${enKeys.length} i18n keys with parity.`,
+  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${micro.lifecycle.length} fungus lifecycle steps, ${plants.stages.length} plant stages, ${plants.facts.length} plant facts, ${plants.flowerParts.length} flower parts, ${plants.dispersal.length} dispersal methods, ${missions.missions.length} missions across ${missions.paths.length} paths, ${quiz.questions.length} quiz questions, ${SCENE_PRESETS.length} scene presets, ${enKeys.length} i18n keys with parity.`,
 );

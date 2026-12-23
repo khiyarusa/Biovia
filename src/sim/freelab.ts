@@ -3,6 +3,7 @@ import {
   SPAWN_ITEMS,
   type SceneDoc,
   type SceneItem,
+  type ScenePreset,
   type SpawnKind,
 } from '@/content/freeLab';
 import { validateScene } from '@/content/freeLabSchema';
@@ -85,4 +86,28 @@ export function sceneCaption(scene: SceneDoc, locale: 'en' | 'fa'): string {
 function clampTo(v: number, min: number, max: number): number {
   if (!Number.isFinite(v)) return min;
   return Math.min(max, Math.max(min, v));
+}
+
+export interface FreeLabLod {
+  maxItems: number;
+  showItemList: boolean;
+}
+
+/** Adaptive density for the SVG Free Lab: lower tiers cap scene items. */
+export function freelabLod(tier: 'ultra' | 'high' | 'medium' | 'low' | 'potato'): FreeLabLod {
+  if (tier === 'potato') return { maxItems: 8, showItemList: true };
+  if (tier === 'low') return { maxItems: 16, showItemList: true };
+  if (tier === 'medium') return { maxItems: 24, showItemList: true };
+  return { maxItems: MAX_SCENE_ITEMS, showItemList: true };
+}
+
+export function sceneFromPreset(preset: ScenePreset, now = Date.now()): SceneDoc {
+  const scene: SceneDoc = {
+    version: 1,
+    id: nextId('scene'),
+    name: preset.name.en,
+    items: preset.items.map((item) => ({ ...item, id: nextId('item') })),
+    updatedAt: now,
+  };
+  return validateScene(scene);
 }

@@ -1,10 +1,14 @@
 import { useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { useSettings } from '@/features/settings/useSettings';
+import { pickInitialTier, type QualityTier } from '@/features/quality/quality';
 import { Button, Panel, Slider } from '@/design/components';
-import { SPAWN_ITEMS, spawnById, type SceneDoc } from '@/content/freeLab';
+import { SPAWN_ITEMS, SCENE_PRESETS, spawnById, type SceneDoc } from '@/content/freeLab';
 import {
   addSceneItem,
+  freelabLod,
   newScene,
+  sceneFromPreset,
   removeSceneItem,
   renameScene,
   sceneCaption,
@@ -16,6 +20,12 @@ import { loadScenes, saveScenes, upsertScene } from './galleryStore';
 
 export function FreeLab() {
   const { t, locale } = useI18n();
+  const settings = useSettings();
+  const tier: QualityTier =
+    settings.quality === 'auto'
+      ? pickInitialTier({ prefersReducedMotion: settings.reduceMotion })
+      : settings.quality;
+  const lod = freelabLod(tier);
   const [scene, setScene] = useState<SceneDoc>(() => newScene('My first scene'));
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [status, setStatus] = useState('');
@@ -73,7 +83,7 @@ export function FreeLab() {
             <Button
               key={item.id}
               onClick={() => {
-                const next = addSceneItem(scene, item.id);
+                const next = addSceneItem(scene, item.id, lod.maxItems);
                 setScene(next);
                 setSelectedId(next.items.at(-1)?.id ?? selectedId);
               }}
@@ -84,6 +94,24 @@ export function FreeLab() {
             </Button>
           ))}
         </div>
+        <div className="row" role="group" aria-label={t('lab.presets')}>
+          {SCENE_PRESETS.map((preset) => (
+            <Button
+              key={preset.id}
+              onClick={() => {
+                setScene(sceneFromPreset(preset));
+                setSelectedId(null);
+                setStatus('');
+              }}
+              data-testid={`preset-${preset.id}`}
+            >
+              {locale === 'fa' ? preset.name.fa : preset.name.en}
+            </Button>
+          ))}
+        </div>
+        <p style={{ fontSize: 'var(--text-small)', color: 'var(--color-muted)' }}>
+          {t('lab.presetNote')}
+        </p>
         <SceneView
           scene={scene}
           selectedId={selectedId}
@@ -107,6 +135,9 @@ export function FreeLab() {
             );
           })}
         </ul>
+        <p className="sr-only" data-testid="scene-mirror">
+          {t('lab.mirror', { count: scene.items.length })}
+        </p>
         {scene.items.length === 0 && <p className="badge">{t('lab.empty')}</p>}
         {selected && (
           <div className="state-card" data-testid="item-controls">

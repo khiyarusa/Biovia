@@ -62,3 +62,23 @@ test('free lab and gallery render in Persian RTL', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByTestId('free-lab')).toContainText('آزمایشگاه آزاد');
 });
+
+test('preset scenes load in one click and creator corner credits Amin', async ({ page }) => {
+  await openLibrary(page);
+  await page.getByRole('button', { name: 'Free lab', exact: true }).click();
+  await page.getByTestId('preset-micro-world').click();
+  await expect(page.getByTestId('scene-mirror')).toContainText('4 items');
+  await page.getByRole('button', { name: 'Creator corner', exact: true }).click();
+  await expect(page.getByTestId('creator-corner')).toContainText('Amin');
+  await expect(page.getByTestId('creator-corner')).toContainText('@mozrd');
+  await expect(page.getByTestId('creator-corner')).toContainText('@angosht0');
+  await expect(page.getByTestId('creator-corner')).toContainText('Version');
+});
+
+test('creator corner renders in Persian RTL', async ({ page }) => {
+  await openLibrary(page, true);
+  await page.getByRole('button', { name: 'گوشهٔ سازنده', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByTestId('creator-corner')).toContainText('Amin');
+  await expect(page.getByTestId('creator-corner')).toContainText('@mozrd');
+});
