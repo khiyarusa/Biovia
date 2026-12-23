@@ -289,3 +289,80 @@ pretends the overview picture is proportionally true.
 - What happens offline, on WebGL2-only hardware, and with reduced motion enabled?
 - Which golden images change, and can you explain each change in one sentence a teacher
   would accept?
+
+## Deep dive: cell-type variants and molecular scene composition
+
+### Cell-type variant matrix
+
+| Cell type | Signature structures | Signature lesson |
+| --- | --- | --- |
+| Hepatocyte (hero) | Abundant ER, glycogen, detox enzymes note | One cell, many jobs; glucose handling |
+| Neuron | Axon, dendrites, synapse terminal, myelin segments | Signal direction and speed, schematic timing |
+| Cardiac muscle cell | Sarcomeres, intercalated discs, many mitochondria | Contraction + why the heart never rests |
+| Red blood cell | Biconcave disc, haemoglobin field, no nucleus | Shape for surface area; sickle link (doc 06) |
+| Macrophage (immune) | Pseudopods, phagosome/lysosome focus | Engulf and digest; innate immunity intro |
+| Intestinal epithelial | Microvilli brush border, tight junctions | Absorption surface area |
+| Plant cell (comparison) | Cell wall, chloroplast, large vacuole | Photosynthesis intro; labelled non-human |
+
+Each variant reuses archetypes; the signature structures are the only new
+geometry. A variant without a signature lesson is not added — cell types are
+curriculum, not a collection to complete.
+
+### Molecular scene composition rules
+
+- Water/ion background particles are optional ambience with a stated ratio; they never
+  obscure the molecule being studied and turn off in 'focus mode'.
+- Protein archetypes (polymerase, ribosome, pump, channel) keep consistent
+  shapes/colours across every scene they appear in.
+- ATP/ADP, glucose, and amino-acid tokens are consistent icons with letters; energy
+  currency is recognisable everywhere.
+- Crowding increases with zoom-out within the molecular band and thins as the user
+  focuses, via the same stable-hash rule as tissue density.
+
+### DNA scene state machine
+
+```ts
+export type DnaMode = 'explore'        // free zoom/orbit, sequence strip synced
+  | 'transcribe'                       // polymerase playback, steppable
+  | 'translate'                        // ribosome playback, codon stepping
+  | 'edit-variant'                     // doc 06 base editing, consequence live
+  | 'compare';                         // reference vs variant side by side
+export interface DnaSceneState {
+  mode: DnaMode;
+  focusBp: number;                     // centre of view, sequence offset
+  selectedBp: number | null;
+  playing: boolean;
+  speed: 0.25 | 0.5 | 1 | 2 | 4;
+}
+```
+
+Mode switches preserve focusBp/selection. Compare mode renders two windows of
+the same scene description with a shared camera — it is not a second renderer
+path and must meet the same floor budget with half-length windows.
+
+### Accessibility in the cell/DNA bands
+
+- Every organelle and base pair is reachable by keyboard cycling in a documented order;
+  screen-reader text describes position relative to the cell ('near the membrane',
+  'inside the nucleus').
+- Base identity is letter + shape + colour; colour-blind-safe palette is the default,
+  not a setting.
+- Animation speed and jitter controls are in the scene toolbar, not buried in settings.
+
+## Cell/DNA release gate
+
+Before a cell pack is marked release-ready, all of the following hold:
+
+- [ ] Organelle counts/shapes match data ranges; deterministic seed reproduces the cell.
+- [ ] Membrane transport demos labelled with mechanism and representation ratio.
+- [ ] Nucleus three states present; not-to-scale chip and true-scale comparison correct.
+- [ ] Helix geometry constants and base pairing asserted by unit tests.
+- [ ] Sequence strip sync verified both directions, fa RTL included.
+- [ ] Transcription/translation steppable, captioned fa/en, pausable, speed-controlled.
+- [ ] Floor-tier instance caps hold frame budget with animation running.
+- [ ] Plant/animal differences labelled; no organelle presented in the wrong kingdom.
+
+The cell is where students first meet molecular scale, so scale honesty here
+sets the standard for the whole app. Any simplification that a reviewer finds
+must be fixed or written into the panel before release; the gate above is the
+checklist that forces that conversation to happen on time.

@@ -288,3 +288,88 @@ the same preset powers free exploration, so mission and explore never diverge.
 - What happens offline, on WebGL2-only hardware, and with reduced motion enabled?
 - Which golden images change, and can you explain each change in one sentence a teacher
   would accept?
+
+## Deep dive: systems content specification
+
+### Per-system content depth
+
+| System | Must include (v1) | Explicitly deferred |
+| --- | --- | --- |
+| Skeletal | Named major bones, skull, spine, ribcage, pelvis, joints intro | Every carpal/tarsal individually modelled |
+| Muscular | Major groups by region, origin/insertion intro | All ~600 muscles individually |
+| Circulatory | Heart chambers/valves, aorta, major arteries/veins, portal note | Full coronary microvasculature |
+| Nervous | Brain regions, cord, cranial/spinal nerves intro, reflex arc | Complete peripheral nerve atlas |
+| Respiratory | Airway tree to bronchioles, alveolus anchor, diaphragm | Full bronchial segment anatomy |
+| Digestive | Mouth-to-anus path, liver/gallbladder/pancreas, villus anchor | Detailed enteric nervous system |
+| Urinary | Kidneys, nephron anchor, ureters, bladder | Full tubular microanatomy beyond nephron demo |
+| Endocrine | Pituitary, thyroid, adrenals, pancreas islets, gonads note | Rare endocrine glands |
+| Lymphatic | Major nodes/chains, spleen, thymus, schematic vessels | Complete lymphatic vessel map |
+| Reproductive | Both variants, factual, classroom presentation | — |
+| Integumentary | Skin layers at tissue band, hair/nail intro | Dermatome mapping |
+
+Deferred items are listed in the app's About/content roadmap in plain language.
+A deferred structure that a mission needs is promoted by changing this table in
+the same change that adds the content — scope is visible, never accidental.
+
+### Anatomical position and terminology
+
+- All orientation language uses anatomical position; left/right always means the
+  subject's left/right, stated in Help and in labels where confusion is likely.
+- Directional terms (superior/inferior, anterior/posterior, proximal/distal,
+  medial/lateral) are taught in a 2-minute mission and then used consistently, with
+  plain-language equivalents alongside in fa/en.
+- Planes (sagittal/coronal/axial) match the clipping presets, so vocabulary and tool
+  reinforce each other.
+- Latin names are shown as a secondary line, never as a gate: no mission requires Latin
+  to succeed.
+
+### Atlas data example
+
+```json
+{
+  "id": { "ns": "anatomy", "local": "liver" },
+  "parent": { "ns": "anatomy", "local": "abdomen" },
+  "system": "digestive",
+  "ontologyId": "<published-ontology-id>",
+  "names": { "en": "Liver", "fa": "<persian-name>" },
+  "sizeM": [0.28, 0.18, 0.12],
+  "massKg": 1.5,
+  "meshRef": "atlas/organs/liver.lod0",
+  "childBandAnchor": { "ns": "tissue", "local": "liver-lobule" },
+  "functions": { "en": ["Processes nutrients from the gut",
+                        "Makes bile for fat digestion",
+                        "Detoxifies many substances"], "fa": ["..."] },
+  "seeAlso": [{ "ns": "anatomy", "local": "gallbladder" }]
+}
+```
+
+Persian strings are authored and teacher-reviewed in data; the placeholder above
+is documentation shorthand, never shipped content.
+
+### Quality review per system
+
+- A named reviewer signs each system for structure, names (fa/en/Latin), functions, and
+  simplifications before its pack is marked release-ready.
+- Simplifications discovered in review are either fixed or written into the info panel;
+  silent simplification is the only unacceptable outcome.
+- Screenshot review at body/system/organ bands per system, both locales, is part of
+  sign-off, not an afterthought.
+
+## Atlas release gate
+
+Before an atlas pack is marked release-ready, all of the following hold:
+
+- [ ] Every node validates: names fa/en, ontology id, parent, size, mesh/anchor resolution.
+- [ ] Layer matrix screenshots (skin/muscle/skeleton/systems) reviewed in both locales.
+- [ ] Hero-organ cutaways capped and labelled; clip+ghost+explode matrix passes.
+- [ ] Search synonyms fa/en resolve for the top 50 curriculum structures.
+- [ ] Dive anchors land in the correct tissue scene for every hero organ.
+- [ ] Floor-profile frame budget holds with all layers enabled.
+- [ ] Reviewer sign-off per system recorded in the pack manifest.
+- [ ] Deferred-content list in About matches the per-system table in this document.
+
+A pack that fails any item ships as a clearly labelled preview or not at all;
+it never ships silently incomplete. Teachers plan lessons around this content,
+so a missing structure discovered mid-lesson is a product failure, not a
+content footnote. The changelog for the pack states in fa and en what was
+added, changed, or corrected, in language a teacher can act on.

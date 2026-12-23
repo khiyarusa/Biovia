@@ -285,3 +285,74 @@ data, none hand-typed into UI strings.
 - What happens offline, on WebGL2-only hardware, and with reduced motion enabled?
 - Which golden images change, and can you explain each change in one sentence a teacher
   would accept?
+
+## Deep dive: teaching gene set and assessment design
+
+### Teaching gene set rationale
+
+| Gene/example | Concept it carries | Linked bands |
+| --- | --- | --- |
+| HBB | Missense variant, recessive inheritance, protein->cell story | Molecular -> cell -> body |
+| ABO | Codominance, multiple alleles | Molecular -> circulation (doc 05) |
+| CFTR | Channel protein, recessive condition mechanism | Membrane transport (doc 04) |
+| HTT | Repeat expansion concept, dominant inheritance | Chromosome -> pedigree |
+| SRY / sex chromosomes | Sex determination accuracy | Karyotype (doc 04) |
+| Mitochondrial example | Maternal inheritance, organelle DNA | Mitochondrion interior (doc 04) |
+| LCT (lactose tolerance) | Regulatory variant, gene-environment story | Digestion preset (doc 05) |
+| TAS2R38 (bitter tasting) | Common harmless variation, carrier normality | Trait demo, no health framing |
+| Eye colour (polygenic) | Many genes + environment, anti-Punnett lesson | Distribution demo |
+
+Genes are added only with a concept they uniquely carry and a reviewer sign-off;
+the set is a curriculum, not a database dump.
+
+### Assessment design
+
+- Missions check computed outcomes (predict the cross, find the variant, design a primer
+  that binds) rather than recall of definitions.
+- Wrong answers get mechanistic feedback ('that primer mismatches at position 7')
+  instead of a bare red cross.
+- Probability missions run the simulation (100 children) so randomness itself is
+  experienced, with the independence caveat attached to the result.
+- No mission requires disclosing anything about the student's own body or family; all
+  families are fictional and labelled.
+
+### Sequence data provenance
+
+- Displayed regions state reference vs synthetic, source, and any simplification (e.g.
+  shortened introns) in the panel.
+- Shortened introns are marked in the sequence strip with a visible break glyph;
+  coordinates state the teaching-region offset honestly.
+- Variant positions are teaching-region offsets; real-world coordinate claims are
+  avoided unless sourced and reviewed.
+
+### Language and terminology
+
+- Gene symbols, base letters, and codon notation stay in Latin convention inside fa UI,
+  with a one-time explanation of why.
+- Persian genetics terminology (gene, chromosome, allele, carrier, dominant/recessive)
+  is glossary-reviewed; colloquial equivalents are search synonyms, not display terms.
+- Dominant/recessive copy explicitly states dominant does not mean stronger, better, or
+  more common.
+
+## Genetics release gate
+
+Before a genetics pack is marked release-ready:
+
+- [ ] Every gene: provenance (reference/synthetic), exon data, reviewer sign-off.
+- [ ] Every variant consequence computed and fixture-tested, never hand-typed.
+- [ ] Punnett/pedigree results asserted for all six inheritance modes.
+- [ ] Molecular-tool simulations computed from sequence (PCR/gel/sequencing/digest).
+- [ ] Polygenic traits taught as polygenic; no single-gene chart simplifications.
+- [ ] Ethics copy (CRISPR, consent, equity, carrier normality) reviewed fa/en.
+- [ ] No real genetic data, upload, prediction, ancestry, or protocol content.
+- [ ] Bidi rendering of symbols/sequences verified inside Persian UI.
+- [ ] Fictional pedigrees labelled; dominant/recessive misconceptions addressed.
+- [ ] Floor-profile compute budgets hold for sequence operations and simulations.
+
+Genetics is the most sensitive content in Biovia and the easiest to teach
+badly. This gate exists so that accuracy, respect, and ethics are checked as
+release criteria with names attached — not left as good intentions in a
+design document.
+
+Note: this gate applies per gene and per variant, so expanding the teaching
+set re-runs provenance and consequence checks for the new entries only.

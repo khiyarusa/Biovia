@@ -349,3 +349,60 @@ tissue field remains, ghosted, with progress shown at the focus point.
 - What happens offline, on WebGL2-only hardware, and with reduced motion enabled?
 - Which golden images change, and can you explain each change in one sentence a teacher
   would accept?
+
+## Deep dive: streaming scheduler and residency accounting
+
+### Scheduler pseudocode (normative behaviour, not literal code)
+
+```ts
+// Runs on band change, zoom-direction change, and pack completion.
+function reschedule(state: ZoomState, net: NetworkInfo): StreamRequest[] {
+  const wanted = packsForBands([state.band, ...adjacentBands(state)]);
+  return wanted
+    .filter(p => !isResident(p) && !isDownloading(p))
+    .map(p => ({ packId: p.id,
+                 priority: priorityFor(p, state),   // current 0, next-in-zoom-dir 1, other adjacent 2, prefetch 3
+                 reason: reasonFor(p, state),
+                 deadlineMs: p.required ? 30_000 : 120_000 }))
+    .sort((a, b) => a.priority - b.priority)
+    .slice(0, net.metered ? 1 : 2);                  // concurrency cap, floor tier
+}
+```
+
+Priority is recomputed, not queued forever: reversing zoom direction reorders
+pending prefetch immediately. In-flight downloads are not cancelled for a
+priority change unless they are prefetch-class and bandwidth is metered —
+cancelling nearly-complete work wastes the user's data allowance.
+
+### Residency accounting
+
+| State | Counts toward | Evictable? |
+| --- | --- | --- |
+| Resident + on screen | GPU + cache budgets | Never |
+| Resident, adjacent band | GPU + cache budgets | Only under memory pressure, last |
+| Cached, not decoded | Cache budget only | LRU yes |
+| Downloading | Network budget | Pausable if prefetch-class |
+| Core pack | All budgets | Pinned, never evicted |
+
+The dev overlay shows residency by band so a memory regression can be traced to
+the band and pack that caused it in one screenshot.
+
+### Interaction with adaptive quality
+
+- LOD bias from doc 01's ladder shifts thresholdsPx multiplicatively; it never changes
+  which packs are resident.
+- Instance-cap thinning is a LOD decision (stable hash), applied before culling
+  compaction so culled counts stay honest.
+- When the ladder steps down during a handover, the fade completes at the new bias; it
+  does not restart.
+- Quality changes are announced once per session in plain language (doc 01) and logged
+  with the triggering p95 value.
+
+### Determinism and reproducibility
+
+- Given the same ZoomState path and pack set, resident/visible sets are identical across
+  runs; download timing may differ, final state may not.
+- Stable-hash thinning uses entity index + seed from content data, never frame number or
+  Math.random.
+- Tour playback is a pure function of elapsed tour time, so scrubbing backwards
+  reproduces earlier frames exactly.

@@ -275,3 +275,78 @@ teacher's projected trace matches students' screens.
 - What happens offline, on WebGL2-only hardware, and with reduced motion enabled?
 - Which golden images change, and can you explain each change in one sentence a teacher
   would accept?
+
+## Deep dive: module equations and parameter discipline
+
+### Representative equations (teaching models)
+
+```text
+Circulation (Windkessel):   C * dP/dt = Q_in(t) - (P - P_venous) / R
+  C = arterial compliance, R = peripheral resistance, Q_in from heart phases.
+Respiration:               dV/dt = (P_airway - P_alveolar) / R_airway
+  Alveolar gas fractions relax toward inspired/blood equilibrium rates.
+Glucose-insulin (minimal):  dG/dt = meal_input + hepatic_output - uptake(G, I)
+                            dI/dt = secretion(G) - clearance * I
+Thermoregulation:           C_body * dT/dt = heat_production - heat_loss(T, ambient, sweat)
+```
+
+Equations are documented per module in code-adjacent notes with every parameter's
+source and range. A parameter without a source does not merge, however good the
+curve looks.
+
+### Parameter table discipline
+
+| Field | Rule |
+| --- | --- |
+| value | Typical adult resting value; units stated |
+| range | Textbook-typical range; CI asserts resting state inside it |
+| source | Citation key resolving to the data bibliography |
+| sensitivity | Which preset visibly moves it; used to design missions |
+| clamp | Plausibility bounds + soft-saturation behaviour |
+| display | fa/en names, unit conversions, graph band |
+
+Parameter changes are reviewed like content changes: a diff to a constant needs
+the same justification as a diff to a sentence a student will read.
+
+### Scenario library specification
+
+- Each scenario is data: name fa/en, initial state, user controls exposed, expected
+  variable windows for CI, safety copy, linked missions.
+- Scenarios compose only through variables; a scenario never reaches into a module's
+  internals.
+- Free-play mode exposes the same controls without a script; scenario and free-play
+  share one simulation path.
+- Scenario completion is defined by variable conditions (e.g. glucose back in range),
+  not by watching an animation to the end.
+
+### Graphs and data literacy
+
+- Every graph shows units, typical-range band, and elapsed simulation time; axes never
+  auto-scale silently during a scenario.
+- Students can pin two variables to compare (glucose vs insulin) — correlation vs
+  causation is a mission, taught explicitly.
+- CSV export includes variable metadata (unit, range, source) as header comments for
+  classroom analysis.
+
+## Physiology release gate
+
+Before a physiology module or scenario is marked release-ready:
+
+- [ ] Every variable registered with unit, typical, range, source, fa/en display.
+- [ ] Resting steady state inside sourced ranges, asserted in CI.
+- [ ] Standard perturbation responses inside asserted recovery windows.
+- [ ] Single-writer rule holds; coupling only through registered variables.
+- [ ] Deterministic traces reproduced from seed + preset in CI.
+- [ ] Graphs show units, range bands, and elapsed simulation time.
+- [ ] Safety copy present fa/en; no diagnostic or treatment content.
+- [ ] Worker step cost and particle caps hold floor-profile budgets.
+- [ ] Omissions sentence written in plain language in the module panel.
+- [ ] Teacher/clinician reviewer sign-off recorded for values and scenarios.
+
+Physiology numbers are the ones students will quote back, so they carry the
+strictest provenance rule in Biovia: sourced, ranged, and mechanically
+asserted, or they do not ship. A beautiful curve with an invented constant
+fails this gate every time, by design.
+
+Note: this gate applies per module and per scenario, so adding one preset
+re-runs the checks for that preset without blocking unrelated content.
