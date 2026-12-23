@@ -392,3 +392,21 @@ input[type='range'] {
   font-family: ui-monospace, monospace;
   font-weight: 700;
 }
+
+@media print {
+  .topbar,
+  .status-bar,
+  .no-print,
+  button {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .state-card,
+  .panel {
+    break-inside: avoid;
+    border-color: #999;
+  }
+}

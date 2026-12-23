@@ -189,3 +189,34 @@ export function reloadProgressFromStorage(storageImpl: SafeStorage = createSafeS
   current = loadProgress(storageImpl).state;
   listeners.forEach((l) => l());
 }
+
+export interface ParentSummary {
+  xp: number;
+  completedCount: number;
+  totalMissions: number;
+  percent: number;
+  badges: string[];
+  paths: { id: string; completed: number; total: number }[];
+  inProgress: { id: string; percent: number }[];
+}
+
+/** Read-only summary for the parent/teacher view; contains no personal data. */
+export function parentSummary(state: MissionProgress): ParentSummary {
+  const totalMissions = MISSIONS.length;
+  const completedCount = state.completed.length;
+  return {
+    xp: state.xp,
+    completedCount,
+    totalMissions,
+    percent: totalMissions === 0 ? 0 : Math.round((completedCount / totalMissions) * 100),
+    badges: computeBadges(state),
+    paths: MISSION_PATHS.map((p) => ({
+      id: p.id,
+      completed: pathCompleted(state, p.id),
+      total: p.missionIds.length,
+    })),
+    inProgress: MISSIONS.filter(
+      (m) => !state.completed.includes(m.id) && missionPercent(state, m) > 0,
+    ).map((m) => ({ id: m.id, percent: missionPercent(state, m) })),
+  };
+}

@@ -42,3 +42,13 @@ test('complete first mission end-to-end in Persian RTL', async ({ page }) => {
   await page.getByRole('button', { name: 'بازگشت به مسیر' }).last().click();
   await expect(page.getByTestId('mission-badges')).toContainText('نخستین مأموریت');
 });
+
+test('parent and teacher view shows progress summary and print action', async ({ page }) => {
+  await openMissions(page);
+  await page.getByTestId('view-parent').click();
+  await expect(page.getByTestId('parent-view')).toContainText('Progress summary');
+  await expect(page.getByTestId('parent-view')).toContainText('0/30 (0%)');
+  await expect(page.getByRole('button', { name: 'Print summary' })).toBeVisible();
+  await page.getByTestId('view-learner').click();
+  await expect(page.getByTestId('path-tab-curious')).toBeVisible();
+});

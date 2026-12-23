@@ -9,6 +9,7 @@ import { LibraryPage } from '@/app/pages/LibraryPage';
 import { KitGallery } from '@/app/pages/KitGallery';
 import { OnboardingDialog } from '@/features/onboarding/OnboardingDialog';
 import { OfflineBanner } from '@/design/states/States';
+import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { subscribeAppEvents } from '@/lib/events';
 import { dispatchProgressEvent } from '@/features/missions/progress';
 
@@ -101,7 +102,15 @@ export function App() {
       {!online && <OfflineBanner message={t('offline.banner')} />}
       {route === 'home' && <HomePage onNavigate={navigate} />}
       {route === 'explore' && <ExplorePage />}
-      {route === 'missions' && <MissionsPage />}
+      {route === 'missions' && (
+        <ErrorBoundary
+          fallbackTitle={t('error.title')}
+          fallbackBody={t('error.body')}
+          retryLabel={t('error.retry')}
+        >
+          <MissionsPage />
+        </ErrorBoundary>
+      )}
       {route === 'library' && <LibraryPage />}
       <OnboardingDialog key={dir} />
     </AppShell>

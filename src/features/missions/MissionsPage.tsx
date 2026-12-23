@@ -3,11 +3,15 @@ import { useI18n } from '@/lib/i18n';
 import { emitAppEvent } from '@/lib/events';
 import { Button, Panel, Progress } from '@/design/components';
 import { MISSIONS, MISSION_PATHS, type Mission, type MissionPathId } from '@/content/missions';
+import { useSettings } from '@/features/settings/useSettings';
+import { pickInitialTier, type QualityTier } from '@/features/quality/quality';
+import { missionLod } from './lod';
 import {
   computeBadges,
   getProgress,
   isObjectiveDone,
   missionPercent,
+  parentSummary,
   pathCompleted,
   resetProgress,
   selectMission,
@@ -155,13 +159,21 @@ function MissionRunner({
 
 export function MissionsPage() {
   const { t, locale } = useI18n();
+  const settings = useSettings();
+  const tier: QualityTier =
+    settings.quality === 'auto'
+      ? pickInitialTier({ prefersReducedMotion: settings.reduceMotion })
+      : settings.quality;
+  const lod = missionLod(tier);
   const state = useSyncExternalStore(subscribeProgress, getProgress, getProgress);
   const [pathId, setPathId] = useState<MissionPathId>('curious');
+  const [view, setView] = useState<'learner' | 'parent'>('learner');
   const [activeId, setActiveId] = useState<string | null>(state.lastMissionId);
   const [showReset, setShowReset] = useState(false);
   const path = MISSION_PATHS.find((p) => p.id === pathId) ?? MISSION_PATHS[0]!;
   const active = activeId ? (MISSIONS.find((m) => m.id === activeId) ?? null) : null;
   const badges = computeBadges(state);
+  const summary = parentSummary(state);
   const missions = path.missionIds
     .map((id) => MISSIONS.find((m) => m.id === id))
     .filter((m): m is Mission => Boolean(m));
@@ -192,6 +204,87 @@ export function MissionsPage() {
             </span>
           </div>
         </div>
+        <div className="row no-print" role="group" aria-label={t('missions.view.label')}>
+          <Button
+            variant={view === 'learner' ? 'primary' : 'default'}
+            aria-pressed={view === 'learner'}
+            onClick={() => setView('learner')}
+            data-testid="view-learner"
+          >
+            {t('missions.view.learner')}
+          </Button>
+          <Button
+            variant={view === 'parent' ? 'primary' : 'default'}
+            aria-pressed={view === 'parent'}
+            onClick={() => {
+              setView('parent');
+              setActiveId(null);
+            }}
+            data-testid="view-parent"
+          >
+            {t('missions.view.parent')}
+          </Button>
+        </div>
+        {view === 'parent' && (
+          <section
+            className="state-card"
+            data-testid="parent-view"
+            aria-label={t('missions.parent.title')}
+          >
+            <h2>{t('missions.parent.title')}</h2>
+            <p style={{ fontSize: 'var(--text-small)', color: 'var(--color-muted)' }}>
+              {t('missions.parent.note')}
+            </p>
+            <p>
+              {t('missions.parent.overall')}: {summary.completedCount}/{summary.totalMissions} (
+              {summary.percent}%) · {t('missions.xp')}: {summary.xp}
+            </p>
+            <Progress value={summary.percent} label={t('missions.parent.overall')} />
+            <h3>{t('missions.parent.paths')}</h3>
+            <ul>
+              {summary.paths.map((sp) => {
+                const p = MISSION_PATHS.find((x) => x.id === sp.id);
+                return (
+                  <li key={sp.id}>
+                    {p?.title[locale]}: {sp.completed}/{sp.total}
+                  </li>
+                );
+              })}
+            </ul>
+            <h3>{t('missions.parent.badges')}</h3>
+            {summary.badges.length === 0 ? (
+              <p>{t('missions.parent.none')}</p>
+            ) : (
+              <ul>
+                {summary.badges.map((b) => (
+                  <li key={b}>{t(`missions.badge.${b}` as Parameters<typeof t>[0])}</li>
+                ))}
+              </ul>
+            )}
+            {lod.showInProgressList && (
+              <>
+                <h3>{t('missions.parent.inProgress')}</h3>
+                {summary.inProgress.length === 0 ? (
+                  <p>{t('missions.parent.noneInProgress')}</p>
+                ) : (
+                  <ul>
+                    {summary.inProgress.map((item) => {
+                      const m = MISSIONS.find((x) => x.id === item.id);
+                      return (
+                        <li key={item.id}>
+                          {m?.title[locale]}: {item.percent}%
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </>
+            )}
+            <div className="row no-print">
+              <Button onClick={() => window.print()}>{t('missions.parent.print')}</Button>
+            </div>
+          </section>
+        )}
         <div className="row" data-testid="mission-badges" aria-label={t('missions.badges')}>
           <strong>{t('missions.badges')}:</strong>
           {badges.length === 0 ? (
@@ -204,7 +297,7 @@ export function MissionsPage() {
             ))
           )}
         </div>
-        {state.lastMissionId && !active && (
+        {view === 'learner' && state.lastMissionId && !active && (
           <div>
             <Button variant="primary" onClick={() => open(state.lastMissionId!)}>
               {t('missions.resume')}:{' '}
@@ -213,7 +306,7 @@ export function MissionsPage() {
           </div>
         )}
 
-        {active ? (
+        {view === 'parent' ? null : active ? (
           <MissionRunner mission={active} onBack={() => setActiveId(null)} locale={locale} t={t} />
         ) : (
           <>
@@ -231,12 +324,14 @@ export function MissionsPage() {
                 </Button>
               ))}
             </div>
-            <div className="state-card" data-testid="path-summary">
-              <strong>
-                {path.title[locale]} — {path.audience[locale]}
-              </strong>
-              <p>{path.summary[locale]}</p>
-            </div>
+            {lod.showPathSummary && (
+              <div className="state-card" data-testid="path-summary">
+                <strong>
+                  {path.title[locale]} — {path.audience[locale]}
+                </strong>
+                <p>{path.summary[locale]}</p>
+              </div>
+            )}
             <div className="kit-grid" data-testid="mission-list">
               {missions.map((m) => {
                 const done = state.completed.includes(m.id);
@@ -247,7 +342,9 @@ export function MissionsPage() {
                       {done ? '✓ ' : ''}
                       {m.title[locale]}
                     </strong>
-                    <p style={{ fontSize: 'var(--text-small)' }}>{m.goal[locale]}</p>
+                    {!lod.compactCards && (
+                      <p style={{ fontSize: 'var(--text-small)' }}>{m.goal[locale]}</p>
+                    )}
                     <p className="badge">
                       {t('missions.xp')}: {m.xp} · {pct}%
                     </p>

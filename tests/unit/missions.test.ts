@@ -121,3 +121,31 @@ describe('mission progress and events', () => {
     expect(storage.get('biovia:missions:backup')).toBe('{broken json');
   });
 });
+
+describe('parent summary and mission adaptive density', () => {
+  it('summarises progress per path, badges and in-progress missions', async () => {
+    const { parentSummary } = await import('@/features/missions/progress');
+    let state = emptyProgress();
+    state = applyAppEvent(state, { type: 'select-part', target: 'heart' });
+    state = applyAppEvent(state, { type: 'run-sim', target: 'heart-ecg' });
+    state = applyAppEvent(state, { type: 'select-part', target: 'lungs' });
+    const summary = parentSummary(state);
+    expect(summary.completedCount).toBe(1);
+    expect(summary.xp).toBe(10);
+    expect(summary.badges).toContain('first-mission');
+    expect(summary.paths.find((p) => p.id === 'curious')?.completed).toBe(1);
+    expect(summary.inProgress.map((m) => m.id)).toContain('curious-lungs');
+  });
+
+  it('defines tier density for the missions screen and potato hides secondary blocks', async () => {
+    const { missionLod } = await import('@/features/missions/lod');
+    expect(missionLod('potato')).toEqual({
+      compactCards: true,
+      showPathSummary: false,
+      showInProgressList: false,
+    });
+    expect(missionLod('low').showInProgressList).toBe(false);
+    expect(missionLod('high').compactCards).toBe(false);
+    expect(missionLod('high').showInProgressList).toBe(true);
+  });
+});

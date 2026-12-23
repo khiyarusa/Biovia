@@ -801,5 +801,18 @@
   "missions.reset": "Reset progress",
   "missions.resetConfirm": "This clears XP, badges and mission progress on this device. Continue?",
   "missions.resetYes": "Yes, reset progress",
-  "missions.resetCancel": "Keep my progress"
+  "missions.resetCancel": "Keep my progress",
+  "missions.view.label": "Missions view",
+  "missions.view.learner": "Learner view",
+  "missions.view.parent": "Parent & teacher view",
+  "missions.parent.title": "Progress summary",
+  "missions.parent.note": "This summary stays on this device. It contains no account or personal data.",
+  "missions.parent.print": "Print summary",
+  "missions.parent.overall": "Overall progress",
+  "missions.parent.paths": "Path progress",
+  "missions.parent.inProgress": "Missions in progress",
+  "missions.parent.noneInProgress": "No missions are partway through.",
+  "missions.parent.badges": "Earned badges",
+  "missions.parent.none": "No badges earned yet.",
+  "missions.parent.day": "Missions path summary"
 }

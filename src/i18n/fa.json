@@ -801,5 +801,18 @@
   "missions.reset": "بازنشانی پیشرفت",
   "missions.resetConfirm": "این کار امتیاز، نشان‌ها و پیشرفت مأموریت‌ها را روی این دستگاه پاک می‌کند. ادامه می‌دهی؟",
   "missions.resetYes": "بله، پیشرفت پاک شود",
-  "missions.resetCancel": "پیشرفتم بماند"
+  "missions.resetCancel": "پیشرفتم بماند",
+  "missions.view.label": "نمای مأموریت‌ها",
+  "missions.view.learner": "نمای یادگیرنده",
+  "missions.view.parent": "نمای والدین و آموزگار",
+  "missions.parent.title": "خلاصهٔ پیشرفت",
+  "missions.parent.note": "این خلاصه روی همین دستگاه می‌ماند. هیچ حساب یا دادهٔ شخصی ندارد.",
+  "missions.parent.print": "چاپ خلاصه",
+  "missions.parent.overall": "پیشرفت کلی",
+  "missions.parent.paths": "پیشرفت مسیرها",
+  "missions.parent.inProgress": "مأموریت‌های نیمه‌کاره",
+  "missions.parent.noneInProgress": "هیچ مأموریتی نیمه‌کاره نیست.",
+  "missions.parent.badges": "نشان‌های کسب‌شده",
+  "missions.parent.none": "هنوز نشانی کسب نشده.",
+  "missions.parent.day": "خلاصهٔ مسیر مأموریت‌ها"
 }
