@@ -4,14 +4,16 @@ import { LoadingSkeleton } from '@/design/states/States';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { Button } from '@/design/components';
 import { CellExplorer } from '@/features/cell/CellExplorer';
+import { DnaLab } from '@/features/dna/DnaLab';
 
 const Explore3D = lazy(() => import('@/scene/Explore3D'));
 
-type ExploreSection = 'body' | 'cell';
+type ExploreSection = 'body' | 'cell' | 'dna';
 
 function initialSection(): ExploreSection {
-  if (typeof window !== 'undefined' && window.location.hash.includes('/explore/cell'))
-    return 'cell';
+  if (typeof window === 'undefined') return 'body';
+  if (window.location.hash.includes('/explore/cell')) return 'cell';
+  if (window.location.hash.includes('/explore/dna')) return 'dna';
   return 'body';
 }
 
@@ -20,7 +22,7 @@ export function ExplorePage() {
   const [section, setSection] = useState<ExploreSection>(initialSection);
   const go = (next: ExploreSection) => {
     setSection(next);
-    window.history.replaceState(null, '', next === 'body' ? '#/explore' : '#/explore/cell');
+    window.history.replaceState(null, '', next === 'body' ? '#/explore' : `#/explore/${next}`);
   };
   return (
     <div className="stack" style={{ gap: 0 }}>
@@ -47,6 +49,13 @@ export function ExplorePage() {
         >
           {t('explore.sectionCell')}
         </Button>
+        <Button
+          variant={section === 'dna' ? 'primary' : 'default'}
+          aria-pressed={section === 'dna'}
+          onClick={() => go('dna')}
+        >
+          {t('explore.sectionDna')}
+        </Button>
       </nav>
       {section === 'body' ? (
         <ErrorBoundary
@@ -64,9 +73,13 @@ export function ExplorePage() {
             <Explore3D />
           </Suspense>
         </ErrorBoundary>
-      ) : (
+      ) : section === 'cell' ? (
         <main id="main-content" tabIndex={-1}>
           <CellExplorer />
+        </main>
+      ) : (
+        <main id="main-content" tabIndex={-1}>
+          <DnaLab />
         </main>
       )}
     </div>

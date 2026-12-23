@@ -221,6 +221,50 @@ try {
       await p.screenshot({ path: `${outDir}/cell-compare.png`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '10' || stage === '11') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high', reduceMotion: true });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/dna`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(400);
+      await p.screenshot({ path: `${outDir}/dna-builder-en.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'fa', theme: 'dark', quality: 'high', reduceMotion: true });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa#/explore/dna`, { waitUntil: 'networkidle' });
+      await p.getByRole('tab', { name: 'رونویسی' }).click();
+      await p.getByRole('button', { name: 'اجرای رونویسی' }).click({ force: true });
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/dna-transcription-fa.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high', reduceMotion: true });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/dna`, { waitUntil: 'networkidle' });
+      await p.getByRole('tab', { name: 'Translate' }).click();
+      await p.getByRole('button', { name: 'Show full chain' }).click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/dna-translation-en.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'dark', quality: 'high', reduceMotion: true });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/dna`, { waitUntil: 'networkidle' });
+      await p.getByRole('tab', { name: 'Translate' }).click();
+      await p.getByText('Show all 64 codons').click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/dna-codon-table.png`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light
