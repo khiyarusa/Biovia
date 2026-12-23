@@ -10,10 +10,11 @@ export function getSettings(): Settings {
   return current;
 }
 
-export function updateSettings(patch: Partial<Settings>): void {
+export function updateSettings(patch: Partial<Settings>): boolean {
   current = { ...current, ...patch };
-  saveSettings(current, storage);
+  const persisted = saveSettings(current, storage);
   listeners.forEach((l) => l());
+  return persisted;
 }
 
 export function replaceSettings(next: Settings): void {

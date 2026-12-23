@@ -19,7 +19,7 @@ export function HomePage({
     { id: 'library' as const, icon: '📚', title: t('home.library'), body: t('home.libraryHint') },
   ];
   return (
-    <main className="hero-canvas" aria-label={t('app.tagline')}>
+    <main id="main-content" tabIndex={-1} className="hero-canvas" aria-label={t('app.tagline')}>
       <div className="stack" style={{ inlineSize: '100%', maxInlineSize: '64rem' }}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
           <p style={{ margin: 0, color: 'var(--color-muted)' }}>{t('app.tagline')}</p>

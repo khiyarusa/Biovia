@@ -8,7 +8,7 @@ export function LibraryPage({ standaloneSettings = false }: { standaloneSettings
   const { t } = useI18n();
   const [settingsOpen, setSettingsOpen] = useState(standaloneSettings);
   return (
-    <main className="hero-canvas">
+    <main id="main-content" tabIndex={-1} className="hero-canvas">
       <div className="stack" style={{ width: 'min(42rem, 100%)' }}>
         <EmptyState
           title={t('empty.title')}

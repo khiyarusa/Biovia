@@ -76,8 +76,22 @@ export function App() {
     </>
   );
 
+  const routeKey =
+    route === 'home'
+      ? 'home.explore'
+      : route === 'explore'
+        ? 'home.explore'
+        : route === 'missions'
+          ? 'home.missions'
+          : 'home.library';
   return (
     <AppShell onHome={() => navigate('home')} status={status}>
+      <a href="#main-content" className="sr-only">
+        {t('skip.content')}
+      </a>
+      <div className="sr-only" aria-live="polite" data-testid="route-live">
+        {t('route.announce', { page: t(routeKey) })}
+      </div>
       {!online && <OfflineBanner message={t('offline.banner')} />}
       {route === 'home' && <HomePage onNavigate={navigate} />}
       {route === 'explore' && <ExplorePage />}

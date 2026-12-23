@@ -6,6 +6,7 @@ import { I18nProvider, translate, type Locale } from '@/lib/i18n';
 import { env } from '@/lib/env';
 import { loadSettings } from '@/features/settings/settings';
 import { updateSettings } from '@/features/settings/useSettings';
+import './design/fonts.css';
 import './styles.css';
 
 const root = document.getElementById('root');

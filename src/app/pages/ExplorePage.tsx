@@ -18,7 +18,7 @@ export function ExplorePage() {
     { id: 'dna', label: t('level.dna'), icon: '🧬' },
   ];
   return (
-    <main className="hero-canvas" data-testid="explore-canvas">
+    <main id="main-content" tabIndex={-1} className="hero-canvas" data-testid="explore-canvas">
       <div className="stack" style={{ alignSelf: 'start' }}>
         <ModeRail items={modes} active={mode} onSelect={setMode} label={t('zoom.levelLabel')} />
       </div>

@@ -21,62 +21,62 @@ export function KitGallery() {
   const [dialog, setDialog] = useState(false);
   const [toast, setToast] = useState(true);
   return (
-    <main className="stack" style={{ padding: 'var(--space-4)' }}>
+    <main id="main-content" tabIndex={-1} className="stack" style={{ padding: 'var(--space-4)' }}>
       <h2>{t('kit.title')}</h2>
       <div className="kit-grid">
-        <Card title="Buttons">
+        <Card title={t('kit.buttons')}>
           <div className="row">
-            <Button>Default</Button>
-            <Button variant="primary">Primary</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="danger">Danger</Button>
+            <Button>{t('kit.button.default')}</Button>
+            <Button variant="primary">{t('kit.button.primary')}</Button>
+            <Button variant="ghost">{t('kit.button.ghost')}</Button>
+            <Button variant="danger">{t('kit.button.danger')}</Button>
           </div>
         </Card>
-        <Card title="Panel">
-          <Panel title="Inspector">
-            <p>Panel content</p>
+        <Card title={t('kit.panel')}>
+          <Panel title={t('kit.panel')}>
+            <p>{t('kit.panel.content')}</p>
           </Panel>
         </Card>
-        <Card title="Controls">
+        <Card title={t('kit.controls')}>
           <div className="stack">
-            <Slider label="Slider" value={slider} min={0} max={100} onChange={setSlider} />
-            <Toggle label="Toggle" checked={toggle} onChange={setToggle} />
+            <Slider label={t('kit.slider')} value={slider} min={0} max={100} onChange={setSlider} />
+            <Toggle label={t('kit.toggle')} checked={toggle} onChange={setToggle} />
             <Tabs
-              label="Tabs"
+              label={t('kit.tabs')}
               value={tab}
               onChange={setTab}
               tabs={[
-                { id: 'a', label: 'Tab A' },
-                { id: 'b', label: 'Tab B' },
+                { id: 'a', label: t('kit.tabA') },
+                { id: 'b', label: t('kit.tabB') },
               ]}
             />
-            <Progress value={slider} label="Progress" />
-            <Tooltip label="Tooltip text">
-              <span className="badge">Hover me</span>
+            <Progress value={slider} label={t('kit.progress')} />
+            <Tooltip label={t('kit.tooltip')}>
+              <span className="badge">{t('kit.hover')}</span>
             </Tooltip>
           </div>
         </Card>
-        <Card title="Overlays">
+        <Card title={t('kit.overlays')}>
           <div className="row">
-            <Button onClick={() => setDialog(true)}>Open dialog</Button>
-            <Button onClick={() => setToast(true)}>Show toast</Button>
+            <Button onClick={() => setDialog(true)}>{t('kit.openDialog')}</Button>
+            <Button onClick={() => setToast(true)}>{t('kit.showToast')}</Button>
           </div>
         </Card>
       </div>
       <Dialog
         open={dialog}
-        title="Dialog title"
+        title={t('kit.dialogTitle')}
         onClose={() => setDialog(false)}
         closeLabel={t('settings.close')}
       >
-        <p>Dialog body</p>
+        <p>{t('kit.dialogBody')}</p>
         <Button variant="primary" onClick={() => setDialog(false)}>
           {t('settings.close')}
         </Button>
       </Dialog>
       {toast && (
         <Toast
-          message="Toast message"
+          message={t('kit.toastMessage')}
           onDismiss={() => setToast(false)}
           dismissLabel={t('dismiss')}
         />

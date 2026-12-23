@@ -1,5 +1,6 @@
 :root {
-  --font-sans: Inter, 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans:
+    'Inter Variable', 'Vazirmatn Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --color-bg: #f4fbf8;
   --color-surface: #ffffff;
   --color-surface-2: #e8f7f1;

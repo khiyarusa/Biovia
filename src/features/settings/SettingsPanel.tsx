@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { useSettings, updateSettings } from '@/features/settings/useSettings';
 import { Button, Panel, Toggle } from '@/design/components';
@@ -8,8 +9,10 @@ const qualities: ('auto' | QualityTier)[] = ['auto', 'ultra', 'high', 'medium', 
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
   const { t, setLocale } = useI18n();
   const s = useSettings();
+  const [storageWarning, setStorageWarning] = useState(false);
   const set = (patch: Parameters<typeof updateSettings>[0]) => {
-    updateSettings(patch);
+    const ok = updateSettings(patch);
+    setStorageWarning(!ok);
     if (patch.language) setLocale(patch.language);
   };
   return (
@@ -71,6 +74,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
           ))}
         </select>
       </div>
+      {storageWarning && (
+        <p className="banner" role="alert">
+          {t('settings.storageWarning')}
+        </p>
+      )}
       <div className="row" style={{ marginBlockStart: '1rem' }}>
         <Button variant="primary" onClick={onClose}>
           {t('settings.close')}
