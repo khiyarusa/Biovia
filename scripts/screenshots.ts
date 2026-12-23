@@ -490,6 +490,38 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '34' || stage === '35') {
+    const base = 'http://127.0.0.1:4173';
+    for (const [lang, theme, name, query] of [
+      ['fa', 'light', 'search-fa.png', 'قلب'],
+      ['en', 'dark', 'search-en.png', 'heart'],
+    ] as const) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: lang, theme, quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/`, { waitUntil: 'networkidle' });
+      await p.getByTestId('open-search').click();
+      await p
+        .getByLabel(
+          lang === 'fa'
+            ? 'جست‌وجوی اندام، اندامک، گونه، واژه و مأموریت'
+            : 'Search parts, organelles, species, terms and missions',
+        )
+        .fill(query);
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Glossary', exact: true }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/glossary.png`, fullPage: true });
+      await ctx.close();
+    }
   } else if (stage === '32' || stage === '33') {
     const base = 'http://127.0.0.1:4173';
     {

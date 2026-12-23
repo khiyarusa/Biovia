@@ -929,5 +929,20 @@
   "creator.honesty.planned": "هنوز ساخته یا آزموده نشده.",
   "creator.licensesTitle": "درباره و پروانه‌ها",
   "creator.licensesIntro": "بسته‌های متن‌باز به‌کاررفته در ساخت یا اجرا:",
-  "creator.contentNote": "محتوای زیست‌شناسی در فایل‌های داده به OpenStax، UC Berkeley Understanding Evolution، NIH MedlinePlus و Nemours KidsHealth ارجاع می‌دهد؛ بازبینی انسانی علوم هنوز به‌عنوان مانع باز در PROGRESS.md ثبت است."
+  "creator.contentNote": "محتوای زیست‌شناسی در فایل‌های داده به OpenStax، UC Berkeley Understanding Evolution، NIH MedlinePlus و Nemours KidsHealth ارجاع می‌دهد؛ بازبینی انسانی علوم هنوز به‌عنوان مانع باز در PROGRESS.md ثبت است.",
+  "search.title": "جست‌وجو در بیوویا",
+  "search.open": "جست‌وجو",
+  "search.label": "جست‌وجوی اندام، اندامک، گونه، واژه و مأموریت",
+  "search.placeholder": "قلب، heart، DNA، میتوکندری… را بنویس",
+  "search.hint": "نام‌های فارسی و انگلیسی را با تطبیق تقریبی برای غلط‌های کوچک می‌گردد.",
+  "search.noResults": "چیزی پیدا نشد. واژهٔ کوتاه‌تر یا ساده‌تری را امتحان کن.",
+  "search.type.part": "بخش بدن",
+  "search.type.organelle": "اندامک",
+  "search.type.species": "گونه",
+  "search.type.term": "واژهٔ واژه‌نامه",
+  "search.type.mission": "مأموریت",
+  "library.glossary": "واژه‌نامه",
+  "glossary.title": "واژه‌نامه",
+  "glossary.hint": "واژه‌های دست‌نویس فارسی و انگلیسی با تعریف ساده، نمونه و منبع.",
+  "glossary.example": "نمونه"
 }

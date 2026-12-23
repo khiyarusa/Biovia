@@ -929,5 +929,20 @@
   "creator.honesty.planned": "Not yet built or not yet tested.",
   "creator.licensesTitle": "About and licences",
   "creator.licensesIntro": "Open-source packages used at build or runtime:",
-  "creator.contentNote": "Biology content cites OpenStax, UC Berkeley Understanding Evolution, NIH MedlinePlus and Nemours KidsHealth in the data files; a human science review is still listed as an open blocker in PROGRESS.md."
+  "creator.contentNote": "Biology content cites OpenStax, UC Berkeley Understanding Evolution, NIH MedlinePlus and Nemours KidsHealth in the data files; a human science review is still listed as an open blocker in PROGRESS.md.",
+  "search.title": "Search Biovia",
+  "search.open": "Search",
+  "search.label": "Search parts, organelles, species, terms and missions",
+  "search.placeholder": "Type قلب, heart, DNA, mitochondrion…",
+  "search.hint": "Searches both Persian and English names, with fuzzy matching for small typos.",
+  "search.noResults": "No matches yet. Try a shorter or simpler term.",
+  "search.type.part": "Body part",
+  "search.type.organelle": "Organelle",
+  "search.type.species": "Species",
+  "search.type.term": "Glossary term",
+  "search.type.mission": "Mission",
+  "library.glossary": "Glossary",
+  "glossary.title": "Glossary",
+  "glossary.hint": "Hand-authored terms in Persian and English with plain definitions, examples and sources.",
+  "glossary.example": "Example"
 }
