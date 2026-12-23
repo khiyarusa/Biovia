@@ -3,13 +3,21 @@ import { useI18n } from '@/lib/i18n';
 import { LoadingSkeleton } from '@/design/states/States';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { Button } from '@/design/components';
-import { CellExplorer } from '@/features/cell/CellExplorer';
-import { DnaLab } from '@/features/dna/DnaLab';
-import { GeneticsLab } from '@/features/genetics/GeneticsLab';
-import { PhysiologyLab } from '@/features/physio/PhysiologyLab';
-import { EcologyLab } from '@/features/ecology/EcologyLab';
 
 const Explore3D = lazy(() => import('@/scene/Explore3D'));
+const CellExplorer = lazy(() =>
+  import('@/features/cell/CellExplorer').then((m) => ({ default: m.CellExplorer })),
+);
+const DnaLab = lazy(() => import('@/features/dna/DnaLab').then((m) => ({ default: m.DnaLab })));
+const GeneticsLab = lazy(() =>
+  import('@/features/genetics/GeneticsLab').then((m) => ({ default: m.GeneticsLab })),
+);
+const PhysiologyLab = lazy(() =>
+  import('@/features/physio/PhysiologyLab').then((m) => ({ default: m.PhysiologyLab })),
+);
+const EcologyLab = lazy(() =>
+  import('@/features/ecology/EcologyLab').then((m) => ({ default: m.EcologyLab })),
+);
 
 type ExploreSection = 'body' | 'cell' | 'dna' | 'genetics' | 'physiology' | 'ecology';
 
@@ -22,6 +30,15 @@ function initialSection(): ExploreSection {
   if (window.location.hash.includes('/explore/ecology')) return 'ecology';
   return 'body';
 }
+
+const NAV: { id: ExploreSection; key: string }[] = [
+  { id: 'body', key: 'explore.sectionBody' },
+  { id: 'cell', key: 'explore.sectionCell' },
+  { id: 'dna', key: 'explore.sectionDna' },
+  { id: 'genetics', key: 'explore.sectionGenetics' },
+  { id: 'physiology', key: 'explore.sectionPhysiology' },
+  { id: 'ecology', key: 'explore.sectionEcology' },
+];
 
 export function ExplorePage() {
   const { t } = useI18n();
@@ -41,65 +58,42 @@ export function ExplorePage() {
           borderBlockEnd: '1px solid var(--color-border)',
         }}
       >
-        <Button
-          variant={section === 'body' ? 'primary' : 'default'}
-          aria-pressed={section === 'body'}
-          onClick={() => go('body')}
-        >
-          {t('explore.sectionBody')}
-        </Button>
-        <Button
-          variant={section === 'cell' ? 'primary' : 'default'}
-          aria-pressed={section === 'cell'}
-          onClick={() => go('cell')}
-        >
-          {t('explore.sectionCell')}
-        </Button>
-        <Button
-          variant={section === 'dna' ? 'primary' : 'default'}
-          aria-pressed={section === 'dna'}
-          onClick={() => go('dna')}
-        >
-          {t('explore.sectionDna')}
-        </Button>
+        {NAV.map((item) => (
+          <Button
+            key={item.id}
+            variant={section === item.id ? 'primary' : 'default'}
+            aria-pressed={section === item.id}
+            onClick={() => go(item.id)}
+          >
+            {t(item.key as Parameters<typeof t>[0])}
+          </Button>
+        ))}
       </nav>
-      {section === 'body' ? (
-        <ErrorBoundary
-          fallbackTitle={t('error.title')}
-          fallbackBody={t('error.body')}
-          retryLabel={t('error.retry')}
-        >
-          <Suspense
-            fallback={
-              <main id="main-content" tabIndex={-1} className="hero-canvas">
-                <LoadingSkeleton label={t('loading.scene')} />
-              </main>
-            }
+      <Suspense
+        fallback={
+          <main id="main-content" tabIndex={-1} className="hero-canvas">
+            <LoadingSkeleton label={t('loading.scene')} />
+          </main>
+        }
+      >
+        {section === 'body' ? (
+          <ErrorBoundary
+            fallbackTitle={t('error.title')}
+            fallbackBody={t('error.body')}
+            retryLabel={t('error.retry')}
           >
             <Explore3D />
-          </Suspense>
-        </ErrorBoundary>
-      ) : section === 'cell' ? (
-        <main id="main-content" tabIndex={-1}>
-          <CellExplorer />
-        </main>
-      ) : section === 'dna' ? (
-        <main id="main-content" tabIndex={-1}>
-          <DnaLab />
-        </main>
-      ) : section === 'genetics' ? (
-        <main id="main-content" tabIndex={-1}>
-          <GeneticsLab />
-        </main>
-      ) : section === 'physiology' ? (
-        <main id="main-content" tabIndex={-1}>
-          <PhysiologyLab />
-        </main>
-      ) : (
-        <main id="main-content" tabIndex={-1}>
-          <EcologyLab />
-        </main>
-      )}
+          </ErrorBoundary>
+        ) : (
+          <main id="main-content" tabIndex={-1}>
+            {section === 'cell' && <CellExplorer />}
+            {section === 'dna' && <DnaLab />}
+            {section === 'genetics' && <GeneticsLab />}
+            {section === 'physiology' && <PhysiologyLab />}
+            {section === 'ecology' && <EcologyLab />}
+          </main>
+        )}
+      </Suspense>
     </div>
   );
 }
