@@ -128,6 +128,9 @@ export function NeuronLab() {
           <span className="badge">
             {t('neuron.vesicles')}: {syn.vesiclesReleased}
           </span>
+          <span className="badge">
+            {t('neuron.state')}: {syn.blocked ? t('neuron.blocked') : t('neuron.firing')}
+          </span>
         </div>
         <p style={{ fontSize: 'var(--text-small)', color: 'var(--color-muted)' }}>
           {t('neuron.drugNote')}
