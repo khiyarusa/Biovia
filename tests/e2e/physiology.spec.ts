@@ -68,3 +68,20 @@ test('reflex arc, eye focus, ear pitch and taste myth are interactive', async ({
   await expect(page.getByTestId('ear-result')).toContainText('High');
   await expect(page.getByTestId('taste-fact')).toContainText('all basic tastes');
 });
+
+test('digestion enzyme, breathing and immune matching work', async ({ page }) => {
+  await openPhys(page);
+  await page.getByRole('tab', { name: 'Digestion, breathing & immune' }).click();
+  const digestion = page.getByTestId('digestion-result');
+  await expect(digestion).toContainText('100%');
+  await page.getByRole('button', { name: 'Amylase (mouth/saliva)' }).click();
+  await expect(digestion).toContainText('0%');
+  await page.getByRole('tab', { name: 'Breathing', exact: true }).click();
+  await page.getByRole('slider', { name: 'Breathing rate' }).fill('30');
+  await expect(page.getByTestId('breathing-result')).toContainText('15 L/min');
+  await page.getByRole('tab', { name: 'Immune', exact: true }).click();
+  await page.getByRole('button', { name: 'triangle', exact: true }).click();
+  await page.getByRole('button', { name: 'Choose matching antibody: triangle' }).click();
+  await expect(page.getByTestId('antibody-result')).toContainText('Match');
+  await expect(page.getByText('How vaccines train immunity')).toBeVisible();
+});

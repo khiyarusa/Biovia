@@ -419,6 +419,28 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '18') {
+    const base = 'http://127.0.0.1:4173';
+    for (const [lang, theme, name] of [
+      ['en', 'light', 'digestion-lab-en.png'],
+      ['fa', 'dark', 'immune-lab-fa.png'],
+    ] as const) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: lang, theme, quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/explore/physiology`, {
+        waitUntil: 'networkidle',
+      });
+      await p
+        .getByRole('tab', {
+          name: lang === 'fa' ? 'گوارش، تنفس و ایمنی' : 'Digestion, breathing & immune',
+        })
+        .click();
+      if (lang === 'fa') await p.getByRole('tab', { name: 'ایمنی', exact: true }).click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light
