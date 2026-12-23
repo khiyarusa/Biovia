@@ -56,6 +56,21 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         onChange={(v) => set({ reduceMotion: v })}
       />
       <Toggle
+        label={t('settings.highContrast')}
+        checked={s.highContrast}
+        onChange={(v) => set({ highContrast: v })}
+      />
+      <Toggle
+        label={t('settings.largeText')}
+        checked={s.largeText}
+        onChange={(v) => set({ largeText: v })}
+      />
+      <Toggle
+        label={t('settings.colorblindSafe')}
+        checked={s.colorblindSafe}
+        onChange={(v) => set({ colorblindSafe: v })}
+      />
+      <Toggle
         label={t('settings.persianNumerals')}
         checked={s.persianNumerals}
         onChange={(v) => set({ persianNumerals: v })}

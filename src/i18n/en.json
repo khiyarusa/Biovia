@@ -948,5 +948,8 @@
   "perf.diagnostics": "Performance",
   "perf.tris": "Triangles",
   "perf.draws": "Draw calls",
-  "perf.tier": "Tier"
+  "perf.tier": "Tier",
+  "settings.highContrast": "High contrast",
+  "settings.largeText": "Larger text",
+  "settings.colorblindSafe": "Colorblind-safe palette"
 }

@@ -54,3 +54,15 @@ describe('performance budgets', () => {
     expect(pickInitialTier({ deviceMemory: 8, hardwareConcurrency: 4 })).toBe('medium');
   });
 });
+
+describe('display option styles', () => {
+  it('defines CSS hooks for high contrast, larger text and colorblind palettes', () => {
+    const tokens = readFileSync('src/design/tokens.css', 'utf8');
+    const css = readFileSync('src/styles.css', 'utf8');
+    expect(tokens).toContain("[data-high-contrast='true']");
+    expect(tokens).toContain("[data-large-text='true']");
+    expect(tokens).toContain("[data-colorblind-safe='true']");
+    expect(tokens).toContain('font-size: 112.5%');
+    expect(css).toContain("[data-colorblind-safe='true'] .progress-fill");
+  });
+});

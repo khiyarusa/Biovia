@@ -58,6 +58,10 @@ export function App() {
     root.dataset.theme = settings.theme;
     root.dataset.density = settings.density;
     root.dataset.reduceMotion = String(settings.reduceMotion);
+    root.dataset.highContrast = String(settings.highContrast);
+    root.dataset.largeText = String(settings.largeText);
+    root.dataset.colorblindSafe = String(settings.colorblindSafe);
+    root.dataset.persianNumerals = String(settings.persianNumerals);
     root.lang = settings.language;
     root.dir = settings.language === 'fa' ? 'rtl' : 'ltr';
   }, [settings]);

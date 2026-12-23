@@ -74,3 +74,52 @@
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+
+[data-high-contrast='true'] {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f5f9;
+  --color-text: #000000;
+  --color-muted: #1f2937;
+  --color-border: #000000;
+  --color-primary: #003d33;
+  --color-primary-text: #ffffff;
+  --color-accent: #004d40;
+  --color-focus: #0000ff;
+  --color-danger: #8b0000;
+}
+
+[data-theme='dark'][data-high-contrast='true'] {
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-2: #111111;
+  --color-text: #ffffff;
+  --color-muted: #e5e5e5;
+  --color-border: #ffffff;
+  --color-primary: #7ef2d0;
+  --color-primary-text: #000000;
+  --color-accent: #a6ffea;
+  --color-focus: #ffff00;
+  --color-danger: #ff9a9a;
+}
+
+[data-large-text='true'] {
+  font-size: 112.5%;
+  --text-body: 1.125rem;
+  --text-small: 1rem;
+}
+
+[data-colorblind-safe='true'] {
+  --color-primary: #0072b2;
+  --color-primary-text: #ffffff;
+  --color-accent: #009e73;
+  --color-danger: #d55e00;
+  --color-focus: #e69f00;
+}
+
+[data-high-contrast='true'] .panel,
+[data-high-contrast='true'] .state-card,
+[data-high-contrast='true'] .badge,
+[data-high-contrast='true'] .choice-card {
+  border-width: 2px;
+}

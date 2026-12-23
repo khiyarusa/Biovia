@@ -54,3 +54,32 @@ test('keyboard-only path reaches home choices and library settings', async ({ pa
   await page.keyboard.press('Enter');
   await expect(page.getByRole('region', { name: 'Settings' })).toBeVisible();
 });
+
+test('display options apply high contrast, large text and colorblind palette and persist', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'biovia:onboarding',
+      JSON.stringify({ version: 1, step: 0, completed: true }),
+    );
+  });
+  await page.goto('/#/library');
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Settings' });
+  await panel.getByRole('switch', { name: 'High contrast' }).click();
+  await panel.getByRole('switch', { name: 'Larger text' }).click();
+  await panel.getByRole('switch', { name: 'Colorblind-safe palette' }).click();
+  const root = page.locator('html');
+  await expect(root).toHaveAttribute('data-high-contrast', 'true');
+  await expect(root).toHaveAttribute('data-large-text', 'true');
+  await expect(root).toHaveAttribute('data-colorblind-safe', 'true');
+  await page.reload();
+  await expect(root).toHaveAttribute('data-high-contrast', 'true');
+  await expect(root).toHaveAttribute('data-large-text', 'true');
+  await expect(root).toHaveAttribute('data-colorblind-safe', 'true');
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(bg).toBe('rgb(255, 255, 255)');
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.filter((v) => v.impact === 'critical')).toEqual([]);
+});

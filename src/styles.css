@@ -420,3 +420,22 @@ summary:focus-visible,
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
+
+input,
+select {
+  max-inline-size: 100%;
+}
+
+[data-colorblind-safe='true'] .progress-fill {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-primary),
+    var(--color-primary) 6px,
+    var(--color-accent) 6px,
+    var(--color-accent) 12px
+  );
+}
+
+[data-colorblind-safe='true'] .badge {
+  border-inline-start: 3px solid currentColor;
+}

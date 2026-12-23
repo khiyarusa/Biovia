@@ -948,5 +948,8 @@
   "perf.diagnostics": "کارایی",
   "perf.tris": "مثلث‌ها",
   "perf.draws": "فراخوانی رسم",
-  "perf.tier": "سطح"
+  "perf.tier": "سطح",
+  "settings.highContrast": "کنتراست بالا",
+  "settings.largeText": "متن بزرگ‌تر",
+  "settings.colorblindSafe": "پالت مناسب کوررنگی"
 }
