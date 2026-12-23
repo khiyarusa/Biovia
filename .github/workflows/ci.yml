@@ -50,6 +50,27 @@ jobs:
           name: playwright-report
           path: test-results
 
+  v2-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run evidence:v2
+        env:
+          STAGE: 40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-evidence-stage-40
+          path: |
+            docs/screenshots/stage-40
+            docs/perf/stage-40.json
+
   cross-platform:
     strategy:
       fail-fast: false

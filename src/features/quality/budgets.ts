@@ -25,6 +25,69 @@ export const PERF_BUDGETS: Record<'home' | 'explore3d' | 'labs', PerfBudget> = {
   labs: { initialJsKb: 145, lazyChunkKb: 1500, maxTriangles: 0, maxDrawCalls: 0, targetFps: 30 },
 };
 
+/**
+ * v2 per-tier budgets (docs/budgets-v2.md). These become CI gates in Stage 63.
+ * Frame ms is the target frame-time ceiling; startup is DOMContentLoaded on the
+ * named weak profile. Texture budget is procedural map memory per scene.
+ */
+export interface TierBudget {
+  frameMs: number;
+  targetFps: number;
+  drawCalls: number;
+  triangles: number;
+  textureMb: number;
+  heapMb: number;
+  startupMs: number;
+}
+
+export const V2_TIER_BUDGETS: Record<QualityTier, TierBudget> = {
+  potato: {
+    frameMs: 33.3,
+    targetFps: 30,
+    drawCalls: 70,
+    triangles: 70000,
+    textureMb: 8,
+    heapMb: 96,
+    startupMs: 2500,
+  },
+  low: {
+    frameMs: 22.2,
+    targetFps: 45,
+    drawCalls: 100,
+    triangles: 120000,
+    textureMb: 16,
+    heapMb: 128,
+    startupMs: 2200,
+  },
+  medium: {
+    frameMs: 16.7,
+    targetFps: 60,
+    drawCalls: 140,
+    triangles: 200000,
+    textureMb: 32,
+    heapMb: 160,
+    startupMs: 1800,
+  },
+  high: {
+    frameMs: 16.7,
+    targetFps: 60,
+    drawCalls: 180,
+    triangles: 300000,
+    textureMb: 64,
+    heapMb: 200,
+    startupMs: 1500,
+  },
+  ultra: {
+    frameMs: 16.7,
+    targetFps: 60,
+    drawCalls: 220,
+    triangles: 400000,
+    textureMb: 96,
+    heapMb: 256,
+    startupMs: 1500,
+  },
+};
+
 export function budgetFor(tier: QualityTier): PerfBudget {
   const preset = QUALITY_PRESETS[tier];
   return {

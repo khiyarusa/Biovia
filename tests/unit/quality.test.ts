@@ -6,7 +6,9 @@ import {
   nextLowerTier,
   pickInitialTier,
   postFlagsFor,
+  type QualityTier,
 } from '@/features/quality/quality';
+import { V2_TIER_BUDGETS } from '@/features/quality/budgets';
 
 describe('adaptive quality tiers', () => {
   it('defines all five tiers with capped pixel ratios', () => {
@@ -36,5 +38,20 @@ describe('adaptive quality tiers', () => {
     expect(slow).toEqual({ tier: 'medium', goodWindows: 0 });
     expect(evaluateGovernor('medium', 10, 28).tier).toBe('medium');
     expect(evaluateGovernor('medium', 10, 29)).toEqual({ tier: 'high', goodWindows: 0 });
+  });
+  it('v2 tier budgets exist for every tier and tighten on weak tiers', () => {
+    const order: QualityTier[] = ['potato', 'low', 'medium', 'high', 'ultra'];
+    for (const tier of order) {
+      expect(V2_TIER_BUDGETS[tier].frameMs).toBeCloseTo(1000 / QUALITY_PRESETS[tier].targetFps, 0);
+      expect(V2_TIER_BUDGETS[tier].startupMs).toBeGreaterThan(0);
+    }
+    for (let i = 1; i < order.length; i++) {
+      const prev = V2_TIER_BUDGETS[order[i - 1]!];
+      const cur = V2_TIER_BUDGETS[order[i]!];
+      expect(cur.triangles).toBeGreaterThanOrEqual(prev.triangles);
+      expect(cur.drawCalls).toBeGreaterThanOrEqual(prev.drawCalls);
+      expect(cur.textureMb).toBeGreaterThanOrEqual(prev.textureMb);
+      expect(cur.heapMb).toBeGreaterThanOrEqual(prev.heapMb);
+    }
   });
 });

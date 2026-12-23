@@ -137,6 +137,8 @@ Everyone must be able to enjoy it, including weak systems:
 Each stage has its own contract file `docs/stages/stage-NN.md`. Do stages
 strictly in order; do not leapfrog to prettier work.
 
+Per-tier budgets (Stage 40): `docs/budgets-v2.md` and `src/features/quality/budgets.ts`.
+
 ## 6. Rules that never move
 
 1. A stage is done ONLY with: pushed commit(s) on `main` + CI green on

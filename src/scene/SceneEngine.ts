@@ -100,6 +100,7 @@ export class SceneEngine {
         return;
       }
       this.renderer = renderer;
+      this.renderer.info.autoReset = false;
       this.scene.background = new THREE.Color(0x0a1a17);
       this.scene.fog = new THREE.Fog(0x0a1a17, 7, 14);
 
@@ -425,6 +426,7 @@ export class SceneEngine {
       this.post &&
       (flags.bloom || flags.fxaa || flags.vignette) &&
       !this.renderer.constructor.name.includes('WebGPU');
+    this.renderer.info.reset();
     if (usePost && this.post) this.post.composer.render();
     else this.renderer.render(this.scene, this.camera);
   }

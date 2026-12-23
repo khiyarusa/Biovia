@@ -1,0 +1,365 @@
+import { chromium, type BrowserContext } from '@playwright/test';
+import { spawn, type ChildProcess } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { join } from 'node:path';
+
+const stage = process.env.STAGE ?? '40';
+const outDir = `docs/screenshots/stage-${stage}`;
+const perfDir = 'docs/perf';
+mkdirSync(outDir, { recursive: true });
+mkdirSync(perfDir, { recursive: true });
+
+const BASE = 'http://127.0.0.1:4173';
+const DEV = 'http://127.0.0.1:5174';
+const onboarding = { version: 1, step: 0, completed: true };
+
+async function seed(context: BrowserContext, settings: Record<string, unknown>) {
+  await context.addInitScript(
+    ([s, o]) => {
+      localStorage.setItem('biovia:settings', JSON.stringify({ version: 1, data: s }));
+      localStorage.setItem('biovia:onboarding', JSON.stringify(o));
+    },
+    [settings, onboarding],
+  );
+}
+
+const servers: ChildProcess[] = [];
+function startServer(args: string[]): ChildProcess {
+  const child = spawn('npm', args, { stdio: 'ignore' });
+  servers.push(child);
+  return child;
+}
+
+function bundleMetrics() {
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((name) => {
+      const p = join(dir, name);
+      return statSync(p).isDirectory() ? walk(p) : [p];
+    });
+  if (!existsSync('dist/assets')) return { entryJsKb: 0, lazyJsKb: 0, cssKb: 0 };
+  const assets = walk('dist/assets');
+  const js = assets.filter((f) => f.endsWith('.js'));
+  const html = readFileSync('dist/index.html', 'utf8');
+  const refs = [...html.matchAll(/(?:src|href)="\/assets\/([^"]+\.js)"/g)].map(
+    (m) => `dist/assets/${m[1]}`,
+  );
+  const entry = js.filter((f) => refs.includes(f));
+  const lazy = js.filter((f) => !entry.includes(f));
+  const gz = (files: string[]) => files.reduce((s, f) => s + gzipSync(readFileSync(f)).length, 0);
+  const css = assets.filter((f) => f.endsWith('.css'));
+  return {
+    entryJsKb: Number((gz(entry) / 1024).toFixed(1)),
+    lazyJsKb: Number((gz(lazy) / 1024).toFixed(1)),
+    cssKb: Number((gz(css) / 1024).toFixed(1)),
+  };
+}
+
+startServer(['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173']);
+startServer(['run', 'dev', '--', '--host', '127.0.0.1', '--port', '5174']);
+await new Promise((r) => setTimeout(r, 2200));
+
+const browser = await chromium.launch({
+  args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
+});
+
+interface ShotSpec {
+  name: string;
+  url: string;
+  lang?: 'en' | 'fa';
+  theme?: 'light' | 'dark';
+  quality?: string;
+  viewport?: { width: number; height: number };
+  reduceMotion?: boolean;
+  postEffects?: boolean;
+  act?: (page: import('@playwright/test').Page) => Promise<void>;
+}
+
+async function shoot(spec: ShotSpec) {
+  const ctx = await browser.newContext({
+    viewport: spec.viewport ?? { width: 1280, height: 900 },
+  });
+  if (!spec.url.startsWith(DEV)) {
+    await seed(ctx, {
+      language: spec.lang ?? 'en',
+      theme: spec.theme ?? 'dark',
+      quality: spec.quality ?? 'high',
+      reduceMotion: spec.reduceMotion ?? false,
+      ...(spec.postEffects === false ? { postEffects: false } : {}),
+    });
+  }
+  const page = await ctx.newPage();
+  try {
+    await page.goto(spec.url, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(spec.url.includes('/explore') ? 1500 : 400);
+    if (spec.act) await spec.act(page);
+    await page.screenshot({ path: `${outDir}/${spec.name}.png`, fullPage: true });
+  } catch (err) {
+    console.error(`shot failed: ${spec.name}`, err instanceof Error ? err.message : err);
+    await page.screenshot({ path: `${outDir}/${spec.name}.png`, fullPage: true }).catch(() => {});
+  } finally {
+    await ctx.close();
+  }
+}
+
+function exploreUrl(section: string, lang: 'en' | 'fa' = 'en') {
+  const q = lang === 'fa' ? '?lang=fa' : '';
+  const hash = section === 'body' ? '#/explore' : `#/explore/${section}`;
+  return `${BASE}/${q}${hash}`;
+}
+function homeUrl(lang: 'en' | 'fa' = 'en') {
+  return `${BASE}/${lang === 'fa' ? '?lang=fa' : ''}#/`;
+}
+
+async function measureScene(quality: string) {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await seed(ctx, { language: 'en', theme: 'dark', quality });
+  const page = await ctx.newPage();
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  const start = Date.now();
+  await page.goto(`${BASE}/#/explore`, { waitUntil: 'load' });
+  const dcl = await page.evaluate(() => {
+    const nav = performance.getEntriesByType('navigation')[0] as
+      PerformanceNavigationTiming | undefined;
+    return nav ? Math.round(nav.domContentLoadedEventEnd) : null;
+  });
+  const wallMs = Date.now() - start;
+  await page.waitForTimeout(3200);
+  const fps = (await page.evaluate(`new Promise((resolve) => {
+    let frames = 0;
+    const start = performance.now();
+    function tick() {
+      frames++;
+      if (performance.now() - start >= 1200) {
+        const ms = performance.now() - start;
+        resolve(Number(((frames / ms) * 1000).toFixed(1)));
+      } else requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })`)) as number;
+  const diagnostics =
+    (await page
+      .getByTestId('perf-diagnostics')
+      .textContent()
+      .catch(() => '')) ?? '';
+  const heapMb = await page.evaluate(() => {
+    const perf = performance as Performance & { memory?: { usedJSHeapSize: number } };
+    return perf.memory ? Number((perf.memory.usedJSHeapSize / (1024 * 1024)).toFixed(1)) : null;
+  });
+  await ctx.close();
+  return { quality, cpuThrottle: 4, dclMs: dcl, wallMs, fps, heapMb, diagnostics };
+}
+
+try {
+  const common: ShotSpec[] = [
+    { name: 'home-en-dark', url: homeUrl('en'), lang: 'en', theme: 'dark' },
+    { name: 'home-fa-light', url: homeUrl('fa'), lang: 'fa', theme: 'light' },
+    {
+      name: 'body-high-en',
+      url: exploreUrl('body', 'en'),
+      lang: 'en',
+      theme: 'dark',
+      quality: 'high',
+    },
+    {
+      name: 'body-potato-fa',
+      url: exploreUrl('body', 'fa'),
+      lang: 'fa',
+      theme: 'dark',
+      quality: 'potato',
+    },
+  ];
+
+  const stageExtras: Record<string, ShotSpec[]> = {
+    '40': [
+      { name: 'cell-en', url: exploreUrl('cell', 'en'), lang: 'en', theme: 'light' },
+      { name: 'cell-fa', url: exploreUrl('cell', 'fa'), lang: 'fa', theme: 'light' },
+      { name: 'dna-en', url: exploreUrl('dna', 'en'), lang: 'en', theme: 'light' },
+      { name: 'dna-fa', url: exploreUrl('dna', 'fa'), lang: 'fa', theme: 'dark' },
+      { name: 'genetics-en', url: exploreUrl('genetics', 'en'), lang: 'en', theme: 'light' },
+      { name: 'physiology-en', url: exploreUrl('physiology', 'en'), lang: 'en', theme: 'light' },
+      { name: 'ecology-en', url: exploreUrl('ecology', 'en'), lang: 'en', theme: 'light' },
+      { name: 'evolution-en', url: exploreUrl('evolution', 'en'), lang: 'en', theme: 'dark' },
+      { name: 'micro-en', url: exploreUrl('micro', 'en'), lang: 'en', theme: 'light' },
+      { name: 'plants-en', url: exploreUrl('plants', 'en'), lang: 'en', theme: 'light' },
+      { name: 'missions-en', url: `${BASE}/#/missions`, lang: 'en', theme: 'light' },
+      { name: 'library-en', url: `${BASE}/#/library`, lang: 'en', theme: 'light' },
+    ],
+    '41': [
+      { name: 'kit-en-light', url: `${DEV}/__kit`, lang: 'en', theme: 'light' },
+      { name: 'kit-fa-dark', url: `${DEV}/__kit?lang=fa`, lang: 'fa', theme: 'dark' },
+      {
+        name: 'body-mobile-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'light',
+        viewport: { width: 390, height: 844 },
+      },
+    ],
+    '42': [
+      {
+        name: 'home-mobile-fa',
+        url: homeUrl('fa'),
+        lang: 'fa',
+        theme: 'light',
+        viewport: { width: 390, height: 844 },
+      },
+      {
+        name: 'body-mobile-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'medium',
+        viewport: { width: 390, height: 844 },
+      },
+      {
+        name: 'body-desktop-light',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'light',
+      },
+    ],
+    '43': [
+      { name: 'loading-en', url: exploreUrl('body', 'en'), lang: 'en', theme: 'dark' },
+      {
+        name: 'reduced-motion-fa',
+        url: homeUrl('fa'),
+        lang: 'fa',
+        theme: 'light',
+        reduceMotion: true,
+      },
+    ],
+    '45': [
+      {
+        name: 'body-ultra-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'ultra',
+      },
+      {
+        name: 'body-low-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'light',
+        quality: 'low',
+      },
+    ],
+    '46': [
+      { name: 'body-high-light-en', url: exploreUrl('body', 'en'), lang: 'en', theme: 'light' },
+      {
+        name: 'body-medium-fa',
+        url: exploreUrl('body', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        quality: 'medium',
+      },
+    ],
+    '47': [
+      {
+        name: 'body-post-off-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        postEffects: false,
+      },
+      {
+        name: 'body-medium-fa',
+        url: exploreUrl('body', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        quality: 'medium',
+      },
+    ],
+    '49': [
+      {
+        name: 'body-ultra-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'ultra',
+      },
+    ],
+    '50': [
+      {
+        name: 'organ-heart-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        act: async (p) => p.getByRole('button', { name: 'Heart', exact: true }).first().click(),
+      },
+      {
+        name: 'organ-lungs-fa',
+        url: exploreUrl('body', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: 'شش‌ها', exact: true })
+            .first()
+            .click()
+            .catch(() => {}),
+      },
+    ],
+    '51': [
+      { name: 'tissue-en', url: exploreUrl('tissue', 'en'), lang: 'en', theme: 'light' },
+      { name: 'tissue-fa', url: exploreUrl('tissue', 'fa'), lang: 'fa', theme: 'dark' },
+    ],
+    '52': [
+      {
+        name: 'cell-high-en',
+        url: exploreUrl('cell', 'en'),
+        lang: 'en',
+        theme: 'light',
+        quality: 'high',
+      },
+      {
+        name: 'cell-potato-fa',
+        url: exploreUrl('cell', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        quality: 'potato',
+      },
+    ],
+    '53': [
+      { name: 'organelle-en', url: exploreUrl('organelle', 'en'), lang: 'en', theme: 'light' },
+      { name: 'organelle-fa', url: exploreUrl('organelle', 'fa'), lang: 'fa', theme: 'dark' },
+    ],
+    '54': [
+      { name: 'dna-high-en', url: exploreUrl('dna', 'en'), lang: 'en', theme: 'light' },
+      { name: 'dna-high-fa', url: exploreUrl('dna', 'fa'), lang: 'fa', theme: 'dark' },
+    ],
+    '55': [
+      { name: 'micro-en', url: exploreUrl('micro', 'en'), lang: 'en', theme: 'light' },
+      { name: 'plants-fa', url: exploreUrl('plants', 'fa'), lang: 'fa', theme: 'dark' },
+      { name: 'ecology-en', url: exploreUrl('ecology', 'en'), lang: 'en', theme: 'light' },
+      { name: 'evolution-en', url: exploreUrl('evolution', 'en'), lang: 'en', theme: 'dark' },
+    ],
+    '56': [
+      { name: 'physiology-en', url: exploreUrl('physiology', 'en'), lang: 'en', theme: 'light' },
+      { name: 'physiology-fa', url: exploreUrl('physiology', 'fa'), lang: 'fa', theme: 'dark' },
+    ],
+  };
+  const defaultExtras: ShotSpec[] = [
+    { name: 'cell-en', url: exploreUrl('cell', 'en'), lang: 'en', theme: 'light' },
+    { name: 'dna-fa', url: exploreUrl('dna', 'fa'), lang: 'fa', theme: 'dark' },
+  ];
+  const shots = [...common, ...(stageExtras[stage] ?? defaultExtras)];
+  for (const shot of shots) await shoot(shot);
+
+  const perf = {
+    stage,
+    date: new Date().toISOString(),
+    profile: 'Chromium headless SwiftShader WebGL + 4x CPU throttle (container lower bound)',
+    bundle: bundleMetrics(),
+    scenes: [await measureScene('high'), await measureScene('potato')],
+  };
+  writeFileSync(`${perfDir}/stage-${stage}.json`, JSON.stringify(perf, null, 2) + '\n');
+  console.log(
+    `v2 harness: ${shots.length} screenshots -> ${outDir}; perf -> ${perfDir}/stage-${stage}.json`,
+  );
+} finally {
+  await browser.close();
+  for (const s of servers) s.kill();
+}

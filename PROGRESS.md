@@ -309,6 +309,7 @@ For whoever picks this up next, human or agent.
 | 37 | Performance & A11y Part B | done | `docs/stage-reports/stage-37.md`, `docs/screenshots/stage-37/`, 185 unit + 3 a11y + 1 perf E2E pass, CI green on stage commit |
 | 38 | Release 1.0 Packaging & Docs Part A | done (desktop bundle blocker recorded) | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/`, 187 unit + 2 help E2E pass, CI green on stage commit |
 | 39 | Release 1.0 Launch QA Part B | done (desktop installers unsigned/unavailable, recorded) | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, GitHub Release v1.0.0 assets+checksums, CI green on stage commit |
+| 40 | v2 truth audit, baseline, budgets & harness | done | `docs/stage-reports/stage-40.md`, `docs/v2-audit-v1.md`, `docs/budgets-v2.md`, `docs/screenshots/stage-40/`, `docs/perf/stage-40.json`, 188 unit pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -397,6 +398,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 37 | `docs/stage-reports/stage-37.md`, `docs/screenshots/stage-37/` | Initial JS 111.0 KB gzip; Explore3D 136.5 KB gzip; CSS 3.1 KB gzip | High contrast, larger text, colorblind palette persisted; bug-bash states/focus; 185 unit + 3 a11y E2E + 1 perf E2E pass |
 | 2026-12-23 | 38 | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/` | v1.0.0; initial JS 111.3 KB gzip | Version 1.0.0 single-source, Tauri NSIS/MSI/DMG/AppImage/deb config+icons+metadata, in-app Help/FAQ/troubleshooting/release notes, repo docs+CHANGELOG; 187 unit + 2 help E2E pass; desktop installers blocked (no Rust toolchain) |
 | 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0 (tag commit 8b648f8, CI run 51462441094); desktop installers not built/signed (blocker recorded honestly) |
+| 2026-12-24 | 40 | `docs/stage-reports/stage-40.md`, `docs/v2-audit-v1.md`, `docs/budgets-v2.md`, `docs/screenshots/stage-40/`, `docs/perf/stage-40.json` | SwiftShader + 4x CPU: high 1.8 fps / potato 3.3 fps; entry JS 111.3 KB gzip | Audit, per-tier budget table, generic v2 harness + CI artifact job; 188 unit tests pass |
 
 ## Decision summary
 

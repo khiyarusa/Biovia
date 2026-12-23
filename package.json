@@ -19,6 +19,7 @@
     "e2e": "playwright test",
     "visual": "playwright test tests/visual",
     "screenshots": "tsx scripts/screenshots.ts",
+    "evidence:v2": "tsx scripts/v2-capture.ts",
     "check:tauri": "node scripts/check-tauri.mjs",
     "check:bundle": "node scripts/check-bundle.mjs"
   },
