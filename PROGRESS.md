@@ -108,7 +108,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 36 — Performance, Accessibility & Polish for Weak Systems (Part A — core build) — `docs/stages/stage-36.md`
 - [x] Stage 37 — Performance, Accessibility & Polish for Weak Systems (Part B — complete, harden & prove) — `docs/stages/stage-37.md`
 - [x] Stage 38 — Release 1.0: Packaging, Installers, Docs & Launch QA (Part A — core build) — `docs/stages/stage-38.md`
-- [ ] Stage 39 — Release 1.0: Packaging, Installers, Docs & Launch QA (Part B — complete, harden & prove) — `docs/stages/stage-39.md`
+- [x] Stage 39 — Release 1.0: Packaging, Installers, Docs & Launch QA (Part B — complete, harden & prove) — `docs/stages/stage-39.md`
 
 ## 3. Stages 00–04: foundations
 
@@ -234,6 +234,7 @@ Why things are the way they are, so they are not re-argued weekly.
 - 2026-12-23 (Stage 36): Perf budgets are explicit per mode and enforced by bundle check + Playwright scene diagnostics; 4-core iGPU devices start at medium; high-contrast/large-text/colorblind options deferred to Stage 37.
 - 2026-12-23 (Stage 37): Display options are local settings with CSS token overrides; colorblind mode adds patterned progress bars and badge borders as second cues; bug-bash left real-device FPS as the remaining honest gap.
 - 2026-12-23 (Stage 38): Version 1.0.0 is single-source across package/Cargo/Tauri; desktop bundle targets and icons are configured and CI-checked, but no installer was built or signed in this container (no Rust toolchain/certs) and no fake installer screenshot was produced.
+- 2026-12-23 (Stage 39): v1.0.0 GitHub Release ships the web bundle zip and SHA256SUMS only; desktop installers remain unbuilt/unsigned and are clearly labelled in release notes and QA matrix, not hidden.
 
 - Home has three choices — Explore, Missions, Library — to prevent clutter creep
   - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
@@ -307,6 +308,7 @@ For whoever picks this up next, human or agent.
 | 36 | Performance & A11y Part A | done | `docs/stage-reports/stage-36.md`, `docs/screenshots/stage-36/`, 184 unit + 3 perf/a11y E2E pass, CI green on stage commit |
 | 37 | Performance & A11y Part B | done | `docs/stage-reports/stage-37.md`, `docs/screenshots/stage-37/`, 185 unit + 3 a11y + 1 perf E2E pass, CI green on stage commit |
 | 38 | Release 1.0 Packaging & Docs Part A | done (desktop bundle blocker recorded) | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/`, 187 unit + 2 help E2E pass, CI green on stage commit |
+| 39 | Release 1.0 Launch QA Part B | done (desktop installers unsigned/unavailable, recorded) | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, GitHub Release v1.0.0 assets+checksums, CI green on stage commit |
 
 ## Evidence log
 
@@ -354,6 +356,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 36 | `docs/stage-reports/stage-36.md`, `docs/screenshots/stage-36/` | Initial JS 110.8 KB gzip; Explore3D 136.5 KB gzip; diagnostics within budget | Per-mode budgets in CI, 4-core medium tuning, 3D stats diagnostics, focus outline, axe 10 routes + keyboard E2E; 184 unit + 3 perf/a11y E2E pass |
 | 2026-12-23 | 37 | `docs/stage-reports/stage-37.md`, `docs/screenshots/stage-37/` | Initial JS 111.0 KB gzip; Explore3D 136.5 KB gzip; CSS 3.1 KB gzip | High contrast, larger text, colorblind palette persisted; bug-bash states/focus; 185 unit + 3 a11y E2E + 1 perf E2E pass |
 | 2026-12-23 | 38 | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/` | v1.0.0; initial JS 111.3 KB gzip | Version 1.0.0 single-source, Tauri NSIS/MSI/DMG/AppImage/deb config+icons+metadata, in-app Help/FAQ/troubleshooting/release notes, repo docs+CHANGELOG; 187 unit + 2 help E2E pass; desktop installers blocked (no Rust toolchain) |
+| 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0; desktop installers not built/signed (blocker recorded honestly) |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -393,6 +396,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 36 | `docs/stage-reports/stage-36.md`, `docs/screenshots/stage-36/` | Initial JS 110.8 KB gzip; Explore3D 136.5 KB gzip; diagnostics within budget | Per-mode budgets in CI, 4-core medium tuning, 3D stats diagnostics, focus outline, axe 10 routes + keyboard E2E; 184 unit + 3 perf/a11y E2E pass |
 | 2026-12-23 | 37 | `docs/stage-reports/stage-37.md`, `docs/screenshots/stage-37/` | Initial JS 111.0 KB gzip; Explore3D 136.5 KB gzip; CSS 3.1 KB gzip | High contrast, larger text, colorblind palette persisted; bug-bash states/focus; 185 unit + 3 a11y E2E + 1 perf E2E pass |
 | 2026-12-23 | 38 | `docs/stage-reports/stage-38.md`, `docs/screenshots/stage-38/` | v1.0.0; initial JS 111.3 KB gzip | Version 1.0.0 single-source, Tauri NSIS/MSI/DMG/AppImage/deb config+icons+metadata, in-app Help/FAQ/troubleshooting/release notes, repo docs+CHANGELOG; 187 unit + 2 help E2E pass; desktop installers blocked (no Rust toolchain) |
+| 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0; desktop installers not built/signed (blocker recorded honestly) |
 
 ## Decision summary
 
