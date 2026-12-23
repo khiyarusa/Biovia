@@ -54,3 +54,17 @@ test('neuron synapse and brain atlas are interactive', async ({ page }) => {
   await page.getByRole('slider', { name: /Inhibitory input/ }).fill('10');
   await expect(page.getByTestId('synapse-result')).toContainText('quiet');
 });
+
+test('reflex arc, eye focus, ear pitch and taste myth are interactive', async ({ page }) => {
+  await openPhys(page);
+  await page.getByRole('tab', { name: 'Reflexes & senses' }).click();
+  await page.getByRole('button', { name: 'Tap the knee' }).click();
+  await page.getByRole('button', { name: 'Advance signal (+10 ms)' }).click();
+  await expect(page.getByTestId('reflex-result')).toContainText('10 ms');
+  await page.getByRole('slider', { name: 'Object distance' }).fill('0.25');
+  await page.getByRole('button', { name: 'Auto-focus lens' }).click();
+  await expect(page.getByTestId('eye-state')).toHaveText('In focus');
+  await page.getByRole('slider', { name: 'Sound frequency' }).fill('15000');
+  await expect(page.getByTestId('ear-result')).toContainText('High');
+  await expect(page.getByTestId('taste-fact')).toContainText('all basic tastes');
+});

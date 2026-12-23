@@ -4,8 +4,9 @@ import { Tabs } from '@/design/components';
 import { HeartLab } from '@/features/physio/HeartLab';
 import { BloodLab } from '@/features/physio/BloodLab';
 import { NeuronLab } from '@/features/physio/NeuronLab';
+import { SensesLab } from '@/features/physio/SensesLab';
 
-type PhysioTab = 'heart' | 'blood' | 'neuron';
+type PhysioTab = 'heart' | 'blood' | 'neuron' | 'senses';
 
 export function PhysiologyLab() {
   const { t } = useI18n();
@@ -20,12 +21,14 @@ export function PhysiologyLab() {
           { id: 'heart', label: t('physio.tab.heart') },
           { id: 'blood', label: t('physio.tab.blood') },
           { id: 'neuron', label: t('physio.tab.neuron') },
+          { id: 'senses', label: t('physio.tab.senses') },
         ]}
       />
       <div style={{ marginBlockStart: '0.75rem' }}>
         {tab === 'heart' && <HeartLab />}
         {tab === 'blood' && <BloodLab />}
         {tab === 'neuron' && <NeuronLab />}
+        {tab === 'senses' && <SensesLab />}
       </div>
     </section>
   );
