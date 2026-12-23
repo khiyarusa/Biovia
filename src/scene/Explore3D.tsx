@@ -8,17 +8,8 @@ import { Fallback2D } from '@/scene/Fallback2D';
 import { LoadingSkeleton, ErrorState } from '@/design/states/States';
 import { Button, Progress } from '@/design/components';
 import { Inspector } from '@/app/shell/Inspector';
-import { CORE_ORGANS } from '@/scene/bodyModel';
+import { ATLAS_ITEMS, BODY_SYSTEMS, atlasItemById, type BodySystem } from '@/content/atlas';
 import { loadSceneAsset } from '@/scene/assetPipeline';
-
-const PART_KEYS: Record<string, { name: string; fn: string; scale: string }> = {
-  brain: { name: 'organ.brain', fn: 'organ.brain.fn', scale: '~1.4 kg' },
-  heart: { name: 'organ.heart', fn: 'organ.heart.fn', scale: '~12 cm' },
-  lungs: { name: 'organ.lungs', fn: 'organ.lungs.fn', scale: '~25 cm' },
-  liver: { name: 'organ.liver', fn: 'organ.liver.fn', scale: '~15 cm' },
-  kidneys: { name: 'organ.kidneys', fn: 'organ.kidneys.fn', scale: '~11 cm' },
-  stomach: { name: 'organ.stomach', fn: 'organ.stomach.fn', scale: '~25 cm' },
-};
 
 export default function Explore3D() {
   const { t, locale } = useI18n();
@@ -26,6 +17,7 @@ export default function Explore3D() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const engineRef = useRef<SceneEngine | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
+  const [system, setSystem] = useState<BodySystem | 'all'>('all');
   const [labels, setLabels] = useState<ProjectedLabel[]>([]);
   const [tier, setTier] = useState<QualityTier>(() =>
     settings.quality === 'auto'
@@ -91,14 +83,12 @@ export default function Explore3D() {
       engineRef.current = engine;
       await engine.init();
       if (!cancelled) {
-        if (window.localStorage.getItem('biovia:prefer-webgpu') === '1' && 'gpu' in navigator)
-          setBackend('WebGPU opt-in');
+        if (settings.webgpuOptIn && 'gpu' in navigator) setBackend('WebGPU opt-in');
         setProgress(100);
         setLoading(false);
       }
     };
     void start();
-
     return () => {
       cancelled = true;
       engineRef.current?.dispose();
@@ -116,18 +106,26 @@ export default function Explore3D() {
   useEffect(() => {
     const engine = engineRef.current;
     if (!engine) return;
-    if (settings.quality === 'auto') {
+    if (settings.quality === 'auto')
       engine.setTier(pickInitialTier({ prefersReducedMotion: settings.reduceMotion }), false);
-    } else {
-      engine.setTier(settings.quality, true);
-    }
+    else engine.setTier(settings.quality, true);
   }, [settings.quality, settings.reduceMotion]);
+
+  useEffect(() => {
+    engineRef.current?.setViewState({ system });
+  }, [system]);
 
   if (!caps.webgl2) {
     return (
       <main id="main-content" tabIndex={-1} className="hero-canvas" data-testid="explore-canvas">
         <Fallback2D selected={selected} onSelect={setSelected} />
-        {selected && <SelectedInspector id={selected} onClose={() => setSelected(null)} />}
+        {selected && (
+          <SelectedInspector
+            id={selected}
+            onClose={() => setSelected(null)}
+            onSelectRelated={(next) => setSelected(next)}
+          />
+        )}
       </main>
     );
   }
@@ -145,7 +143,9 @@ export default function Explore3D() {
     );
   }
 
-  const info = selected ? PART_KEYS[selected] : undefined;
+  const visibleParts = ATLAS_ITEMS.filter((item) =>
+    system === 'all' ? item.scene !== undefined : item.systems.includes(system),
+  );
 
   return (
     <main
@@ -186,8 +186,9 @@ export default function Explore3D() {
         labels
           .filter((l) => l.visible)
           .map((l) => {
-            const key = PART_KEYS[l.id]?.name;
-            if (!key) return null;
+            const item = atlasItemById(l.id);
+            if (!item) return null;
+            const text = item.plainName[locale];
             return (
               <button
                 key={l.id}
@@ -204,9 +205,9 @@ export default function Explore3D() {
                   fontSize: '0.8rem',
                   pointerEvents: 'auto',
                 }}
-                aria-label={`${t(key as Parameters<typeof t>[0])} — ${t('zoom.in')}`}
+                aria-label={`${text} — ${t('zoom.in')}`}
               >
-                {t(key as Parameters<typeof t>[0])}
+                {text}
               </button>
             );
           })}
@@ -217,10 +218,13 @@ export default function Explore3D() {
             position: 'absolute',
             insetBlockEnd: '1rem',
             insetInlineStart: '1rem',
-            maxInlineSize: 'min(30rem, calc(100% - 2rem))',
+            maxInlineSize: 'min(34rem, calc(100% - 2rem))',
+            maxBlockSize: '42vh',
+            overflow: 'auto',
           }}
+          data-testid="atlas-controls"
         >
-          <div className="row">
+          <div className="row" style={{ marginBlockEnd: '0.35rem' }}>
             <span className="badge" data-testid="quality-tier">
               {t('quality.label')}: {t(`settings.quality.${tier}` as Parameters<typeof t>[0])}
             </span>
@@ -229,24 +233,48 @@ export default function Explore3D() {
               {t('scale.label')} {t('honesty.illustrative')}
             </span>
           </div>
+          <div className="row" role="group" aria-label={t('systems.label')}>
+            <Button
+              variant={system === 'all' ? 'primary' : 'default'}
+              onClick={() => setSystem('all')}
+              aria-pressed={system === 'all'}
+            >
+              {t('system.all')}
+            </Button>
+            {BODY_SYSTEMS.map((s) => (
+              <Button
+                key={s}
+                variant={system === s ? 'primary' : 'default'}
+                onClick={() => setSystem(s)}
+                aria-pressed={system === s}
+              >
+                {t(`system.${s}` as Parameters<typeof t>[0])}
+              </Button>
+            ))}
+          </div>
           <p className="sr-only" aria-live="polite">
             {t('explore.keyboardHint')}
           </p>
-          <div className="row" style={{ marginBlockStart: '0.5rem' }}>
-            {CORE_ORGANS.map((organ) => (
+          <div
+            className="row"
+            style={{ marginBlockStart: '0.45rem' }}
+            role="group"
+            aria-label={t('parts.label')}
+          >
+            {visibleParts.slice(0, 20).map((item) => (
               <Button
-                key={organ.id}
-                variant={selected === organ.id ? 'primary' : 'default'}
-                onClick={() => selectPart(organ.id)}
-                aria-pressed={selected === organ.id}
+                key={item.id}
+                variant={selected === item.id ? 'primary' : 'default'}
+                onClick={() => selectPart(item.id)}
+                aria-pressed={selected === item.id}
               >
-                {locale === 'fa' ? organ.nameFa : organ.nameEn}
+                {item.plainName[locale]}
               </Button>
             ))}
           </div>
           <p
             style={{
-              marginBlock: '0.35rem 0',
+              marginBlock: '0.5rem 0',
               fontSize: 'var(--text-small)',
               color: 'var(--color-muted)',
             }}
@@ -255,28 +283,82 @@ export default function Explore3D() {
           </p>
         </div>
       )}
-      {!loading && info && selected && (
-        <SelectedInspector id={selected} onClose={() => setSelected(null)} />
+      {!loading && selected && (
+        <SelectedInspector
+          id={selected}
+          onClose={() => setSelected(null)}
+          onSelectRelated={selectPart}
+        />
       )}
     </main>
   );
 }
 
-function SelectedInspector({ id, onClose }: { id: string; onClose: () => void }) {
-  const { t } = useI18n();
-  const info = PART_KEYS[id];
-  if (!info) return null;
+function SelectedInspector({
+  id,
+  onClose,
+  onSelectRelated,
+}: {
+  id: string;
+  onClose: () => void;
+  onSelectRelated: (id: string) => void;
+}) {
+  const { t, locale } = useI18n();
+  const item = atlasItemById(id);
+  if (!item) return null;
+  const size = item.size ? `${item.size.min}–${item.size.max} ${item.size.unit}` : t('part.noSize');
   return (
-    <Inspector
-      title={t(info.name as Parameters<typeof t>[0])}
-      onClose={onClose}
-      closeLabel={t('settings.close')}
-    >
-      <p>{t(info.fn as Parameters<typeof t>[0])}</p>
-      <p className="badge">
-        {t('scale.label')}: {info.scale} <span>{t('honesty.estimate')}</span>
+    <Inspector title={item.plainName[locale]} onClose={onClose} closeLabel={t('settings.close')}>
+      <p style={{ marginBlockEnd: '0.25rem', fontStyle: 'italic', color: 'var(--color-muted)' }}>
+        {item.scientificName}
       </p>
-      <p className="badge">{t('honesty.verified')}</p>
+      <p>{item.function[locale]}</p>
+      <p className="badge">
+        {t(`honesty.${labelKey(item.function.label)}` as Parameters<typeof t>[0])}
+      </p>
+      <h3 style={{ marginBlock: '0.75rem 0.25rem' }}>{t('part.funFact')}</h3>
+      <p style={{ fontSize: 'var(--text-small)' }}>{item.funFact[locale]}</p>
+      <p className="badge">
+        {t('scale.label')}: {size}{' '}
+        <span>
+          {t(`honesty.${labelKey(item.size?.label ?? 'Estimate')}` as Parameters<typeof t>[0])}
+        </span>
+      </p>
+      <p className="badge">
+        {t('part.difficulty')}: {t(`difficulty.${item.difficulty}` as Parameters<typeof t>[0])}
+      </p>
+      {item.related.length > 0 && (
+        <div style={{ marginBlockStart: '0.75rem' }}>
+          <h3 style={{ marginBlock: '0 0.25rem' }}>{t('part.related')}</h3>
+          <div className="row">
+            {item.related.map((rel) => {
+              const related = atlasItemById(rel);
+              if (!related) return null;
+              return (
+                <Button key={rel} variant="ghost" onClick={() => onSelectRelated(rel)}>
+                  {related.plainName[locale]}
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      <details style={{ marginBlockStart: '0.5rem', fontSize: 'var(--text-small)' }}>
+        <summary>{t('part.source')}</summary>
+        <p>{item.function.source}</p>
+      </details>
     </Inspector>
   );
+}
+
+function labelKey(label: string): string {
+  const map: Record<string, string> = {
+    'Verified fact': 'verified',
+    Simplification: 'simplification',
+    Illustrative: 'illustrative',
+    Estimate: 'estimate',
+    'Not medical advice': 'notMedical',
+    Planned: 'planned',
+  };
+  return map[label] ?? 'verified';
 }

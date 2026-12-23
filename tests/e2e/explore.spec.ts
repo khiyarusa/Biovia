@@ -59,3 +59,17 @@ test('explore canvas is keyboard focusable with an accessible name', async ({ pa
   await page.keyboard.press('+');
   await expect(canvas).toBeFocused();
 });
+
+test('system filter narrows the atlas and inspector shows sourced part detail', async ({
+  page,
+}) => {
+  await seed(page);
+  await page.goto('/#/explore');
+  await page.getByRole('button', { name: 'Skeleton', exact: true }).click();
+  await page.getByRole('button', { name: 'Skull', exact: true }).click();
+  const inspector = page.getByRole('complementary');
+  await expect(inspector).toContainText('Cranium');
+  await expect(inspector).toContainText('Did you know?');
+  await expect(inspector).toContainText('Difficulty');
+  await expect(inspector).toContainText('Related parts');
+});

@@ -100,6 +100,43 @@ try {
       await p.screenshot({ path: `${outDir}/adaptive-quality-potato.png`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '06' || stage === '07') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'en', theme: 'dark', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(1600);
+      await p.getByRole('button', { name: 'Heart', exact: true }).first().click();
+      await p.waitForTimeout(500);
+      await p.screenshot({ path: `${outDir}/explore-atlas-inspector-en.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'fa', theme: 'dark', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(1600);
+      await p.getByRole('button', { name: 'استخوان‌بندی', exact: true }).click();
+      await p.getByRole('button', { name: 'جمجمه', exact: true }).first().click();
+      await p.waitForTimeout(500);
+      await p.screenshot({ path: `${outDir}/explore-atlas-skeleton-fa.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'medium' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(1600);
+      await p.getByRole('button', { name: 'Breathing', exact: true }).click();
+      await p.getByRole('button', { name: 'Lungs', exact: true }).first().click();
+      await p.waitForTimeout(500);
+      await p.screenshot({ path: `${outDir}/system-filter-respiratory.png`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light

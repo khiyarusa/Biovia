@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { validateEntities } from '../src/content/schema';
+import { validateAtlas } from '../src/content/atlasSchema';
+import { ATLAS_ITEMS } from '../src/content/atlas';
 
 const entities = validateEntities(JSON.parse(readFileSync('content/fixture.json', 'utf8')));
+const atlas = validateAtlas(ATLAS_ITEMS);
 const enKeys = Object.keys(JSON.parse(readFileSync('src/i18n/en.json', 'utf8')));
 const faKeys = Object.keys(JSON.parse(readFileSync('src/i18n/fa.json', 'utf8')));
 const missingFa = enKeys.filter((k) => !faKeys.includes(k));
@@ -12,5 +15,5 @@ if (missingFa.length || missingEn.length) {
   );
 }
 console.log(
-  `Content validation passed: ${entities.length} entities, ${enKeys.length} i18n keys with parity.`,
+  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${enKeys.length} i18n keys with parity.`,
 );

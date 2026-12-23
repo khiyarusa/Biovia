@@ -1,5 +1,10 @@
 import * as THREE from 'three';
-import { buildBodyScene, type BodySceneResult } from '@/scene/bodyModel';
+import {
+  buildBodyScene,
+  defaultViewState,
+  type BodySceneResult,
+  type BodyViewState,
+} from '@/scene/bodyModel';
 import {
   focusCamera,
   cameraPosition,
@@ -47,6 +52,7 @@ export class SceneEngine {
   private camera = new THREE.PerspectiveCamera(42, 1, 0.05, 100);
   private rig: SphericalCamera = createCameraRig();
   private body: BodySceneResult | null = null;
+  private viewState: BodyViewState = defaultViewState();
   private post: PostBundle | null = null;
   private raycaster = new THREE.Raycaster();
   private clock = new THREE.Clock();
@@ -89,6 +95,7 @@ export class SceneEngine {
       this.scene.add(hemi, key, rim);
 
       this.body = buildBodyScene(this.tier);
+      this.body.setViewState(this.viewState);
       this.scene.add(this.body.group);
 
       await this.setupPost();
@@ -281,28 +288,47 @@ export class SceneEngine {
     const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -((clientY - rect.top) / rect.height) * 2 + 1;
     this.raycaster.setFromCamera(new THREE.Vector2(nx, ny), this.camera);
-    const hits = this.raycaster.intersectObjects(this.body.organMeshes, false);
-    const first = hits[0];
-    if (first && typeof first.object.userData.entityId === 'string') {
-      this.opts.onSelect(first.object.userData.entityId);
+    const hits = this.raycaster.intersectObjects(this.body.pickables, false);
+    for (const hit of hits) {
+      const id = hit.object.userData.entityId;
+      if (typeof id !== 'string') continue;
+      const entry = this.body.parts.get(id);
+      if (entry && ((entry.lod && !entry.lod.visible) || (!entry.lod && !entry.mesh.visible)))
+        continue;
+      this.opts.onSelect(id);
+      return;
     }
   }
 
   focusEntity(id: string): void {
     if (!this.body) return;
-    const mesh = this.body.organMeshes.find((m) => m.userData.entityId === id);
-    if (!mesh) return;
-    const pos = mesh.getWorldPosition(new THREE.Vector3());
+    const pos = this.body.focusTarget(id);
+    if (!pos) return;
     this.rig = focusCamera(this.rig, [pos.x, pos.y, pos.z], 2.1);
     this.applyCamera();
+  }
+
+  setViewState(patch: Partial<BodyViewState>): void {
+    this.viewState = { ...this.viewState, ...patch };
+    this.body?.setViewState(this.viewState);
+  }
+
+  getViewState(): BodyViewState {
+    return { ...this.viewState };
   }
 
   private projectLabels(): ProjectedLabel[] {
     if (!this.body) return [];
     const rect = this.canvas.getBoundingClientRect();
     const out: ProjectedLabel[] = [];
-    for (const mesh of this.body.organMeshes) {
-      const id = String(mesh.userData.entityId ?? '');
+    for (const [id, entry] of this.body.parts) {
+      const { item, mesh, lod, material } = entry;
+      const visibleByFilter =
+        this.viewState.system === 'all'
+          ? item.layer === 'organs'
+          : item.systems.includes(this.viewState.system) || item.layer === 'organs';
+      if (!visibleByFilter || material.opacity < 0.15) continue;
+      if ((lod && !lod.visible) || (!lod && !mesh.visible)) continue;
       const v = mesh.getWorldPosition(new THREE.Vector3()).project(this.camera);
       const visible = v.z < 1 && v.x > -1.05 && v.x < 1.05 && v.y > -1.05 && v.y < 1.05;
       out.push({
