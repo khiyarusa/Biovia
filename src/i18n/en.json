@@ -102,5 +102,19 @@
   "kit.toastMessage": "Toast message",
   "settings.storageWarning": "Storage is unavailable. Changes stay for this session only.",
   "route.announce": "You are on {page}",
-  "skip.content": "Skip to content"
+  "skip.content": "Skip to content",
+  "organ.brain": "Brain",
+  "organ.heart": "Heart",
+  "organ.lungs": "Lungs",
+  "organ.liver": "Liver",
+  "organ.kidneys": "Kidneys",
+  "organ.stomach": "Stomach",
+  "organ.brain.fn": "Controls the body, thoughts and senses.",
+  "organ.heart.fn": "Pumps blood through the whole body.",
+  "organ.lungs.fn": "Takes in oxygen and lets carbon dioxide out.",
+  "organ.liver.fn": "Processes nutrients and cleans the blood.",
+  "organ.kidneys.fn": "Filters blood and makes urine.",
+  "organ.stomach.fn": "Breaks food down with acid and enzymes.",
+  "explore.canvasLabel": "Interactive 3D body. Drag to rotate, scroll to zoom, click an organ to inspect it.",
+  "explore.keyboardHint": "Drag or use arrow keys to rotate. Use + and − to zoom. Pick an organ from the named list below."
 }

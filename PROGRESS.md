@@ -73,7 +73,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 01 — Foundation, Repo & Quality Gates (Part B — complete, harden & prove) — `docs/stages/stage-01.md`
 - [x] Stage 02 — Design System, App Shell, i18n FA/EN & Onboarding (Part A — core build) — `docs/stages/stage-02.md`
 - [x] Stage 03 — Design System, App Shell, i18n FA/EN & Onboarding (Part B — complete, harden & prove) — `docs/stages/stage-03.md`
-- [ ] Stage 04 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part A — core build) — `docs/stages/stage-04.md`
+- [x] Stage 04 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part A — core build) — `docs/stages/stage-04.md`
 - [ ] Stage 05 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part B — complete, harden & prove) — `docs/stages/stage-05.md`
 - [ ] Stage 06 — Anatomy Atlas: Skeleton, Muscles & Organs (Part A — core build) — `docs/stages/stage-06.md`
 - [ ] Stage 07 — Anatomy Atlas: Skeleton, Muscles & Organs (Part B — complete, harden & prove) — `docs/stages/stage-07.md`
@@ -257,7 +257,7 @@ For whoever picks this up next, human or agent.
 | 01 | Zoom state and navigation | done | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/`, 32 unit tests pass |
 | 02 | Home (3 choices) and Explore shell | done | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/`, 43 unit + 8 E2E tests pass |
 | 03 | WebGL renderer and quality tiers | not started | — |
-| 04 | Body level | not started | — |
+| 04 | Body level | in progress — engine shipped in stage 04 | `docs/stage-reports/stage-04.md` |
 | 05 | Organ level | not started | — |
 | 06 | Tissue level | not started | — |
 | 07 | Cell level | not started | — |
@@ -285,10 +285,12 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
 | 2026-12-23 | 03 | `docs/stage-reports/stage-03.md`, `docs/screenshots/stage-03/` | 4x CPU throttle; DOMContentLoaded 173 ms; fonts 128 KB; JS 66.1 KB gzip | Fonts, translated kit, storage warning, a11y live region, 45 unit + 8 Playwright pass |
+| 2026-12-23 | 04 | `docs/stage-reports/stage-04.md`, `docs/screenshots/stage-04/` | SwiftShader software WebGL + 4x CPU: 1.4 fps Medium / 2.7 fps Potato (container lower bound; real GPU not yet measured) | Engine, 3D scene, picking, labels, fallback, post, instancing; 54 unit + 11 Playwright pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
 | 2026-12-23 | 03 | `docs/stage-reports/stage-03.md`, `docs/screenshots/stage-03/` | 4x CPU throttle; DOMContentLoaded 173 ms; fonts 128 KB; JS 66.1 KB gzip | Fonts, translated kit, storage warning, a11y live region, 45 unit + 8 Playwright pass |
+| 2026-12-23 | 04 | `docs/stage-reports/stage-04.md`, `docs/screenshots/stage-04/` | SwiftShader software WebGL + 4x CPU: 1.4 fps Medium / 2.7 fps Potato (container lower bound; real GPU not yet measured) | Engine, 3D scene, picking, labels, fallback, post, instancing; 54 unit + 11 Playwright pass |
 
 ## Decision summary
 

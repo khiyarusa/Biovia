@@ -10,7 +10,15 @@ function walk(dir) {
 }
 const assets = walk('dist/assets');
 const js = assets.filter((f) => f.endsWith('.js'));
-const total = js.reduce((sum, f) => sum + gzipSync(readFileSync(f)).length, 0);
-console.log(`JS gzip total: ${(total / 1024).toFixed(1)} KB across ${js.length} chunks`);
-if (total > 300 * 1024)
-  throw new Error('Initial JS bundle exceeds placeholder budget (300KB gzip including React)');
+const lazyPattern = /(Explore3D|SceneEngine|three|webgpu|bodyModel|materials)/;
+const entry = js.filter((f) => !lazyPattern.test(f));
+const lazy = js.filter((f) => lazyPattern.test(f));
+const gz = (files) => files.reduce((sum, f) => sum + gzipSync(readFileSync(f)).length, 0);
+const entrySize = gz(entry);
+const lazySize = gz(lazy);
+console.log(
+  `Initial JS gzip: ${(entrySize / 1024).toFixed(1)} KB (${entry.length} chunks); lazy 3D chunk: ${(lazySize / 1024).toFixed(1)} KB (${lazy.length} chunks)`,
+);
+if (entrySize > 120 * 1024)
+  throw new Error('Initial JS bundle exceeds 120KB gzip budget (entry only)');
+if (lazySize > 1200 * 1024) throw new Error('Lazy 3D chunk exceeds 1200KB gzip budget');

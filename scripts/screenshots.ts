@@ -25,7 +25,9 @@ const dev = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', '
 });
 await new Promise((r) => setTimeout(r, 1800));
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({
+  args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'],
+});
 try {
   if (stage === '00') {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -45,6 +47,59 @@ try {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('http://127.0.0.1:4173/?demo=error', { waitUntil: 'networkidle' });
     await page.screenshot({ path: `${outDir}/error-boundary.png`, fullPage: true });
+  } else if (stage === '04' || stage === '05') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'en', theme: 'dark', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(1600);
+      await p.getByRole('button', { name: 'Heart', exact: true }).click();
+      await p.waitForTimeout(600);
+      await p.screenshot({ path: `${outDir}/explore-body-desktop-en.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'fa', theme: 'dark', quality: 'medium' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(1600);
+      await p.getByRole('button', { name: 'قلب', exact: true }).click();
+      await p.waitForTimeout(600);
+      await p.screenshot({ path: `${outDir}/explore-body-fa.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'potato' });
+      const p = await ctx.newPage();
+      await p.addInitScript(() => {
+        const original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (
+          this: HTMLCanvasElement,
+          type: string,
+          ...args: unknown[]
+        ) {
+          if (type === 'webgl2' || type === 'webgl') return null;
+          return (original as (...a: unknown[]) => unknown).call(this, type, ...args);
+        } as typeof HTMLCanvasElement.prototype.getContext;
+      });
+      await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(600);
+      await p.screenshot({ path: `${outDir}/fallback-2d.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'en', theme: 'dark', quality: 'potato' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(1400);
+      await p.screenshot({ path: `${outDir}/adaptive-quality-potato.png`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light
