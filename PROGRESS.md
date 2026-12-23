@@ -1,0 +1,320 @@
+# PROGRESS.md — Honest Build Status
+
+> The single source of truth for what Biovia is today: specification written, application not yet built. Update this file in the same change as the work it describes.
+
+| Field | Value |
+|---|---|
+| Project | Biovia — interactive biology lab |
+| Status | Planning specification — not yet built |
+| Languages | Persian (RTL) and English (LTR), both first-class |
+| Creator | Amin |
+| Creator on Telegram | @mozrd |
+| Creator on Rubika | @angosht0 |
+| Core journey | Human body → organ → tissue → cell → organelle → DNA / protein |
+
+## Purpose of this document
+
+Status honesty rule: a stage is `done` only when its evidence — tests, screenshots, performance numbers — is in the repository. `In progress` and `blocked` are respectable states; a false `done` is not.
+
+Current snapshot `[Verified fact]` about this repo: the specification documents exist; no application code, no build, and no release exist yet. Anything else claimed elsewhere is `[Planned]`.
+
+## Honesty labels
+
+Every scientific or technical claim in Biovia carries one of these labels. Removing a label to make copy sound stronger is not allowed.
+
+| Label | Meaning | Example |
+|---|---|---|
+| `[Verified fact]` | Consistent with a reputable biology source | The heart has four chambers |
+| `[Simplification]` | True in outline, detail deliberately omitted | Cell membrane shown as a double wall |
+| `[Illustrative]` | Shape aids understanding, not to scale | Organelles enlarged so they can be tapped |
+| `[Estimate]` | Approximate number with uncertainty | Approximate number of cells in the body |
+| `[Not medical advice]` | General education, never diagnosis or treatment | How a kidney filters blood |
+| `[Planned]` | Not yet built or not yet tested | A mission mode in a future release |
+
+## 1. Current snapshot
+
+Where things stand, without rounding up.
+
+- **Specification:** README (en/fa), AGENTS, master prompt, and docs 00–07 written
+  - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
+- **Application code:** not started `[Planned]`
+  - Evidence: keep a screenshot or test note for this behaviour in the stage report.
+- **3D assets:** none created or licensed yet; sourcing decision is open
+  - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
+- **Science content data:** schema specified in docs/01 and 05, content not authored
+  - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
+- **Releases:** none; no version number has been earned yet
+  - Performance check: measure this on the weak-system profile before calling it done.
+- **Next action:** creator approves the spec, then Stage 00 begins
+  - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
+
+## 2. How to update this file
+
+Small, factual, same-change updates.
+
+- Change a stage status only together with its evidence links or paths
+  - Evidence: keep a screenshot or test note for this behaviour in the stage report.
+- Record dates in ISO format and name who or what produced the evidence
+  - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
+- Keep failed attempts visible with one line on what was learned
+  - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
+- Move resolved blockers to the decision log instead of deleting them
+  - Performance check: measure this on the weak-system profile before calling it done.
+- Never edit past evidence numbers; append a correction entry instead
+  - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
+- If README and this file disagree, fix the README — this file wins on status
+  - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
+
+## 3. Stages 00–04: foundations
+
+Skeleton first, beauty second, proof throughout.
+
+- **Stage 00:** repo scaffold, tooling, CI, i18n skeleton with fa/en completeness test
+  - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
+- **Stage 01:** zoom state model, breadcrumb, scale indicator, navigation tests
+  - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
+- **Stage 02:** home screen with exactly three choices, Explore shell, floating panels
+  - Performance check: measure this on the weak-system profile before calling it done.
+- **Stage 03:** WebGL renderer, quality tiers, instancing proof, 2D fallback
+  - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
+- **Stage 04:** body level — systems overview, organ picking, layer peeling basics
+  - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
+- **Gate:** beginner path home → organ works on the weak-system profile
+  - Check: a first-time user can find this without being told a technical term first.
+
+## 4. Stages 05–09: the zoom deepens
+
+Organ to cell, with content data driving every level.
+
+- **Stage 05:** organ level for heart, lungs, kidney, brain with sourced content
+  - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
+- **Stage 06:** tissue level — muscle, nerve, epithelial, connective, honest scale labels
+  - Performance check: measure this on the weak-system profile before calling it done.
+- **Stage 07:** cell level — specialised cells per tissue, membrane, cytoplasm basics
+  - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
+- **Stage 08:** organelle level — nucleus, mitochondria, ribosomes, Golgi, lysosome
+  - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
+- **Stage 09:** DNA/protein level — gene to message to ribosome to folded protein
+  - Check: a first-time user can find this without being told a technical term first.
+- **Gate:** full body-to-DNA journey, both languages, screenshots at every level
+  - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
+
+## 5. Stages 10–14: learning layer
+
+Missions and review built on the same journey, not beside it.
+
+- **Stage 10:** missions engine — goals, hints, gentle failure, completion states
+  - Performance check: measure this on the weak-system profile before calling it done.
+- **Stage 11:** first mission set across systems, difficulty ramp, plain feedback
+  - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
+- **Stage 12:** Library — saved discoveries, glossary, review cards from visited entities
+  - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
+- **Stage 13:** quizzes inside missions and Library, never a separate home choice
+  - Check: a first-time user can find this without being told a technical term first.
+- **Stage 14:** creator corner, about, honesty-label explainer, settings inside Library
+  - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
+- **Gate:** a beginner finishes a first mission unaided in under five minutes
+  - Evidence: keep a screenshot or test note for this behaviour in the stage report.
+
+## 6. Stages 15–19: hardening and release
+
+Make it fast, accessible, and shippable — or say why not.
+
+- **Stage 15:** performance pass against docs/07 budgets on real weak hardware
+  - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
+- **Stage 16:** accessibility pass — keyboard, screen-reader text, reduced motion, contrast
+  - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
+- **Stage 17:** content audit — every claim re-checked against its source and label
+  - Check: a first-time user can find this without being told a technical term first.
+- **Stage 18:** packaging, offline behaviour, asset licence file, release notes draft
+  - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
+- **Stage 19:** release candidate, final beginner test, creator approval, publish
+  - Evidence: keep a screenshot or test note for this behaviour in the stage report.
+- **Gate:** all budgets green or the release notes name exactly what is not
+  - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
+
+## 7. Quality gates that never move
+
+These apply to every stage, including the boring ones.
+
+- Home screen still shows at most three choices, verified by screenshot
+  - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
+- fa and en string completeness test passes; RTL layout screenshot attached
+  - Check: a first-time user can find this without being told a technical term first.
+- Weak-profile performance numbers recorded, not estimated
+  - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
+- New science claims listed with honesty labels and sources
+  - Evidence: keep a screenshot or test note for this behaviour in the stage report.
+- Keyboard and reduced-motion path still reaches the same information
+  - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
+- PROGRESS.md updated in the same change as the code
+  - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
+
+## 8. Blockers and open decisions
+
+Named early, owned clearly.
+
+- **3D asset strategy:** procedural geometry vs licensed models — creator decision
+  - Check: a first-time user can find this without being told a technical term first.
+- **Minimum hardware target:** exact device or profile to test against — creator decision
+  - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
+- **Science review:** who checks content beyond the building agent's sources
+  - Evidence: keep a screenshot or test note for this behaviour in the stage report.
+- Licence for the project and any third-party assets before release
+  - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
+- **Distribution channel:** web first, packaged app later, or both `[Planned]`
+  - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
+- Each blocker gets an owner and a date; unowned blockers block the stage
+  - Performance check: measure this on the weak-system profile before calling it done.
+
+## 9. Decision log
+
+Why things are the way they are, so they are not re-argued weekly.
+
+- Home has three choices — Explore, Missions, Library — to prevent clutter creep
+  - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
+- Zoom is one continuous path, not separate modules per level
+  - Evidence: keep a screenshot or test note for this behaviour in the stage report.
+- Honesty labels live in content data, enforced by schema tests
+  - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
+- Weak-system budgets are release gates, not aspirations
+  - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
+- Persian and English ship together or not at all
+  - Performance check: measure this on the weak-system profile before calling it done.
+- New decisions append here with date and reason; old ones are superseded, not erased
+  - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
+
+## 10. Handover notes
+
+For whoever picks this up next, human or agent.
+
+- Read AGENTS.md and docs 00–07 before touching code; they are the spec
+  - Evidence: keep a screenshot or test note for this behaviour in the stage report.
+- Trust evidence in this file over summaries in chat or commit messages
+  - Failure mode: when data or hardware is missing, degrade to a clear message, never a blank scene.
+- The creator is Amin — Telegram @mozrd, Rubika @angosht0 — for decisions above
+  - Accessibility check: the same information must be reachable by keyboard and by text, not colour alone.
+- When in doubt, simplify the beginner path and label the science honestly
+  - Performance check: measure this on the weak-system profile before calling it done.
+- Keep this file boring and factual; excitement belongs in the app
+  - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
+- **Last updated:** specification phase, before Stage 00
+  - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
+
+## Stage table
+
+| Stage | Name | Status | Evidence |
+|---|---|---|---|
+| — | Specification docs | done | README, AGENTS, docs 00–07, master prompt |
+| 00 | Scaffold, CI, i18n skeleton | not started | — |
+| 01 | Zoom state and navigation | not started | — |
+| 02 | Home (3 choices) and Explore shell | not started | — |
+| 03 | WebGL renderer and quality tiers | not started | — |
+| 04 | Body level | not started | — |
+| 05 | Organ level | not started | — |
+| 06 | Tissue level | not started | — |
+| 07 | Cell level | not started | — |
+| 08 | Organelle level | not started | — |
+| 09 | DNA / protein level | not started | — |
+| 10 | Missions engine | not started | — |
+| 11 | First mission set | not started | — |
+| 12 | Library and review | not started | — |
+| 13 | Quizzes | not started | — |
+| 14 | Creator corner and settings | not started | — |
+| 15 | Performance pass | not started | — |
+| 16 | Accessibility pass | not started | — |
+| 17 | Content audit | not started | — |
+| 18 | Packaging | not started | — |
+| 19 | Release | not started | — |
+
+## Evidence log
+
+Append one row per completed stage; never rewrite history.
+
+| Date | Stage | Evidence paths | Weak-profile result | Notes |
+|---|---|---|---|---|
+| — | Specification | `README.md`, `docs/` | n/a | Docs only; no app claimed |
+
+## Decision summary
+
+| # | Area | Key decision |
+|---|---|---|
+| 1 | Current snapshot | Specification |
+| 2 | How to update this file | Change a stage status only together with its evidence links or paths |
+| 3 | Stages 00–04: foundations | Stage 00 |
+| 4 | Stages 05–09: the zoom deepens | Stage 05 |
+| 5 | Stages 10–14: learning layer | Stage 10 |
+| 6 | Stages 15–19: hardening and release | Stage 15 |
+| 7 | Quality gates that never move | Home screen still shows at most three choices, verified by screenshot |
+| 8 | Blockers and open decisions | 3D asset strategy |
+| 9 | Decision log | Home has three choices — Explore, Missions, Library — to prevent clutter creep |
+| 10 | Handover notes | Read AGENTS.md and docs 00–07 before touching code; they are the spec |
+
+## Acceptance checklist
+
+Each item needs evidence — a screenshot, a test, or a measurement — not an assertion.
+
+- [ ] Specification — Current snapshot
+- [ ] Application code — Current snapshot
+- [ ] 3D assets — Current snapshot
+- [ ] Change a stage status only together with its evidence links or paths — How to update this file
+- [ ] Record dates in ISO format and name who or what produced the evidence — How to update this file
+- [ ] Keep failed attempts visible with one line on what was learned — How to update this file
+- [ ] Stage 00 — Stages 00–04: foundations
+- [ ] Stage 01 — Stages 00–04: foundations
+- [ ] Stage 02 — Stages 00–04: foundations
+- [ ] Stage 05 — Stages 05–09: the zoom deepens
+- [ ] Stage 06 — Stages 05–09: the zoom deepens
+- [ ] Stage 07 — Stages 05–09: the zoom deepens
+- [ ] Stage 10 — Stages 10–14: learning layer
+- [ ] Stage 11 — Stages 10–14: learning layer
+- [ ] Stage 12 — Stages 10–14: learning layer
+- [ ] Stage 15 — Stages 15–19: hardening and release
+- [ ] Stage 16 — Stages 15–19: hardening and release
+- [ ] Stage 17 — Stages 15–19: hardening and release
+- [ ] Home screen still shows at most three choices, verified by screenshot — Quality gates that never move
+- [ ] fa and en string completeness test passes; RTL layout screenshot attached — Quality gates that never move
+- [ ] Weak-profile performance numbers recorded, not estimated — Quality gates that never move
+- [ ] 3D asset strategy — Blockers and open decisions
+- [ ] Minimum hardware target — Blockers and open decisions
+- [ ] Science review — Blockers and open decisions
+- [ ] Home has three choices — Explore, Missions, Library — to prevent clutter creep — Decision log
+- [ ] Zoom is one continuous path, not separate modules per level — Decision log
+- [ ] Honesty labels live in content data, enforced by schema tests — Decision log
+- [ ] Read AGENTS.md and docs 00–07 before touching code; they are the spec — Handover notes
+- [ ] Trust evidence in this file over summaries in chat or commit messages — Handover notes
+- [ ] The creator is Amin — Telegram @mozrd, Rubika @angosht0 — for decisions above — Handover notes
+
+## Risks and failure modes
+
+| Risk | Warning sign | Response |
+|---|---|---|
+| Cluttered interface | A beginner hesitates or taps randomly | Remove choices; hide advanced tools until needed |
+| Inaccurate science claim | A number or shape with no source | Add a label and source, or remove the claim |
+| Slow on weak hardware | Frame rate drops during zoom | Lower adaptive quality and level of detail |
+| Getting lost while zooming | User cannot say where they are | Breadcrumb trail and back button always visible |
+| Incomplete translation | English text inside the Persian UI | Translation-key completeness test in CI |
+| Oversized assets | Long first load | Compression, lazy loading, and a size budget |
+
+## How to verify
+
+1. Run the app on the weak-system profile, not only on the development machine.
+2. Start from the home screen with at most three choices and reach a cell unaided.
+3. Travel the full body-to-DNA path, checking breadcrumb and scale at every level.
+4. Switch between Persian and English; no missing strings, no broken layout.
+5. Spot-check three random science claims against their sources and labels.
+6. Repeat the same journey by keyboard and with reduced motion enabled.
+7. Record the result with screenshots and measured numbers in PROGRESS.md.
+
+## Open questions
+
+- Which organs are complete in version 1, and which are overview-only?
+- Are 3D models sourced or procedural, and what is each model's licence?
+- What exactly is the minimum target hardware, and on what device is it tested?
+- Who is the reference science source per area, and how often is it reviewed?
+
+---
+
+Biovia is created by **Amin** — Telegram: [@mozrd](https://t.me/mozrd) · Rubika: @angosht0
+
+This document is a planning specification `[Planned]`; wherever it describes a capability that is not built yet, do not treat it as existing fact.
