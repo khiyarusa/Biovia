@@ -51,3 +51,21 @@ test('cell explorer works in Persian RTL and shows misconception callouts', asyn
     .click();
   await expect(page.getByTestId('organelle-detail')).toContainText('میتوکندری');
 });
+
+test('cutaway toggle, scale bar label and misconception callouts are present', async ({ page }) => {
+  await openCell(page);
+  const cutaway = page.getByRole('button', { name: /Cutaway/ });
+  await expect(cutaway).toHaveAttribute('aria-pressed', 'true');
+  await cutaway.click();
+  await expect(cutaway).toHaveAttribute('aria-pressed', 'false');
+  await page
+    .getByRole('button', { name: /Mitochondria/ })
+    .last()
+    .click();
+  await expect(page.getByTestId('misconception-callout')).toContainText(
+    'Plant cells do have mitochondria',
+  );
+  await expect(page.getByTestId('scale-bar')).toContainText('Illustrative');
+  await page.getByText('Common mix-ups about cells').click();
+  await expect(page.getByTestId('misconception-cards')).toContainText('Bacteria do have DNA');
+});
