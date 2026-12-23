@@ -38,3 +38,20 @@ test('plants lab renders in Persian RTL', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByTestId('plants-lab')).toContainText('آزمایشگاه فتوسنتز');
 });
+
+test('pollination with bees and seasons change results', async ({ page }) => {
+  await openPlants(page);
+  await page.getByRole('tab', { name: 'Pollination' }).click();
+  await expect(page.getByTestId('pollination-result')).toContainText('Seeds in toy model');
+  await page.getByRole('button', { name: 'Send bee' }).click();
+  await expect(page.getByTestId('pollination-result')).toContainText('Seeds in toy model: 12');
+  await page.getByRole('switch', { name: 'Cover flowers (block pollinators)' }).click();
+  await expect(page.getByTestId('pollination-result')).toContainText('Seeds in toy model: 0');
+  await expect(page.getByTestId('dispersal-wind')).toContainText('Wind');
+  await page.getByRole('tab', { name: 'Seasons' }).click();
+  await page.getByRole('button', { name: 'Next season demo' }).click();
+  await page.getByRole('button', { name: 'Next season demo' }).click();
+  await page.getByRole('button', { name: 'Next season demo' }).click();
+  await expect(page.getByTestId('seasons-result')).toContainText('Winter');
+  await expect(page.getByTestId('seasons-result')).toContainText('Leaves dropped: Yes');
+});

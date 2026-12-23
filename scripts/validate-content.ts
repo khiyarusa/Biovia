@@ -18,7 +18,7 @@ import {
   FUNGUS_LIFECYCLE,
 } from '../src/content/micro';
 import { validatePlantData } from '../src/content/plantsSchema';
-import { PLANT_STAGES, PLANT_FACTS } from '../src/content/plants';
+import { PLANT_STAGES, PLANT_FACTS, FLOWER_PARTS, SEED_DISPERSAL } from '../src/content/plants';
 
 const entities = validateEntities(JSON.parse(readFileSync('content/fixture.json', 'utf8')));
 const atlas = validateAtlas(ATLAS_ITEMS);
@@ -29,7 +29,12 @@ const cells = validateCellData({
   misconceptions: MISCONCEPTIONS,
 });
 const evolution = validateEvolutionData({ tree: TREE_NODES, fossils: FOSSILS, myths: MYTHS });
-const plants = validatePlantData({ stages: PLANT_STAGES, facts: PLANT_FACTS });
+const plants = validatePlantData({
+  stages: PLANT_STAGES,
+  facts: PLANT_FACTS,
+  flowerParts: FLOWER_PARTS,
+  dispersal: SEED_DISPERSAL,
+});
 const micro = validateMicroData({
   shapes: BACTERIA_SHAPES,
   structures: BACTERIA_STRUCTURES,
@@ -48,5 +53,5 @@ if (missingFa.length || missingEn.length) {
   );
 }
 console.log(
-  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${micro.lifecycle.length} fungus lifecycle steps, ${plants.stages.length} plant stages, ${plants.facts.length} plant facts, ${enKeys.length} i18n keys with parity.`,
+  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${micro.lifecycle.length} fungus lifecycle steps, ${plants.stages.length} plant stages, ${plants.facts.length} plant facts, ${plants.flowerParts.length} flower parts, ${plants.dispersal.length} dispersal methods, ${enKeys.length} i18n keys with parity.`,
 );

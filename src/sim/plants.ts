@@ -73,3 +73,72 @@ export function tropismBend(lightDirection: -1 | 0 | 1, gravity: boolean): numbe
   const gravi = gravity ? 6 : 0;
   return clamp(photo + gravi, -30, 30);
 }
+
+export interface PollinationInputs {
+  flowers: number; // 0..10
+  bees: number; // 0..10
+  covered: boolean;
+}
+
+export interface PollinationResult {
+  pollinated: number;
+  seeds: number;
+}
+
+/** Toy bee-pollination model: covered flowers or no bees set no animal-borne seed. */
+export function pollinationOutcome(input: PollinationInputs): PollinationResult {
+  const flowers = Math.max(0, Math.round(clamp(input.flowers, 0, 10)));
+  const bees = Math.max(0, Math.round(clamp(input.bees, 0, 10)));
+  if (input.covered || bees === 0) return { pollinated: 0, seeds: 0 };
+  const visits = Math.min(flowers, bees * 2);
+  const pollinated = Math.min(flowers, visits);
+  return { pollinated, seeds: pollinated * 3 };
+}
+
+export interface SeasonInputs {
+  dayHours: number; // 0..24
+  tempC: number; // -20..40
+}
+
+export interface SeasonResult {
+  season: 'winter' | 'spring' | 'summer' | 'autumn';
+  growth: number; // 0..1
+  flowering: boolean;
+  leafDrop: boolean;
+}
+
+/** Four-season toy model driven by day length and temperature. */
+export function seasonState(input: SeasonInputs): SeasonResult {
+  const day = clamp(input.dayHours, 0, 24);
+  const temp = clamp(input.tempC, -20, 40);
+  const growth = clamp(((day - 4) / 14) * 0.55 + ((temp + 5) / 35) * 0.55, 0, 1);
+  const flowering = day >= 12 && temp >= 12;
+  const season: SeasonResult['season'] =
+    temp < 5
+      ? 'winter'
+      : day >= 14 && temp >= 18
+        ? 'summer'
+        : day < 11 && temp < 16
+          ? 'autumn'
+          : 'spring';
+  const leafDrop = season === 'winter' || season === 'autumn';
+  return {
+    season,
+    growth: Number(growth.toFixed(3)),
+    flowering,
+    leafDrop,
+  };
+}
+
+export interface PlantLod {
+  maxBees: number;
+  showFlowerLabels: boolean;
+  maxLeaves: number;
+}
+
+export function plantLod(tier: 'ultra' | 'high' | 'medium' | 'low' | 'potato'): PlantLod {
+  if (tier === 'potato') return { maxBees: 1, showFlowerLabels: false, maxLeaves: 3 };
+  if (tier === 'low') return { maxBees: 3, showFlowerLabels: false, maxLeaves: 4 };
+  if (tier === 'medium') return { maxBees: 5, showFlowerLabels: true, maxLeaves: 5 };
+  return { maxBees: 8, showFlowerLabels: true, maxLeaves: 6 };
+}

@@ -48,3 +48,49 @@ describe('plant content', () => {
     ).toThrow(/Duplicate/);
   });
 });
+
+describe('pollination, seasons and adaptive plant density', () => {
+  it('pollination sets seeds with bees and loses them when covered or bee-free', async () => {
+    const { pollinationOutcome, plantLod } = await import('@/sim/plants');
+    const withBees = pollinationOutcome({ flowers: 4, bees: 2, covered: false });
+    expect(withBees.seeds).toBeGreaterThan(0);
+    expect(pollinationOutcome({ flowers: 4, bees: 2, covered: true }).seeds).toBe(0);
+    expect(pollinationOutcome({ flowers: 4, bees: 0, covered: false }).seeds).toBe(0);
+    expect(plantLod('potato').maxBees).toBeLessThan(plantLod('ultra').maxBees);
+    expect(plantLod('medium').showFlowerLabels).toBe(true);
+  });
+
+  it('seasons: short cold days slow growth and drop leaves; long warm days flower', async () => {
+    const { seasonState } = await import('@/sim/plants');
+    const summer = seasonState({ dayHours: 15, tempC: 24 });
+    const winter = seasonState({ dayHours: 6, tempC: -2 });
+    expect(summer.flowering).toBe(true);
+    expect(summer.leafDrop).toBe(false);
+    expect(summer.growth).toBeGreaterThan(winter.growth);
+    expect(winter.season).toBe('winter');
+    expect(winter.leafDrop).toBe(true);
+    expect(winter.growth).toBeGreaterThanOrEqual(0);
+    expect(winter.growth).toBeLessThanOrEqual(1);
+  });
+
+  it('flower anatomy and dispersal content validate and reject duplicates', async () => {
+    const { FLOWER_PARTS, SEED_DISPERSAL } = await import('@/content/plants');
+    const { validatePlantData } = await import('@/content/plantsSchema');
+    const parsed = validatePlantData({
+      stages: PLANT_STAGES,
+      facts: PLANT_FACTS,
+      flowerParts: FLOWER_PARTS,
+      dispersal: SEED_DISPERSAL,
+    });
+    expect(parsed.flowerParts).toHaveLength(4);
+    expect(parsed.dispersal.length).toBeGreaterThanOrEqual(3);
+    expect(() =>
+      validatePlantData({
+        stages: PLANT_STAGES,
+        facts: PLANT_FACTS,
+        flowerParts: FLOWER_PARTS,
+        dispersal: [SEED_DISPERSAL[0]!, SEED_DISPERSAL[0]!, SEED_DISPERSAL[1]!],
+      }),
+    ).toThrow(/Duplicate/);
+  });
+});
