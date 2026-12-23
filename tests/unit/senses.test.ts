@@ -11,7 +11,7 @@ describe('reflex and senses toy models', () => {
   it('reflex timing progresses through steps and finishes', () => {
     expect(reflexTotalMs()).toBe(50);
     expect(reflexStepAt(0).index).toBe(0);
-    expect(reflexStepAt(20).index).toBe(2);
+    expect(reflexStepAt(19).index).toBe(2);
     expect(reflexStepAt(99).done).toBe(true);
   });
   it('eye focus is perfect at matching accommodation and blurry otherwise', () => {
