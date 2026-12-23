@@ -1,42 +1,89 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
-import { appVersion } from '@/lib/version';
+import { useSettings } from '@/features/settings/useSettings';
+import { AppShell } from '@/app/shell/AppShell';
+import { HomePage } from '@/app/pages/HomePage';
+import { ExplorePage } from '@/app/pages/ExplorePage';
+import { MissionsPage } from '@/app/pages/MissionsPage';
+import { LibraryPage } from '@/app/pages/LibraryPage';
+import { KitGallery } from '@/app/pages/KitGallery';
+import { OnboardingDialog } from '@/features/onboarding/OnboardingDialog';
+import { OfflineBanner } from '@/design/states/States';
+
+type Route = 'home' | 'explore' | 'missions' | 'library' | 'kit';
+
+function readRoute(): Route {
+  if (typeof window === 'undefined') return 'home';
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  if (hash === '__kit' && import.meta.env.DEV) return 'kit';
+  if (hash === 'explore' || hash === 'missions' || hash === 'library') return hash;
+  if (window.location.pathname === '/__kit' && import.meta.env.DEV) return 'kit';
+  return 'home';
+}
 
 export function App() {
-  const { t, locale, setLocale, dir } = useI18n();
   if (typeof window !== 'undefined' && window.location.search.includes('demo=error')) {
     throw new Error('Demo error boundary trigger');
   }
+  const { t, setLocale, dir } = useI18n();
+  const settings = useSettings();
+  const [route, setRoute] = useState<Route>(() => readRoute());
   const [online, setOnline] = useState(true);
+
+  const prevLanguage = useRef(settings.language);
+  useEffect(() => {
+    if (prevLanguage.current !== settings.language) {
+      prevLanguage.current = settings.language;
+      setLocale(settings.language);
+    }
+  }, [settings.language, setLocale]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.theme = settings.theme;
+    root.dataset.density = settings.density;
+    root.dataset.reduceMotion = String(settings.reduceMotion);
+    root.lang = settings.language;
+    root.dir = settings.language === 'fa' ? 'rtl' : 'ltr';
+  }, [settings]);
 
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
     update();
     window.addEventListener('online', update);
     window.addEventListener('offline', update);
+    const onHash = () => setRoute(readRoute());
+    window.addEventListener('hashchange', onHash);
     return () => {
       window.removeEventListener('online', update);
       window.removeEventListener('offline', update);
+      window.removeEventListener('hashchange', onHash);
     };
   }, []);
 
+  const navigate = (next: Route) => {
+    setRoute(next);
+    window.history.replaceState(null, '', next === 'home' ? '#/' : `#/${next}`);
+  };
+
+  if (route === 'kit') return <KitGallery />;
+
+  const status = (
+    <>
+      <span>{t('app.name')}</span>
+      <span>{settings.language.toUpperCase()}</span>
+      <span>{settings.quality}</span>
+    </>
+  );
+
   return (
-    <main className="shell" dir={dir}>
-      {!online && (
-        <div className="banner" role="status">
-          {t('offline.banner')}
-        </div>
-      )}
-      <header className="topbar">
-        <h1>{t('app.name')}</h1>
-        <p>{t('app.tagline')}</p>
-        <button type="button" onClick={() => setLocale(locale === 'en' ? 'fa' : 'en')}>
-          {t('lang.switch')}
-        </button>
-      </header>
-      <section className="hero" aria-label={t('app.name')}>
-        <span className="version">{t('app.version', { version: appVersion })}</span>
-      </section>
-    </main>
+    <AppShell onHome={() => navigate('home')} status={status}>
+      {!online && <OfflineBanner message={t('offline.banner')} />}
+      {route === 'home' && <HomePage onNavigate={navigate} />}
+      {route === 'explore' && <ExplorePage />}
+      {route === 'missions' && <MissionsPage />}
+      {route === 'library' && <LibraryPage />}
+      <OnboardingDialog key={dir} />
+    </AppShell>
   );
 }

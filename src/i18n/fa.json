@@ -76,5 +76,6 @@
   "level.cell": "سلول",
   "level.organelle": "اندامک",
   "level.dna": "DNA / پروتئین",
-  "zoom.levelLabel": "سطح بزرگ‌نمایی"
+  "zoom.levelLabel": "سطح بزرگ‌نمایی",
+  "dismiss": "بستن"
 }

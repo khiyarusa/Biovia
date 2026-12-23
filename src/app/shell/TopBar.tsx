@@ -1,0 +1,30 @@
+import { useI18n } from '@/lib/i18n';
+import { useSettings, updateSettings } from '@/features/settings/useSettings';
+import { Button } from '@/design/components';
+import { appVersion } from '@/lib/version';
+
+export function TopBar({ onHome }: { onHome: () => void }) {
+  const { t, locale } = useI18n();
+  const settings = useSettings();
+  const toggleLang = () => {
+    const next = locale === 'en' ? 'fa' : 'en';
+    updateSettings({ language: next });
+  };
+  return (
+    <header className="topbar">
+      <button type="button" className="btn-ghost brand" onClick={onHome} aria-label={t('app.name')}>
+        <h1 className="brand" style={{ margin: 0 }}>
+          {t('app.name')}
+        </h1>
+      </button>
+      <span className="version">{t('app.version', { version: appVersion })}</span>
+      <span className="spacer" />
+      <Button onClick={toggleLang} aria-label={t('lang.label')} data-testid="lang-switch">
+        {t('lang.switch')}
+      </Button>
+      <span className="sr-only" data-testid="current-theme">
+        {settings.theme}
+      </span>
+    </header>
+  );
+}

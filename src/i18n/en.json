@@ -76,5 +76,6 @@
   "level.cell": "Cell",
   "level.organelle": "Organelle",
   "level.dna": "DNA / Protein",
-  "zoom.levelLabel": "Zoom level"
+  "zoom.levelLabel": "Zoom level",
+  "dismiss": "Dismiss"
 }

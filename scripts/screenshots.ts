@@ -1,4 +1,4 @@
-import { chromium } from '@playwright/test';
+import { chromium, type BrowserContext } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 
@@ -6,24 +6,103 @@ const stage = process.env.STAGE ?? '00';
 const outDir = `docs/screenshots/stage-${stage}`;
 mkdirSync(outDir, { recursive: true });
 
-const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173'], {
+const loaded = { version: 1, step: 0, completed: true };
+async function seed(context: BrowserContext, settings: Record<string, unknown>) {
+  await context.addInitScript(
+    ([s, o]) => {
+      localStorage.setItem('biovia:settings', JSON.stringify({ version: 1, data: s }));
+      localStorage.setItem('biovia:onboarding', JSON.stringify(o));
+    },
+    [settings, loaded],
+  );
+}
+
+const preview = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173'], {
   stdio: 'ignore',
 });
-await new Promise((r) => setTimeout(r, 1500));
+const dev = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', '5174'], {
+  stdio: 'ignore',
+});
+await new Promise((r) => setTimeout(r, 1800));
 
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-  await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
-  await page.screenshot({ path: `${outDir}/home-placeholder-desktop.png`, fullPage: true });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('http://127.0.0.1:4173/?lang=fa', { waitUntil: 'networkidle' });
-  await page.screenshot({ path: `${outDir}/home-placeholder-mobile.png`, fullPage: true });
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('http://127.0.0.1:4173/?demo=error', { waitUntil: 'networkidle' });
-  await page.screenshot({ path: `${outDir}/error-boundary.png`, fullPage: true });
+  if (stage === '00') {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+    await page.evaluate(() =>
+      localStorage.setItem(
+        'biovia:onboarding',
+        JSON.stringify({ version: 1, step: 0, completed: true }),
+      ),
+    );
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.screenshot({ path: `${outDir}/home-placeholder-desktop.png`, fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('http://127.0.0.1:4173/?lang=fa', { waitUntil: 'networkidle' });
+    await page.screenshot({ path: `${outDir}/home-placeholder-mobile.png`, fullPage: true });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('http://127.0.0.1:4173/?demo=error', { waitUntil: 'networkidle' });
+    await page.screenshot({ path: `${outDir}/error-boundary.png`, fullPage: true });
+  } else {
+    const base = 'http://127.0.0.1:4173';
+    // home fa light
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'fa', theme: 'light' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/`, { waitUntil: 'networkidle' });
+      await p.screenshot({ path: `${outDir}/home-fa-light.png`, fullPage: true });
+      await ctx.close();
+    }
+    // home en dark
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'en', theme: 'dark' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/`, { waitUntil: 'networkidle' });
+      await p.screenshot({ path: `${outDir}/home-en-dark.png`, fullPage: true });
+      await ctx.close();
+    }
+    // onboarding step2 fa
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await ctx.addInitScript(() => {
+        localStorage.setItem(
+          'biovia:settings',
+          JSON.stringify({ version: 1, data: { language: 'fa', theme: 'light' } }),
+        );
+        localStorage.removeItem('biovia:onboarding');
+      });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: /بعدی/ }).click();
+      await p.screenshot({ path: `${outDir}/onboarding-step2-fa.png`, fullPage: true });
+      await ctx.close();
+    }
+    // settings rtl
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'fa', theme: 'light' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'تنظیمات' }).click();
+      await p.screenshot({ path: `${outDir}/settings-rtl.png`, fullPage: true });
+      await ctx.close();
+    }
+    // kit gallery (dev route)
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const p = await ctx.newPage();
+      await p.goto('http://127.0.0.1:5174/__kit', { waitUntil: 'networkidle' });
+      await p.screenshot({ path: `${outDir}/kit-gallery.png`, fullPage: true });
+      await ctx.close();
+    }
+  }
   console.log('Screenshots written to', outDir);
 } finally {
   await browser.close();
-  server.kill();
+  preview.kill();
+  dev.kill();
 }
