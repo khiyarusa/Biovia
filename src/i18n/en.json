@@ -944,5 +944,9 @@
   "library.glossary": "Glossary",
   "glossary.title": "Glossary",
   "glossary.hint": "Hand-authored terms in Persian and English with plain definitions, examples and sources.",
-  "glossary.example": "Example"
+  "glossary.example": "Example",
+  "perf.diagnostics": "Performance",
+  "perf.tris": "Triangles",
+  "perf.draws": "Draw calls",
+  "perf.tier": "Tier"
 }

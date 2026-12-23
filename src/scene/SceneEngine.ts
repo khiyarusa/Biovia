@@ -22,6 +22,13 @@ import {
   type QualityTier,
 } from '@/features/quality/quality';
 
+export interface SceneStats {
+  triangles: number;
+  drawCalls: number;
+  fps: number;
+  tier: QualityTier;
+}
+
 export interface ProjectedLabel {
   id: string;
   x: number;
@@ -69,12 +76,20 @@ export class SceneEngine {
   private opts: SceneEngineOptions;
   private canvas: HTMLCanvasElement;
   private boundHandlers: Array<() => void> = [];
+  private stats: SceneStats;
+  private fpsFrames = 0;
+  private fpsSince = 0;
 
   constructor(canvas: HTMLCanvasElement, opts: SceneEngineOptions) {
     this.canvas = canvas;
     this.opts = opts;
     this.tier = opts.tier;
     this.manualTier = opts.manualTier;
+    this.stats = { triangles: 0, drawCalls: 0, fps: 0, tier: opts.tier };
+  }
+
+  getStats(): SceneStats {
+    return { ...this.stats, tier: this.tier };
   }
 
   async init(): Promise<void> {
@@ -387,6 +402,19 @@ export class SceneEngine {
         }
       }
       this.render();
+      this.fpsFrames++;
+      const sampleNow = performance.now();
+      if (this.fpsSince === 0) this.fpsSince = sampleNow;
+      if (sampleNow - this.fpsSince >= 500) {
+        this.stats = {
+          triangles: this.renderer?.info.render.triangles ?? 0,
+          drawCalls: this.renderer?.info.render.calls ?? 0,
+          fps: Math.round((this.fpsFrames * 1000) / (sampleNow - this.fpsSince)),
+          tier: this.tier,
+        };
+        this.fpsFrames = 0;
+        this.fpsSince = sampleNow;
+      }
     }
   };
 

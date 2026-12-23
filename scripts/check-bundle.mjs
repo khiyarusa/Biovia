@@ -26,6 +26,11 @@ console.log(
 if (!entry.length) throw new Error('Could not find entry JS in dist/index.html');
 if (entrySize > 120 * 1024)
   throw new Error('Initial JS bundle exceeds 120KB gzip budget (entry only)');
+const threeD = js.find((f) => /Explore3D-.*\.js$/.test(f));
+if (threeD && gz([threeD]) > 180 * 1024)
+  throw new Error('Explore 3D chunk exceeds 180KB gzip budget');
+const css = assets.filter((f) => f.endsWith('.css'));
+if (css.length && gz(css) > 25 * 1024) throw new Error('CSS exceeds 25KB gzip budget');
 if (lazySize > 1500 * 1024) throw new Error('Lazy chunks exceed 1500KB gzip budget');
 const sw = readFileSync('dist/sw.js', 'utf8');
 const offlineSource = readFileSync('src/lib/offline.ts', 'utf8');

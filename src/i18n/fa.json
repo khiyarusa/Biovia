@@ -944,5 +944,9 @@
   "library.glossary": "واژه‌نامه",
   "glossary.title": "واژه‌نامه",
   "glossary.hint": "واژه‌های دست‌نویس فارسی و انگلیسی با تعریف ساده، نمونه و منبع.",
-  "glossary.example": "نمونه"
+  "glossary.example": "نمونه",
+  "perf.diagnostics": "کارایی",
+  "perf.tris": "مثلث‌ها",
+  "perf.draws": "فراخوانی رسم",
+  "perf.tier": "سطح"
 }

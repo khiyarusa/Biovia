@@ -3,7 +3,7 @@ import { useI18n } from '@/lib/i18n';
 import { useSettings } from '@/features/settings/useSettings';
 import { pickInitialTier, type QualityTier } from '@/features/quality/quality';
 import { detectCapabilities } from '@/scene/capabilities';
-import { SceneEngine, type ProjectedLabel } from '@/scene/SceneEngine';
+import { SceneEngine, type ProjectedLabel, type SceneStats } from '@/scene/SceneEngine';
 import { Fallback2D } from '@/scene/Fallback2D';
 import { LoadingSkeleton, ErrorState } from '@/design/states/States';
 import { Button, Panel, Progress, Slider, Toggle } from '@/design/components';
@@ -40,8 +40,17 @@ export default function Explore3D() {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [backend, setBackend] = useState('WebGL2');
+  const [stats, setStats] = useState<SceneStats | null>(null);
   const caps = useMemo(() => detectCapabilities(), []);
   const lastLabelPush = useRef(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const s = engineRef.current?.getStats();
+      if (s) setStats(s);
+    }, 500);
+    return () => window.clearInterval(id);
+  }, []);
 
   const selectPart = useCallback((id: string) => {
     setSelected(id);
@@ -267,6 +276,14 @@ export default function Explore3D() {
             <span className="badge">
               {t('scale.label')} {t('honesty.illustrative')}
             </span>
+            <details data-testid="perf-diagnostics" style={{ fontSize: 'var(--text-small)' }}>
+              <summary>{t('perf.diagnostics')}</summary>
+              <p>
+                {t('perf.tris')}: {stats?.triangles ?? 0} · {t('perf.draws')}:{' '}
+                {stats?.drawCalls ?? 0} · FPS: {stats?.fps ?? 0} · {t('perf.tier')}:{' '}
+                {stats?.tier ?? tier}
+              </p>
+            </details>
             <Button
               variant="primary"
               onClick={() => setShowMore((v) => !v)}

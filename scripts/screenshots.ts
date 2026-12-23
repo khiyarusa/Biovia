@@ -490,6 +490,58 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '36' || stage === '37') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Settings', exact: true }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/a11y-settings.png`, fullPage: true });
+      await ctx.close();
+    }
+    if (stage === '37') {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, {
+        language: 'en',
+        theme: 'light',
+        quality: 'high',
+        highContrast: true,
+        largeText: true,
+        colorblindSafe: true,
+      });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/high-contrast.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/`, { waitUntil: 'networkidle' });
+      await p.keyboard.press('Tab');
+      await p.keyboard.press('Tab');
+      await p.keyboard.press('Tab');
+      await p.waitForTimeout(150);
+      await p.screenshot({ path: `${outDir}/keyboard-focus.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 850 } });
+      await seed(ctx, { language: 'en', theme: 'dark', quality: 'medium' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/body`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(1800);
+      const diag = p.getByTestId('perf-diagnostics');
+      if (await diag.isVisible()) await diag.click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/perf-diagnostics.png`, fullPage: true });
+      await ctx.close();
+    }
   } else if (stage === '34' || stage === '35') {
     const base = 'http://127.0.0.1:4173';
     for (const [lang, theme, name, query] of [

@@ -102,6 +102,7 @@ export function pickInitialTier(opts: {
   if ((opts.deviceMemory ?? 8) <= 2) return 'potato';
   if ((opts.hardwareConcurrency ?? 8) <= 2) return 'low';
   if ((opts.deviceMemory ?? 8) <= 4) return 'medium';
+  if ((opts.hardwareConcurrency ?? 8) <= 4) return 'medium';
   return 'high';
 }
 
