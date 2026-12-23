@@ -490,6 +490,31 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '24' || stage === '25') {
+    const base = 'http://127.0.0.1:4173';
+    const shoot = async (
+      lang: 'en' | 'fa',
+      theme: 'light' | 'dark',
+      name: string,
+      tab?: string,
+    ) => {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: lang, theme, quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/explore/micro`, {
+        waitUntil: 'networkidle',
+      });
+      if (tab) await p.getByRole('tab', { name: tab, exact: true }).click();
+      await p.waitForTimeout(250);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    };
+    await shoot('en', 'light', 'bacteria-colony.png');
+    await shoot('en', 'dark', 'virus-cycle.png', 'Virus cycle');
+    await shoot('en', 'light', 'resistance-sim.png', 'Antibiotic resistance');
+    if (stage === '25') {
+      await shoot('fa', 'dark', 'microbiome-fa.png', 'روده و میکروبیوم');
+    }
   } else if (stage === '22' || stage === '23') {
     const base = 'http://127.0.0.1:4173';
     const shoot = async ({

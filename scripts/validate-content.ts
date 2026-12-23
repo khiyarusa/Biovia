@@ -8,6 +8,14 @@ import { validateCellData } from '../src/content/cellsSchema';
 import { CELL_TYPES, ORGANELLES, MISCONCEPTIONS } from '../src/content/cells';
 import { validateEvolutionData } from '../src/content/evolutionSchema';
 import { TREE_NODES, FOSSILS, MYTHS } from '../src/content/evolution';
+import { validateMicroData } from '../src/content/microSchema';
+import {
+  BACTERIA_SHAPES,
+  BACTERIA_STRUCTURES,
+  GROWTH_EXAMPLES,
+  VIRUS_CYCLE,
+  VIRUS_CELL_COMPARE,
+} from '../src/content/micro';
 
 const entities = validateEntities(JSON.parse(readFileSync('content/fixture.json', 'utf8')));
 const atlas = validateAtlas(ATLAS_ITEMS);
@@ -18,6 +26,13 @@ const cells = validateCellData({
   misconceptions: MISCONCEPTIONS,
 });
 const evolution = validateEvolutionData({ tree: TREE_NODES, fossils: FOSSILS, myths: MYTHS });
+const micro = validateMicroData({
+  shapes: BACTERIA_SHAPES,
+  structures: BACTERIA_STRUCTURES,
+  growth: GROWTH_EXAMPLES,
+  cycle: VIRUS_CYCLE,
+  compare: VIRUS_CELL_COMPARE,
+});
 const enKeys = Object.keys(JSON.parse(readFileSync('src/i18n/en.json', 'utf8')));
 const faKeys = Object.keys(JSON.parse(readFileSync('src/i18n/fa.json', 'utf8')));
 const missingFa = enKeys.filter((k) => !faKeys.includes(k));
@@ -28,5 +43,5 @@ if (missingFa.length || missingEn.length) {
   );
 }
 console.log(
-  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${enKeys.length} i18n keys with parity.`,
+  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${enKeys.length} i18n keys with parity.`,
 );

@@ -1,0 +1,43 @@
+import { expect, test } from '@playwright/test';
+
+async function openMicro(page: import('@playwright/test').Page, fa = false) {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'biovia:onboarding',
+      JSON.stringify({ version: 1, step: 0, completed: true }),
+    );
+    localStorage.setItem(
+      'biovia:settings',
+      JSON.stringify({ version: 1, data: { language: 'en', theme: 'light' } }),
+    );
+  });
+  await page.goto(fa ? '/?lang=fa#/explore/micro' : '/#/explore/micro');
+}
+
+test('bacteria shapes, growth curve and virus cycle complete', async ({ page }) => {
+  await openMicro(page);
+  await expect(page.getByTestId('bacteria-growth')).toContainText('cells');
+  await page.getByRole('button', { name: 'Round bacteria' }).click();
+  await expect(page.getByTestId('structure-ribosomes')).toContainText('proteins');
+  await page.getByRole('tab', { name: 'Virus cycle' }).click();
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next stage' }).click();
+  await expect(page.getByTestId('virus-step')).toContainText('Release');
+  await expect(page.getByTestId('virus-complete')).toBeVisible();
+});
+
+test('antibiotic resistance sim responds to dose and adherence', async ({ page }) => {
+  await openMicro(page);
+  await page.getByRole('tab', { name: 'Antibiotic resistance' }).click();
+  await page.getByLabel('Share of doses taken').fill('100');
+  await expect(page.getByTestId('resistance-result')).toContainText('resistant');
+  await page.getByLabel('Drug dose').fill('0');
+  await expect(page.getByTestId('resistance-result')).toContainText('Day 10');
+});
+
+test('micro lab renders in Persian RTL', async ({ page }) => {
+  await openMicro(page, true);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByTestId('micro-lab')).toContainText('کاوش باکتری‌ها');
+  await page.getByRole('tab', { name: 'چرخهٔ ویروس' }).click();
+  await expect(page.getByTestId('virus-step')).toContainText('چسبیدن');
+});
