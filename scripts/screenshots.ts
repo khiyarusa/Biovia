@@ -490,6 +490,43 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '30' || stage === '31') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByTestId('quiz-start').click();
+      await p.getByTestId('quiz-option-0').click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/quiz-feedback.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'en', theme: 'dark', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/library`, { waitUntil: 'networkidle' });
+      await p.getByTestId('quiz-start').click();
+      for (let i = 0; i < 5; i++) {
+        await p.getByTestId('quiz-option-0').click();
+        await p.getByTestId('quiz-next').click();
+      }
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/quiz-results.png`, fullPage: true });
+      await ctx.close();
+    }
+    if (stage === '31') {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: 'fa', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa#/library`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'کارت‌ها', exact: true }).click();
+      await p.waitForTimeout(200);
+      await p.screenshot({ path: `${outDir}/flashcards-fa.png`, fullPage: true });
+      await ctx.close();
+    }
   } else if (stage === '28' || stage === '29') {
     const base = 'http://127.0.0.1:4173';
     const openMissionsCtx = async (lang: 'en' | 'fa', theme: 'light' | 'dark') => {

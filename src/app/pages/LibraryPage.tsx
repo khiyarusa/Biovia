@@ -1,21 +1,36 @@
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
-import { EmptyState } from '@/design/states/States';
 import { Button } from '@/design/components';
 import { SettingsPanel } from '@/features/settings/SettingsPanel';
+import { QuizSection } from '@/features/quiz/QuizSection';
+
+type LibraryView = 'quizzes' | 'settings';
 
 export function LibraryPage({ standaloneSettings = false }: { standaloneSettings?: boolean }) {
   const { t } = useI18n();
-  const [settingsOpen, setSettingsOpen] = useState(standaloneSettings);
+  const [view, setView] = useState<LibraryView>(standaloneSettings ? 'settings' : 'quizzes');
   return (
-    <main id="main-content" tabIndex={-1} className="hero-canvas">
-      <div className="stack" style={{ width: 'min(42rem, 100%)' }}>
-        <EmptyState
-          title={t('empty.title')}
-          body={t('empty.body')}
-          action={<Button onClick={() => setSettingsOpen(true)}>{t('settings.title')}</Button>}
-        />
-        {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
+    <main id="main-content" tabIndex={-1} className="cell-explorer" data-testid="library">
+      <div className="stack">
+        <div className="row" role="group" aria-label={t('library.views')}>
+          <h2 style={{ margin: 0, marginInlineEnd: 'auto' }}>{t('home.library')}</h2>
+          <Button
+            variant={view === 'quizzes' ? 'primary' : 'default'}
+            aria-pressed={view === 'quizzes'}
+            onClick={() => setView('quizzes')}
+          >
+            {t('library.quizzes')}
+          </Button>
+          <Button
+            variant={view === 'settings' ? 'primary' : 'default'}
+            aria-pressed={view === 'settings'}
+            onClick={() => setView('settings')}
+          >
+            {t('settings.title')}
+          </Button>
+        </div>
+        {view === 'quizzes' && <QuizSection />}
+        {view === 'settings' && <SettingsPanel onClose={() => setView('quizzes')} />}
       </div>
     </main>
   );

@@ -99,7 +99,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 27 — Plant Biology: Photosynthesis, Growth & Life Cycles (Part B — complete, harden & prove) — `docs/stages/stage-27.md`
 - [x] Stage 28 — Missions, Learning Paths & Guided Discovery (Part A — core build) — `docs/stages/stage-28.md`
 - [x] Stage 29 — Missions, Learning Paths & Guided Discovery (Part B — complete, harden & prove) — `docs/stages/stage-29.md`
-- [ ] Stage 30 — Quizzes, Assessment & Spaced Repetition (Part A — core build) — `docs/stages/stage-30.md`
+- [x] Stage 30 — Quizzes, Assessment & Spaced Repetition (Part A — core build) — `docs/stages/stage-30.md`
 - [ ] Stage 31 — Quizzes, Assessment & Spaced Repetition (Part B — complete, harden & prove) — `docs/stages/stage-31.md`
 - [ ] Stage 32 — Free Lab, Gallery & Creator Corner (Part A — core build) — `docs/stages/stage-32.md`
 - [ ] Stage 33 — Free Lab, Gallery & Creator Corner (Part B — complete, harden & prove) — `docs/stages/stage-33.md`
@@ -225,6 +225,7 @@ Why things are the way they are, so they are not re-argued weekly.
 - 2026-12-23 (Stage 27): Pollination caps bees by quality tier (`plantLod`) and shows an empty state when no seeds form; seasons are a labelled mid-latitude deciduous toy.
 - 2026-12-23 (Stage 28): Missions use a tiny typed app-event bus and versioned local progress store; 30 missions ship across three paths. Fixed `App.readRoute` so `#/missions` and `#/library` no longer fall through to Explore on reload.
 - 2026-12-23 (Stage 29): Parent/teacher view is read-only and local-only with print CSS; adaptive density for Missions hides only secondary DOM blocks, never mission runner content.
+- 2026-12-23 (Stage 30): Quiz bank has 315 curated questions (32 hand-written core + 283 composed from existing sourced content records); stored in lazy LibraryPage chunk; LibraryPage moved to lazy route to stay under the 120 KB entry budget.
 
 - Home has three choices — Explore, Missions, Library — to prevent clutter creep
   - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
@@ -289,6 +290,7 @@ For whoever picks this up next, human or agent.
 | 27 | Plant Biology Part B | done | `docs/stage-reports/stage-27.md`, `docs/screenshots/stage-27/`, 146 unit + 3 plants E2E pass, CI green on stage commit |
 | 28 | Missions & Paths Part A | done | `docs/stage-reports/stage-28.md`, `docs/screenshots/stage-28/`, 152 unit + 2 missions E2E pass, CI green on stage commit |
 | 29 | Missions & Paths Part B | done | `docs/stage-reports/stage-29.md`, `docs/screenshots/stage-29/`, 154 unit + 3 missions E2E pass, CI green on stage commit |
+| 30 | Quizzes Part A | done | `docs/stage-reports/stage-30.md`, `docs/screenshots/stage-30/`, 158 unit + 3 quiz E2E pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -327,6 +329,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 27 | `docs/stage-reports/stage-27.md`, `docs/screenshots/stage-27/` | SVG/DOM; initial JS 92.2 KB gzip; plants chunk 5.6 KB gzip | Pollination bee/cover/anatomy/dispersal, seasons day/temp tree, validator + tier LOD + empty state; 146 unit + 3 plants E2E pass |
 | 2026-12-23 | 28 | `docs/stage-reports/stage-28.md`, `docs/screenshots/stage-28/` | DOM/SVG; initial JS 104.6 KB gzip | 3 paths / 30 missions, event-driven objectives, hints, XP/badges, versioned persistence, route fix; 152 unit + 2 missions E2E pass |
 | 2026-12-23 | 29 | `docs/stage-reports/stage-29.md`, `docs/screenshots/stage-29/` | DOM/SVG; initial JS 105.6 KB gzip | Mission validator + 30 missions, parent/teacher print summary, tier LOD, route ErrorBoundary; 154 unit + 3 missions E2E pass |
+| 2026-12-23 | 30 | `docs/stage-reports/stage-30.md`, `docs/screenshots/stage-30/` | DOM/SVG; initial JS 106.4 KB gzip; LibraryPage 12.4 KB gzip | 315-question tagged bank, quick/topic/timed exam modes, answer explanations + explorer links, validator; 158 unit + 3 quiz E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -357,6 +360,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 27 | `docs/stage-reports/stage-27.md`, `docs/screenshots/stage-27/` | SVG/DOM; initial JS 92.2 KB gzip; plants chunk 5.6 KB gzip | Pollination bee/cover/anatomy/dispersal, seasons day/temp tree, validator + tier LOD + empty state; 146 unit + 3 plants E2E pass |
 | 2026-12-23 | 28 | `docs/stage-reports/stage-28.md`, `docs/screenshots/stage-28/` | DOM/SVG; initial JS 104.6 KB gzip | 3 paths / 30 missions, event-driven objectives, hints, XP/badges, versioned persistence, route fix; 152 unit + 2 missions E2E pass |
 | 2026-12-23 | 29 | `docs/stage-reports/stage-29.md`, `docs/screenshots/stage-29/` | DOM/SVG; initial JS 105.6 KB gzip | Mission validator + 30 missions, parent/teacher print summary, tier LOD, route ErrorBoundary; 154 unit + 3 missions E2E pass |
+| 2026-12-23 | 30 | `docs/stage-reports/stage-30.md`, `docs/screenshots/stage-30/` | DOM/SVG; initial JS 106.4 KB gzip; LibraryPage 12.4 KB gzip | 315-question tagged bank, quick/topic/timed exam modes, answer explanations + explorer links, validator; 158 unit + 3 quiz E2E pass |
 
 ## Decision summary
 

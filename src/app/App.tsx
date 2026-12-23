@@ -1,17 +1,20 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { useSettings } from '@/features/settings/useSettings';
 import { AppShell } from '@/app/shell/AppShell';
 import { HomePage } from '@/app/pages/HomePage';
 import { ExplorePage } from '@/app/pages/ExplorePage';
 import { MissionsPage } from '@/app/pages/MissionsPage';
-import { LibraryPage } from '@/app/pages/LibraryPage';
 import { KitGallery } from '@/app/pages/KitGallery';
 import { OnboardingDialog } from '@/features/onboarding/OnboardingDialog';
-import { OfflineBanner } from '@/design/states/States';
+import { LoadingSkeleton, OfflineBanner } from '@/design/states/States';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { subscribeAppEvents } from '@/lib/events';
 import { dispatchProgressEvent } from '@/features/missions/progress';
+
+const LibraryPage = lazy(() =>
+  import('@/app/pages/LibraryPage').then((m) => ({ default: m.LibraryPage })),
+);
 
 type Route = 'home' | 'explore' | 'missions' | 'library' | 'kit';
 
@@ -111,7 +114,23 @@ export function App() {
           <MissionsPage />
         </ErrorBoundary>
       )}
-      {route === 'library' && <LibraryPage />}
+      {route === 'library' && (
+        <ErrorBoundary
+          fallbackTitle={t('error.title')}
+          fallbackBody={t('error.body')}
+          retryLabel={t('error.retry')}
+        >
+          <Suspense
+            fallback={
+              <main id="main-content" tabIndex={-1} className="hero-canvas">
+                <LoadingSkeleton label={t('loading.label')} />
+              </main>
+            }
+          >
+            <LibraryPage />
+          </Suspense>
+        </ErrorBoundary>
+      )}
       <OnboardingDialog key={dir} />
     </AppShell>
   );
