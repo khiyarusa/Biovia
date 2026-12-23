@@ -84,7 +84,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 12 — Genetics Lab: Inheritance, Punnett, Pedigree & Traits (Part A — core build) — `docs/stages/stage-12.md`
 - [x] Stage 13 — Genetics Lab: Inheritance, Punnett, Pedigree & Traits (Part B — complete, harden & prove) — `docs/stages/stage-13.md`
 - [x] Stage 14 — Physiology I: Heart, Circulation & Blood (Part A — core build) — `docs/stages/stage-14.md`
-- [ ] Stage 15 — Physiology I: Heart, Circulation & Blood (Part B — complete, harden & prove) — `docs/stages/stage-15.md`
+- [x] Stage 15 — Physiology I: Heart, Circulation & Blood (Part B — complete, harden & prove) — `docs/stages/stage-15.md`
 - [ ] Stage 16 — Physiology II: Brain, Neurons, Senses & Reflexes (Part A — core build) — `docs/stages/stage-16.md`
 - [ ] Stage 17 — Physiology II: Brain, Neurons, Senses & Reflexes (Part B — complete, harden & prove) — `docs/stages/stage-17.md`
 - [ ] Stage 18 — Physiology III: Digestion, Breathing, Immune & Endocrine (Part A — core build) — `docs/stages/stage-18.md`
@@ -296,6 +296,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 12 | `docs/stage-reports/stage-12.md`, `docs/screenshots/stage-12/` | DOM tables; initial JS 98.2 KB gzip | Traits library, mono/di Punnett, seeded breeding + chi-square-lite; 88 unit + 4 genetics E2E pass |
 | 2026-12-23 | 13 | `docs/stage-reports/stage-13.md`, `docs/screenshots/stage-13/` | DOM/SVG pedigree; JS <100 KB gzip | Pedigree builder, genotype inference, family-risk explainer with disclaimer; 91 unit + 5 genetics E2E pass |
 | 2026-12-23 | 14 | `docs/stage-reports/stage-14.md`, `docs/screenshots/stage-14/` | SVG/DOM; initial JS 103.2 KB gzip | Heart toy model, ECG, stenosis, red-cell follow; 96 unit + 2 physiology E2E pass |
+| 2026-12-23 | 15 | `docs/stage-reports/stage-15.md`, `docs/screenshots/stage-15/` | SVG/DOM; initial JS ~103 KB gzip | Blood fractions, cell counts, BP cuff explainer with not-medical-advice notice; 100 unit + 3 physiology E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -311,6 +312,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 12 | `docs/stage-reports/stage-12.md`, `docs/screenshots/stage-12/` | DOM tables; initial JS 98.2 KB gzip | Traits library, mono/di Punnett, seeded breeding + chi-square-lite; 88 unit + 4 genetics E2E pass |
 | 2026-12-23 | 13 | `docs/stage-reports/stage-13.md`, `docs/screenshots/stage-13/` | DOM/SVG pedigree; JS <100 KB gzip | Pedigree builder, genotype inference, family-risk explainer with disclaimer; 91 unit + 5 genetics E2E pass |
 | 2026-12-23 | 14 | `docs/stage-reports/stage-14.md`, `docs/screenshots/stage-14/` | SVG/DOM; initial JS 103.2 KB gzip | Heart toy model, ECG, stenosis, red-cell follow; 96 unit + 2 physiology E2E pass |
+| 2026-12-23 | 15 | `docs/stage-reports/stage-15.md`, `docs/screenshots/stage-15/` | SVG/DOM; initial JS ~103 KB gzip | Blood fractions, cell counts, BP cuff explainer with not-medical-advice notice; 100 unit + 3 physiology E2E pass |
 
 ## Decision summary
 

@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { Tabs } from '@/design/components';
 import { HeartLab } from '@/features/physio/HeartLab';
+import { BloodLab } from '@/features/physio/BloodLab';
 
-type PhysioTab = 'heart';
+type PhysioTab = 'heart' | 'blood';
 
 export function PhysiologyLab() {
   const { t } = useI18n();
@@ -14,9 +15,15 @@ export function PhysiologyLab() {
         label={t('physio.tabs')}
         value={tab}
         onChange={setTab}
-        tabs={[{ id: 'heart', label: t('physio.tab.heart') }]}
+        tabs={[
+          { id: 'heart', label: t('physio.tab.heart') },
+          { id: 'blood', label: t('physio.tab.blood') },
+        ]}
       />
-      <div style={{ marginBlockStart: '0.75rem' }}>{tab === 'heart' && <HeartLab />}</div>
+      <div style={{ marginBlockStart: '0.75rem' }}>
+        {tab === 'heart' && <HeartLab />}
+        {tab === 'blood' && <BloodLab />}
+      </div>
     </section>
   );
 }

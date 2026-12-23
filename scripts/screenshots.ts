@@ -363,6 +363,26 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '15') {
+    const base = 'http://127.0.0.1:4173';
+    for (const [lang, theme, name] of [
+      ['en', 'light', 'blood-explorer-en.png'],
+      ['fa', 'dark', 'blood-pressure-fa.png'],
+    ] as const) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: lang, theme, quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/explore/physiology`, {
+        waitUntil: 'networkidle',
+      });
+      await p.getByRole('tab', { name: lang === 'fa' ? 'خون و فشار' : 'Blood & pressure' }).click();
+      await p
+        .getByRole('button', { name: lang === 'fa' ? 'باد کردن کاف' : 'Inflate cuff' })
+        .click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light

@@ -32,3 +32,14 @@ test('heart lab renders in Persian RTL', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.getByTestId('physiology-lab')).toContainText('مدل اسباب‌بازی قلب');
 });
+
+test('blood fractions and blood pressure cuff explainer work', async ({ page }) => {
+  await openPhys(page);
+  await page.getByRole('tab', { name: 'Blood & pressure' }).click();
+  await expect(page.getByText(/Red cells outnumber white cells/)).toBeVisible();
+  const result = page.getByTestId('bp-result');
+  await expect(result).toContainText('115/75');
+  await page.getByRole('button', { name: 'Inflate cuff' }).click();
+  await expect(page.getByText(/Cuff above systolic/)).toBeVisible();
+  await expect(page.getByText('Not medical advice').first()).toBeVisible();
+});
