@@ -1,0 +1,750 @@
+import { useMemo, useState } from 'react';
+import { useI18n } from '@/lib/i18n';
+import { Button, Panel, Slider, Tabs, Tooltip } from '@/design/components';
+import {
+  CELL_TYPES,
+  MISCONCEPTIONS,
+  ORGANELLES,
+  type CellTypeId,
+  type Organelle,
+} from '@/content/cells';
+import {
+  DEFAULT_TRANSPORT,
+  simulateTransport,
+  type TransportInputs,
+  type TransportMode,
+} from '@/sim/transport';
+
+const SHAPE_POS: Record<string, [number, number]> = {
+  nucleus: [150, 120],
+  mitochondria: [245, 95],
+  ribosome: [205, 185],
+  er: [110, 185],
+  golgi: [285, 165],
+  lysosome: [245, 230],
+  vacuole: [185, 225],
+  chloroplast: [95, 95],
+  'cell-wall': [210, 150],
+  membrane: [210, 150],
+  cytoskeleton: [300, 110],
+  flagellum: [355, 150],
+};
+
+const ZOOM_ICON: Record<string, string> = {
+  nucleus: '◉',
+  mitochondria: '⬭',
+  ribosome: '••',
+  er: '≋',
+  golgi: '☰',
+  lysosome: '●',
+  vacuole: '○',
+  chloroplast: '❋',
+  'cell-wall': '▢',
+  membrane: '◯',
+  cytoskeleton: '⋈',
+  flagellum: '〰',
+};
+
+const labelOf = (o: Organelle, locale: 'en' | 'fa') => o.plainName[locale];
+const honestyKey = (label: string) =>
+  ({
+    'Verified fact': 'verified',
+    Simplification: 'simplification',
+    Illustrative: 'illustrative',
+    Estimate: 'estimate',
+  })[label] ?? 'verified';
+
+export function CellExplorer() {
+  const { t, locale } = useI18n();
+  const [cellType, setCellType] = useState<CellTypeId>('animal');
+  const [selectedId, setSelectedId] = useState<string>('nucleus');
+  const [cutaway, setCutaway] = useState(true);
+  const [zoomed, setZoomed] = useState(false);
+  const [compare, setCompare] = useState(false);
+  const [mode, setMode] = useState<TransportMode>('diffusion');
+  const [outside, setOutside] = useState(DEFAULT_TRANSPORT.outside);
+  const [inside, setInside] = useState(DEFAULT_TRANSPORT.inside);
+  const [tonicity, setTonicity] = useState(DEFAULT_TRANSPORT.tonicity);
+  const [atp, setAtp] = useState(DEFAULT_TRANSPORT.atp);
+
+  const type = CELL_TYPES.find((c) => c.id === cellType) ?? CELL_TYPES[0]!;
+  const present = useMemo(() => ORGANELLES.filter((o) => o.presentIn[cellType]), [cellType]);
+  const selected =
+    ORGANELLES.find((o) => o.id === selectedId && o.presentIn[cellType]) ?? present[0]!;
+  const inputs: TransportInputs = {
+    mode,
+    outside,
+    inside,
+    tonicity,
+    atp,
+    hasCellWall: cellType !== 'animal',
+  };
+  const result = simulateTransport(inputs);
+  const myth = MISCONCEPTIONS.find((m) => m.organelleId === selected.id);
+
+  const choose = (id: string) => {
+    setSelectedId(id);
+    setZoomed(true);
+  };
+
+  const resetTransport = () => {
+    setOutside(DEFAULT_TRANSPORT.outside);
+    setInside(DEFAULT_TRANSPORT.inside);
+    setTonicity(DEFAULT_TRANSPORT.tonicity);
+    setAtp(DEFAULT_TRANSPORT.atp);
+  };
+
+  return (
+    <section className="cell-explorer" data-testid="cell-explorer">
+      <div className="row" role="group" aria-label={t('cell.typeLabel')}>
+        {CELL_TYPES.map((ct) => (
+          <Button
+            key={ct.id}
+            variant={cellType === ct.id ? 'primary' : 'default'}
+            aria-pressed={cellType === ct.id}
+            onClick={() => {
+              setCellType(ct.id);
+              setZoomed(false);
+            }}
+          >
+            {ct.name[locale]}
+          </Button>
+        ))}
+        <Button onClick={() => setCompare((v) => !v)} aria-expanded={compare}>
+          {t('cell.compare')}
+        </Button>
+        <Button onClick={() => setCutaway((v) => !v)} aria-pressed={cutaway}>
+          {t('cell.cutaway')}: {cutaway ? t('settings.on') : t('settings.off')}
+        </Button>
+      </div>
+      <p style={{ marginBlock: '0.5rem' }}>{type.summary[locale]}</p>
+
+      {compare && (
+        <div style={{ overflow: 'auto' }}>
+          <table className="compare-table" data-testid="cell-compare">
+            <caption>{t('cell.compareCaption')}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{t('cell.organelle')}</th>
+                {CELL_TYPES.map((ct) => (
+                  <th key={ct.id} scope="col">
+                    {ct.name[locale]}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {ORGANELLES.map((o) => (
+                <tr key={o.id}>
+                  <th scope="row">{labelOf(o, locale)}</th>
+                  {CELL_TYPES.map((ct) => (
+                    <td key={ct.id}>
+                      {o.presentIn[ct.id] ? '✓ ' + t('cell.present') : '— ' + t('cell.absent')}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div className="row" style={{ alignItems: 'flex-start', marginBlockStart: '0.75rem' }}>
+        <div className="cell-stage" style={{ flex: '1 1 22rem', position: 'relative' }}>
+          <svg
+            viewBox="0 0 420 300"
+            role="img"
+            aria-label={type.name[locale]}
+            style={{
+              inlineSize: '100%',
+              maxBlockSize: '22rem',
+              background: 'var(--color-surface-2)',
+              borderRadius: '1rem',
+            }}
+          >
+            <g
+              data-testid="cell-shape"
+              transform={zoomed ? 'translate(210 150) scale(1.45) translate(-210 -150)' : undefined}
+            >
+              {cellType === 'animal' && (
+                <ellipse
+                  cx="210"
+                  cy="150"
+                  rx="170"
+                  ry="115"
+                  fill="#fde7e9"
+                  stroke="#60a5fa"
+                  strokeWidth="6"
+                  onClick={() => choose('membrane')}
+                />
+              )}
+              {cellType === 'plant' && (
+                <rect
+                  x="35"
+                  y="35"
+                  width="350"
+                  height="230"
+                  rx="22"
+                  fill="#eaf7e1"
+                  stroke="#84cc16"
+                  strokeWidth="12"
+                  onClick={() => choose('cell-wall')}
+                />
+              )}
+              {cellType === 'bacteria' && (
+                <rect
+                  x="70"
+                  y="95"
+                  width="270"
+                  height="110"
+                  rx="55"
+                  fill="#fff1dc"
+                  stroke="#84cc16"
+                  strokeWidth="10"
+                  onClick={() => choose('cell-wall')}
+                />
+              )}
+              {(cellType === 'animal' || cellType === 'plant') && (
+                <ellipse
+                  cx="210"
+                  cy="150"
+                  rx={cellType === 'plant' ? 160 : 162}
+                  ry={cellType === 'plant' ? 102 : 108}
+                  fill="none"
+                  stroke="#60a5fa"
+                  strokeWidth={2}
+                  strokeDasharray="6 4"
+                />
+              )}
+              {cellType === 'bacteria' && (
+                <rect
+                  x="82"
+                  y="107"
+                  width="246"
+                  height="86"
+                  rx="43"
+                  fill="none"
+                  stroke="#60a5fa"
+                  strokeWidth="3"
+                  strokeDasharray="5 4"
+                />
+              )}
+
+              {present
+                .filter((o) => o.id === 'cytoskeleton')
+                .map((o) => (
+                  <g
+                    key={o.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={labelOf(o, locale)}
+                    onClick={() => choose(o.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') choose(o.id);
+                    }}
+                  >
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <line
+                        key={i}
+                        x1={80 + i * 55}
+                        y1={60}
+                        x2={120 + i * 55}
+                        y2={240}
+                        stroke={o.color}
+                        strokeWidth="1.2"
+                        opacity="0.7"
+                      />
+                    ))}
+                  </g>
+                ))}
+              {present
+                .filter((o) => o.id === 'vacuole')
+                .map((o) => {
+                  const [x, y] = SHAPE_POS.vacuole!;
+                  const r = cellType === 'plant' ? 52 : 18;
+                  return (
+                    <ellipse
+                      key={o.id}
+                      cx={cellType === 'plant' ? 195 : x}
+                      cy={cellType === 'plant' ? 160 : y}
+                      rx={cellType === 'plant' ? 70 : r}
+                      ry={cellType === 'plant' ? 62 : 12}
+                      fill={o.color}
+                      opacity="0.35"
+                      stroke={o.color}
+                      strokeWidth="2"
+                      onClick={() => choose(o.id)}
+                    />
+                  );
+                })}
+              {present
+                .filter((o) => o.id === 'er')
+                .map((o) => (
+                  <g
+                    key={o.id}
+                    onClick={() => choose(o.id)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={labelOf(o, locale)}
+                  >
+                    <path
+                      d="M70 165 Q95 150 120 165 T170 165"
+                      fill="none"
+                      stroke={o.color}
+                      strokeWidth="7"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M72 182 Q97 167 122 182 T172 182"
+                      fill="none"
+                      stroke={o.color}
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      opacity="0.8"
+                    />
+                  </g>
+                ))}
+              {present
+                .filter((o) => o.id === 'nucleus')
+                .map((o) => {
+                  const [x, y] = SHAPE_POS.nucleus!;
+                  return (
+                    <g
+                      key={o.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={labelOf(o, locale)}
+                      onClick={() => choose(o.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') choose(o.id);
+                      }}
+                    >
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="44"
+                        fill={o.color}
+                        opacity="0.85"
+                        stroke="#4c1d95"
+                        strokeWidth="3"
+                      />
+                      {cutaway && <circle cx={x} cy={y} r="17" fill="#4c1d95" opacity="0.55" />}
+                      <text x={x} y={y + 4} textAnchor="middle" fontSize="10" fill="#fff">
+                        {labelOf(o, locale)}
+                      </text>
+                    </g>
+                  );
+                })}
+              {present
+                .filter((o) => o.id === 'mitochondria')
+                .map((o) => {
+                  const [x, y] = SHAPE_POS.mitochondria!;
+                  return (
+                    <g
+                      key={o.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={labelOf(o, locale)}
+                      onClick={() => choose(o.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') choose(o.id);
+                      }}
+                    >
+                      <ellipse
+                        cx={x}
+                        cy={y}
+                        rx="30"
+                        ry="16"
+                        fill={o.color}
+                        opacity="0.85"
+                        stroke="#991b1b"
+                        strokeWidth="2"
+                      />
+                      {cutaway && (
+                        <path
+                          d={`M${x - 18} ${y} q9 -10 18 0 t18 0`}
+                          fill="none"
+                          stroke="#fee2e2"
+                          strokeWidth="2"
+                        />
+                      )}
+                    </g>
+                  );
+                })}
+              {present
+                .filter((o) => o.id === 'chloroplast')
+                .map((o) => {
+                  const [x, y] = SHAPE_POS.chloroplast!;
+                  return (
+                    <g
+                      key={o.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={labelOf(o, locale)}
+                      onClick={() => choose(o.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') choose(o.id);
+                      }}
+                    >
+                      <ellipse
+                        cx={x}
+                        cy={y}
+                        rx="30"
+                        ry="17"
+                        fill={o.color}
+                        opacity="0.85"
+                        stroke="#166534"
+                        strokeWidth="2"
+                      />
+                      {cutaway &&
+                        [0, 1, 2].map((i) => (
+                          <line
+                            key={i}
+                            x1={x - 14 + i * 14}
+                            y1={y - 8}
+                            x2={x - 14 + i * 14}
+                            y2={y + 8}
+                            stroke="#dcfce7"
+                            strokeWidth="3"
+                          />
+                        ))}
+                    </g>
+                  );
+                })}
+              {present
+                .filter((o) => o.id === 'golgi')
+                .map((o) => {
+                  const [x, y] = SHAPE_POS.golgi!;
+                  return (
+                    <g
+                      key={o.id}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={labelOf(o, locale)}
+                      onClick={() => choose(o.id)}
+                    >
+                      <path
+                        d={`M${x - 22} ${y - 10} q22 -8 44 0`}
+                        stroke={o.color}
+                        strokeWidth="5"
+                        fill="none"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d={`M${x - 18} ${y} q18 -6 36 0`}
+                        stroke={o.color}
+                        strokeWidth="5"
+                        fill="none"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d={`M${x - 14} ${y + 10} q14 -5 28 0`}
+                        stroke={o.color}
+                        strokeWidth="5"
+                        fill="none"
+                        strokeLinecap="round"
+                      />
+                    </g>
+                  );
+                })}
+              {present
+                .filter((o) => o.id === 'lysosome')
+                .map((o) => {
+                  const [x, y] = SHAPE_POS.lysosome!;
+                  return (
+                    <circle
+                      key={o.id}
+                      cx={x}
+                      cy={y}
+                      r="13"
+                      fill={o.color}
+                      stroke="#3f6212"
+                      strokeWidth="2"
+                      onClick={() => choose(o.id)}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={labelOf(o, locale)}
+                    />
+                  );
+                })}
+              {present
+                .filter((o) => o.id === 'ribosome')
+                .map((o) => (
+                  <g
+                    key={o.id}
+                    onClick={() => choose(o.id)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={labelOf(o, locale)}
+                  >
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <circle
+                        key={i}
+                        cx={195 + (i % 3) * 14}
+                        cy={180 + Math.floor(i / 3) * 14}
+                        r="3.5"
+                        fill={o.color}
+                      />
+                    ))}
+                  </g>
+                ))}
+              {present
+                .filter((o) => o.id === 'flagellum')
+                .map((o) => (
+                  <path
+                    key={o.id}
+                    d="M340 150 q25 -25 45 0 t35 0"
+                    fill="none"
+                    stroke={o.color}
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    onClick={() => choose(o.id)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={labelOf(o, locale)}
+                  >
+                    <animate
+                      attributeName="d"
+                      dur="1.4s"
+                      repeatCount="indefinite"
+                      values="M340 150 q25 -25 45 0 t35 0;M340 150 q25 25 45 0 t35 0;M340 150 q25 -25 45 0 t35 0"
+                    />
+                  </path>
+                ))}
+            </g>
+          </svg>
+          <div
+            className="row"
+            style={{ justifyContent: 'space-between', marginBlockStart: '0.25rem' }}
+          >
+            <span className="badge" data-testid="scale-bar">
+              {t('cell.scaleBar')}: {type.sizeRange.min}–{type.sizeRange.max} {type.sizeRange.unit}{' '}
+              <span>
+                {t(`honesty.${honestyKey(type.sizeRange.label)}` as Parameters<typeof t>[0])}
+              </span>
+            </span>
+            <span className="badge">
+              {t('cell.illustrative')}: {t('honesty.illustrative')}
+            </span>
+          </div>
+          <div
+            className="row"
+            style={{ marginBlockStart: '0.4rem' }}
+            role="group"
+            aria-label={t('cell.organelleList')}
+          >
+            {present.map((o) => (
+              <Tooltip key={o.id} label={labelOf(o, locale)}>
+                <Button
+                  variant={selected.id === o.id ? 'primary' : 'default'}
+                  aria-pressed={selected.id === o.id}
+                  onClick={() => {
+                    choose(o.id);
+                    setZoomed(true);
+                  }}
+                >
+                  <span aria-hidden="true">{ZOOM_ICON[o.id] ?? '•'}</span> {labelOf(o, locale)}
+                </Button>
+              </Tooltip>
+            ))}
+          </div>
+        </div>
+
+        <aside
+          className="stack"
+          style={{ flex: '1 1 18rem', minInlineSize: '16rem' }}
+          data-testid="organelle-detail"
+        >
+          <Panel
+            title={zoomed ? `${t('cell.zoom')}: ${labelOf(selected, locale)}` : t('cell.organelle')}
+            onClose={zoomed ? () => setZoomed(false) : undefined}
+            closeLabel={t('cell.zoomOut')}
+          >
+            <div className="row" style={{ alignItems: 'center' }}>
+              <span style={{ fontSize: zoomed ? '3.5rem' : '2rem' }} aria-hidden="true">
+                {ZOOM_ICON[selected.id] ?? '•'}
+              </span>
+              <div>
+                <strong>{labelOf(selected, locale)}</strong>
+                <div style={{ fontStyle: 'italic', fontSize: 'var(--text-small)' }}>
+                  {selected.scientificName}
+                </div>
+              </div>
+            </div>
+            <p>{selected.function[locale]}</p>
+            <p className="badge">
+              {t(`honesty.${honestyKey(selected.function.label)}` as Parameters<typeof t>[0])}
+            </p>
+            <p style={{ fontSize: 'var(--text-small)' }}>{selected.funFact[locale]}</p>
+            {selected.note && (
+              <p className="banner" style={{ fontSize: 'var(--text-small)' }}>
+                {selected.note[locale]}
+              </p>
+            )}
+            {myth && (
+              <div className="state-card" data-testid="misconception-callout">
+                <strong>{t('cell.misconception')}</strong>
+                <p style={{ marginBlock: '0.25rem' }}>
+                  <s>{myth.myth[locale]}</s>
+                </p>
+                <p style={{ marginBlock: 0 }}>{myth.fact[locale]}</p>
+                <span className="badge">
+                  {t(`honesty.${honestyKey(myth.label)}` as Parameters<typeof t>[0])}
+                </span>
+              </div>
+            )}
+            <details style={{ marginBlockStart: '0.5rem', fontSize: 'var(--text-small)' }}>
+              <summary>{t('part.source')}</summary>
+              <p>{selected.function.source}</p>
+              {selected.note && <p>{type.sizeRange.source}</p>}
+            </details>
+          </Panel>
+        </aside>
+      </div>
+
+      <Panel title={t('transport.title')}>
+        <Tabs
+          label={t('transport.modes')}
+          value={mode}
+          onChange={(m) => setMode(m)}
+          tabs={[
+            { id: 'diffusion', label: t('transport.mode.diffusion') },
+            { id: 'osmosis', label: t('transport.mode.osmosis') },
+            { id: 'facilitated', label: t('transport.mode.facilitated') },
+            { id: 'active', label: t('transport.mode.active') },
+          ]}
+        />
+        <div style={{ marginBlockStart: '0.5rem' }}>
+          {mode !== 'osmosis' && (
+            <>
+              <Slider
+                label={t('transport.outside')}
+                value={outside}
+                min={0}
+                max={10}
+                step={0.5}
+                onChange={setOutside}
+                valueText={outside.toFixed(1)}
+              />
+              <Slider
+                label={t('transport.inside')}
+                value={inside}
+                min={0}
+                max={10}
+                step={0.5}
+                onChange={setInside}
+                valueText={inside.toFixed(1)}
+              />
+            </>
+          )}
+          {mode === 'osmosis' && (
+            <Slider
+              label={t('transport.tonicity')}
+              value={tonicity}
+              min={-1}
+              max={1}
+              step={0.1}
+              onChange={setTonicity}
+              valueText={
+                tonicity < -0.05
+                  ? t('transport.hypotonic')
+                  : tonicity > 0.05
+                    ? t('transport.hypertonic')
+                    : t('transport.isotonic')
+              }
+            />
+          )}
+          {(mode === 'active' || mode === 'facilitated') && (
+            <Slider
+              label={t('transport.atp')}
+              value={atp}
+              min={0}
+              max={100}
+              onChange={setAtp}
+              valueText={`${atp}%`}
+            />
+          )}
+        </div>
+        <div className="stack" data-testid="transport-result" aria-live="polite">
+          <div className="row">
+            <span className="badge">
+              {t('transport.rate')}: {result.rate}
+            </span>
+            <span className="badge">
+              {t('transport.direction')}:{' '}
+              {result.direction > 0
+                ? t('transport.in')
+                : result.direction < 0
+                  ? t('transport.out')
+                  : t('transport.none')}
+            </span>
+            <span className="badge">
+              {t('transport.atpUsed')}: {result.atpUsed}%
+            </span>
+            <span className="badge">
+              {t('transport.volume')}: {result.cellVolume}×
+            </span>
+          </div>
+          <svg
+            viewBox="0 0 220 90"
+            role="img"
+            aria-label={t('transport.visual')}
+            style={{ inlineSize: 'min(220px, 100%)' }}
+          >
+            <rect
+              x="55"
+              y={45 - 28 * Math.min(1.2, result.cellVolume)}
+              width="110"
+              height={56 * Math.min(1.2, result.cellVolume)}
+              rx={cellType === 'bacteria' ? 28 : 20}
+              fill={cellType === 'plant' ? '#c6f6d5' : '#fde7e9'}
+              stroke={cellType === 'plant' ? '#84cc16' : '#60a5fa'}
+              strokeWidth="4"
+            />
+            {Array.from({ length: 5 }, (_, i) => (
+              <circle
+                key={i}
+                cx={result.direction >= 0 ? 20 + ((i * 19) % 40) : 200 - ((i * 19) % 40)}
+                cy={20 + i * 13}
+                r="4"
+                fill={mode === 'osmosis' ? '#0ea5e9' : '#f59e0b'}
+              >
+                <animate
+                  attributeName="cx"
+                  dur="1.2s"
+                  repeatCount="indefinite"
+                  values={result.direction >= 0 ? '15;55' : '205;165'}
+                />
+              </circle>
+            ))}
+          </svg>
+          <p>{result.explanation[locale]}</p>
+          <div className="row">
+            <Button onClick={resetTransport}>{t('transport.reset')}</Button>
+          </div>
+        </div>
+      </Panel>
+
+      <div style={{ marginBlockStart: '0.75rem' }} data-testid="misconception-cards">
+        <details>
+          <summary>
+            <strong>{t('cell.misconceptions')}</strong>
+          </summary>
+          <div className="kit-grid">
+            {MISCONCEPTIONS.map((m) => (
+              <article key={m.id} className="panel">
+                <p style={{ marginBlockEnd: '0.25rem' }}>
+                  <s>{m.myth[locale]}</s>
+                </p>
+                <p>{m.fact[locale]}</p>
+                <span className="badge">
+                  {t(`honesty.${honestyKey(m.label)}` as Parameters<typeof t>[0])}
+                </span>
+              </article>
+            ))}
+          </div>
+        </details>
+      </div>
+    </section>
+  );
+}

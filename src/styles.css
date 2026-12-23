@@ -342,3 +342,23 @@ input[type='range'] {
   color: var(--color-bg);
   font-size: var(--text-small);
 }
+.cell-explorer {
+  padding: var(--space-4);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  width: 100%;
+}
+.compare-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--text-small);
+}
+.compare-table th,
+.compare-table td {
+  border: 1px solid var(--color-border);
+  padding: 0.35rem 0.5rem;
+  text-align: start;
+}
+.cell-stage {
+  min-inline-size: 0;
+}

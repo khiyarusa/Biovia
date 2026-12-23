@@ -1,0 +1,341 @@
+export type CellTypeId = 'animal' | 'plant' | 'bacteria';
+export type CellLabel = 'Verified fact' | 'Simplification' | 'Illustrative' | 'Estimate';
+
+export interface Organelle {
+  id: string;
+  plainName: { en: string; fa: string };
+  scientificName: string;
+  function: { en: string; fa: string; label: CellLabel; source: string };
+  funFact: { en: string; fa: string };
+  color: string;
+  presentIn: Record<CellTypeId, boolean>;
+  note?: { en: string; fa: string };
+}
+
+export interface CellTypeInfo {
+  id: CellTypeId;
+  name: { en: string; fa: string };
+  sizeRange: { min: number; max: number; unit: string; label: CellLabel; source: string };
+  summary: { en: string; fa: string };
+  shape: 'round' | 'boxy' | 'rod';
+}
+
+export interface Misconception {
+  id: string;
+  myth: { en: string; fa: string };
+  fact: { en: string; fa: string };
+  label: CellLabel;
+  source: string;
+  organelleId?: string;
+}
+
+const SRC_BIO = 'OpenStax Biology 2e (openstax.org)';
+const SRC_ALBERTS = 'Alberts et al., Molecular Biology of the Cell (NCBI Bookshelf)';
+
+export const CELL_TYPES: CellTypeInfo[] = [
+  {
+    id: 'animal',
+    name: { en: 'Animal cell', fa: 'سلول جانوری' },
+    shape: 'round',
+    sizeRange: { min: 10, max: 30, unit: 'µm', label: 'Estimate', source: SRC_BIO },
+    summary: {
+      en: 'A flexible cell with a nucleus and membrane-bound organelles; no cell wall.',
+      fa: 'سلولی انعطاف‌پذیر با هسته و اندامک‌های غشادار؛ بدون دیوارهٔ سلولی.',
+    },
+  },
+  {
+    id: 'plant',
+    name: { en: 'Plant cell', fa: 'سلول گیاهی' },
+    shape: 'boxy',
+    sizeRange: { min: 10, max: 100, unit: 'µm', label: 'Estimate', source: SRC_BIO },
+    summary: {
+      en: 'A cell with a cellulose cell wall, chloroplasts and a large central vacuole.',
+      fa: 'سلولی با دیوارهٔ سلولی سلولزی، کلروپلاست و واکوئل مرکزی بزرگ.',
+    },
+  },
+  {
+    id: 'bacteria',
+    name: { en: 'Bacterial cell', fa: 'سلول باکتری' },
+    shape: 'rod',
+    sizeRange: { min: 1, max: 5, unit: 'µm', label: 'Estimate', source: SRC_BIO },
+    summary: {
+      en: 'A small cell without a nucleus; its DNA sits in the cytoplasm.',
+      fa: 'سلولی کوچک بدون هسته؛ DNA آن در سیتوپلاسم قرار دارد.',
+    },
+  },
+];
+
+export const ORGANELLES: Organelle[] = [
+  {
+    id: 'nucleus',
+    plainName: { en: 'Nucleus', fa: 'هسته' },
+    scientificName: 'Nucleus',
+    color: '#8b5cf6',
+    function: {
+      en: 'Stores most of the cell’s DNA and controls which genes are active.',
+      fa: 'بیشتر DNA سلول را نگه می‌دارد و کنترل می‌کند کدام ژن‌ها فعال باشند.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
+    funFact: {
+      en: 'The nucleus has pores that let molecules move in and out.',
+      fa: 'هسته منفذهایی دارد که رفت‌وآمد مولکول‌ها را ممکن می‌کند.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: false },
+    note: {
+      en: 'Bacteria have no nucleus; their DNA lies in a region called the nucleoid.',
+      fa: 'باکتری‌ها هسته ندارند؛ DNA آن‌ها در ناحیه‌ای به نام نوکلئوئید است.',
+    },
+  },
+  {
+    id: 'mitochondria',
+    plainName: { en: 'Mitochondria', fa: 'میتوکندری' },
+    scientificName: 'Mitochondrion',
+    color: '#ef4444',
+    function: {
+      en: 'Use oxygen to release most of the cell’s ATP energy during aerobic respiration.',
+      fa: 'با اکسیژن بیشتر ATP سلول را در تنفس هوازی آزاد می‌کنند.',
+      label: 'Simplification',
+      source: SRC_ALBERTS,
+    },
+    funFact: {
+      en: 'They have their own small DNA and divide inside the cell.',
+      fa: 'آن‌ها DNA کوچک خودشان را دارند و درون سلول تقسیم می‌شوند.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: false },
+  },
+  {
+    id: 'ribosome',
+    plainName: { en: 'Ribosomes', fa: 'ریبوزوم‌ها' },
+    scientificName: 'Ribosoma',
+    color: '#f59e0b',
+    function: {
+      en: 'Build proteins by following the instructions copied from DNA.',
+      fa: 'با پیروی از دستورهای رونویسی‌شده از DNA پروتئین می‌سازند.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
+    funFact: {
+      en: 'Ribosomes are found in every cell type, including bacteria.',
+      fa: 'ریبوزوم‌ها در همهٔ انواع سلول، از جمله باکتری‌ها، وجود دارند.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: true },
+  },
+  {
+    id: 'er',
+    plainName: { en: 'Endoplasmic reticulum', fa: 'شبکهٔ آندوپلاسمی' },
+    scientificName: 'Reticulum endoplasmicum',
+    color: '#14b8a6',
+    function: {
+      en: 'Folds and transports proteins and helps make lipids.',
+      fa: 'پروتئین‌ها را تا می‌زند و جابه‌جا می‌کند و به ساخت لیپیدها کمک می‌کند.',
+      label: 'Simplification',
+      source: SRC_ALBERTS,
+    },
+    funFact: {
+      en: 'Rough ER is studded with ribosomes; smooth ER is not.',
+      fa: 'شبکهٔ آندوپلاسمی زبر ریبوزوم دارد؛ شبکهٔ صاف ندارد.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: false },
+  },
+  {
+    id: 'golgi',
+    plainName: { en: 'Golgi apparatus', fa: 'دستگاه گلژی' },
+    scientificName: 'Apparatus Golgiensis',
+    color: '#ec4899',
+    function: {
+      en: 'Sorts, modifies and packs proteins into vesicles for transport.',
+      fa: 'پروتئین‌ها را دسته‌بندی، اصلاح و در وزیکول‌ها برای جابه‌جایی بسته‌بندی می‌کند.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
+    funFact: {
+      en: 'It looks like a stack of flattened pouches.',
+      fa: 'شبیه دسته‌ای از کیسه‌های پهن‌شده است.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: false },
+  },
+  {
+    id: 'lysosome',
+    plainName: { en: 'Lysosome', fa: 'لیزوزوم' },
+    scientificName: 'Lysosoma',
+    color: '#a3e635',
+    function: {
+      en: 'Breaks down worn-out parts and large molecules using enzymes.',
+      fa: 'با آنزیم‌ها بخش‌های فرسوده و مولکول‌های بزرگ را تجزیه می‌کند.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
+    funFact: {
+      en: 'It keeps digestive enzymes safely inside a membrane.',
+      fa: 'آنزیم‌های گوارشی را با خیال راحت داخل یک غشا نگه می‌دارد.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: false },
+  },
+  {
+    id: 'vacuole',
+    plainName: { en: 'Vacuole', fa: 'واکوئل' },
+    scientificName: 'Vacuolum',
+    color: '#38bdf8',
+    function: {
+      en: 'Stores water and other substances; the plant central vacuole also helps keep the cell firm.',
+      fa: 'آب و مواد دیگر را ذخیره می‌کند؛ واکوئل مرکزی گیاه به سفتی سلول هم کمک می‌کند.',
+      label: 'Simplification',
+      source: SRC_BIO,
+    },
+    funFact: {
+      en: 'A plant’s large central vacuole can take up most of the cell volume.',
+      fa: 'واکوئل مرکزی بزرگ گیاه می‌تواند بیشتر حجم سلول را بگیرد.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: false },
+    note: {
+      en: 'Animal cells have small vacuoles; the huge central vacuole is typical of plant cells.',
+      fa: 'سلول‌های جانوری واکوئل‌های کوچک دارند؛ واکوئل مرکزی بسیار بزرگ ویژهٔ سلول گیاهی است.',
+    },
+  },
+  {
+    id: 'chloroplast',
+    plainName: { en: 'Chloroplast', fa: 'کلروپلاست' },
+    scientificName: 'Chloroplastum',
+    color: '#22c55e',
+    function: {
+      en: 'Uses sunlight to make sugar from carbon dioxide and water.',
+      fa: 'با نور خورشید از کربن‌دی‌اکسید و آب قند می‌سازد.',
+      label: 'Verified fact',
+      source: SRC_BIO,
+    },
+    funFact: {
+      en: 'Chlorophyll inside chloroplasts gives plants their green color.',
+      fa: 'کلروفیل درون کلروپلاست‌ها رنگ سبز گیاهان را می‌سازد.',
+    },
+    presentIn: { animal: false, plant: true, bacteria: false },
+  },
+  {
+    id: 'cell-wall',
+    plainName: { en: 'Cell wall', fa: 'دیوارهٔ سلولی' },
+    scientificName: 'Paries cellularis',
+    color: '#84cc16',
+    function: {
+      en: 'A stiff outer layer that supports and protects plant and bacterial cells.',
+      fa: 'لایهٔ بیرونی سخت که از سلول‌های گیاهی و باکتری‌ها پشتیبانی و محافظت می‌کند.',
+      label: 'Verified fact',
+      source: SRC_BIO,
+    },
+    funFact: {
+      en: 'Plant cell walls are made mostly of cellulose; bacterial walls use peptidoglycan.',
+      fa: 'دیوارهٔ گیاهی بیشتر از سلولز و دیوارهٔ باکتری از پپتیدوگلیکان ساخته شده است.',
+    },
+    presentIn: { animal: false, plant: true, bacteria: true },
+  },
+  {
+    id: 'membrane',
+    plainName: { en: 'Cell membrane', fa: 'غشای سلولی' },
+    scientificName: 'Membrana cellularis',
+    color: '#60a5fa',
+    function: {
+      en: 'A selectively permeable boundary that controls what enters and leaves the cell.',
+      fa: 'مرزی نیمه‌تراوا که کنترل می‌کند چه چیزی وارد یا خارج شود.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
+    funFact: {
+      en: 'It is mainly a double layer of lipids with proteins embedded in it.',
+      fa: 'عمدتاً دولایه‌ای از لیپیدها با پروتئین‌های جای‌گرفته در آن است.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: true },
+  },
+  {
+    id: 'cytoskeleton',
+    plainName: { en: 'Cytoskeleton', fa: 'اسکلت سلولی' },
+    scientificName: 'Cytoskeleton',
+    color: '#94a3b8',
+    function: {
+      en: 'A network of fibres that gives the cell shape and helps move things inside it.',
+      fa: 'شبکه‌ای از رشته‌ها که به سلول شکل می‌دهد و جابه‌جایی درون آن را ممکن می‌کند.',
+      label: 'Simplification',
+      source: SRC_ALBERTS,
+    },
+    funFact: {
+      en: 'Some fibres act like tracks that motor proteins walk along.',
+      fa: 'برخی رشته‌ها مثل ریل‌اند و پروتئین‌های حرکتی روی آن‌ها راه می‌روند.',
+    },
+    presentIn: { animal: true, plant: true, bacteria: true },
+  },
+  {
+    id: 'flagellum',
+    plainName: { en: 'Flagellum', fa: 'تاژک' },
+    scientificName: 'Flagellum',
+    color: '#f97316',
+    function: {
+      en: 'A whip-like tail that spins or beats to move the cell.',
+      fa: 'دمی شلاقی که می‌چرخد یا تکان می‌خورد تا سلول حرکت کند.',
+      label: 'Verified fact',
+      source: SRC_BIO,
+    },
+    funFact: {
+      en: 'Bacterial flagella work like a rotary motor; sperm flagella bend.',
+      fa: 'تاژک باکتری مثل موتور چرخان کار می‌کند؛ تاژک اسپرم خم می‌شود.',
+    },
+    presentIn: { animal: false, plant: false, bacteria: true },
+    note: {
+      en: 'Some animal sperm cells have a flagellum, but a typical animal body cell does not.',
+      fa: 'برخی سلول‌های اسپرم جانوری تاژک دارند، اما سلول معمولی بدن جانوری ندارد.',
+    },
+  },
+];
+
+export const MISCONCEPTIONS: Misconception[] = [
+  {
+    id: 'plant-mito',
+    organelleId: 'mitochondria',
+    myth: { en: 'Plant cells do not have mitochondria.', fa: 'سلول‌های گیاهی میتوکندری ندارند.' },
+    fact: {
+      en: 'Plant cells do have mitochondria. They respire day and night, while chloroplasts make sugar in the light.',
+      fa: 'سلول‌های گیاهی میتوکندری دارند. آن‌ها شبانه‌روز تنفس می‌کنند، در حالی که کلروپلاست‌ها در نور قند می‌سازند.',
+    },
+    label: 'Verified fact',
+    source: SRC_BIO,
+  },
+  {
+    id: 'mito-powerhouse',
+    organelleId: 'mitochondria',
+    myth: {
+      en: 'Mitochondria are the only place ATP is made.',
+      fa: 'میتوکندری تنها جای ساخت ATP است.',
+    },
+    fact: {
+      en: 'Mitochondria make most ATP, but the first steps of respiration (glycolysis) happen in the cytoplasm too.',
+      fa: 'میتوکندری بیشتر ATP را می‌سازد، اما گام‌های نخست تنفس (گلیکولیز) در سیتوپلاسم هم رخ می‌دهند.',
+    },
+    label: 'Simplification',
+    source: SRC_ALBERTS,
+  },
+  {
+    id: 'bacteria-no-dna',
+    organelleId: 'nucleus',
+    myth: {
+      en: 'Bacteria have no DNA because they have no nucleus.',
+      fa: 'باکتری‌ها چون هسته ندارند DNA ندارند.',
+    },
+    fact: {
+      en: 'Bacteria do have DNA; it is not enclosed in a nucleus.',
+      fa: 'باکتری‌ها DNA دارند؛ فقط درون هسته بسته نشده است.',
+    },
+    label: 'Verified fact',
+    source: SRC_BIO,
+  },
+  {
+    id: 'animal-wall',
+    organelleId: 'cell-wall',
+    myth: {
+      en: 'Animal cells have a cell wall like plants.',
+      fa: 'سلول‌های جانوری مثل گیاهان دیوارهٔ سلولی دارند.',
+    },
+    fact: {
+      en: 'Typical animal cells have no cell wall; they are supported by the cytoskeleton and extracellular matrix.',
+      fa: 'سلول‌های معمولی جانوری دیوارهٔ سلولی ندارند؛ اسکلت سلولی و ماتریس بیرون‌سلولی از آن‌ها پشتیبانی می‌کنند.',
+    },
+    label: 'Verified fact',
+    source: SRC_BIO,
+  },
+];

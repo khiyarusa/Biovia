@@ -77,7 +77,7 @@ Original 20 stages were split in half (Part A / Part B) so each stage is smaller
 - [x] Stage 05 — 3D Engine Core: Three.js, WebGPU Path & Adaptive Quality (Part B — complete, harden & prove) — `docs/stages/stage-05.md`
 - [x] Stage 06 — Anatomy Atlas: Skeleton, Muscles & Organs (Part A — core build) — `docs/stages/stage-06.md`
 - [x] Stage 07 — Anatomy Atlas: Skeleton, Muscles & Organs (Part B — complete, harden & prove) — `docs/stages/stage-07.md`
-- [ ] Stage 08 — Cell Explorer: Organelles, Membrane & Transport (Part A — core build) — `docs/stages/stage-08.md`
+- [x] Stage 08 — Cell Explorer: Organelles, Membrane & Transport (Part A — core build) — `docs/stages/stage-08.md`
 - [ ] Stage 09 — Cell Explorer: Organelles, Membrane & Transport (Part B — complete, harden & prove) — `docs/stages/stage-09.md`
 - [ ] Stage 10 — DNA, RNA & Protein: Central Dogma Visualizer (Part A — core build) — `docs/stages/stage-10.md`
 - [ ] Stage 11 — DNA, RNA & Protein: Central Dogma Visualizer (Part B — complete, harden & prove) — `docs/stages/stage-11.md`
@@ -289,6 +289,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 05 | `docs/stage-reports/stage-05.md`, `docs/screenshots/stage-05/` | SwiftShader + 4x CPU: 1.4 fps Medium / 2.7 fps Potato; DCL 148 ms | Post tier mapping, WebGPU opt-in setting, keyboard mirror, 55 unit + 12 Playwright pass |
 | 2026-12-23 | 06 | `docs/stage-reports/stage-06.md`, `docs/screenshots/stage-06/` | Procedural atlas 18 parts; initial JS 75.0 KB gzip, lazy 3D 356.3 KB gzip | Atlas data+schema, 7 systems filter, part inspector, 58 unit + 12 Playwright pass |
 | 2026-12-23 | 07 | `docs/stage-reports/stage-07.md`, `docs/screenshots/stage-07/` | Potato tier interactive E2E; bundle unchanged ~75 KB initial | Explode/isolate/fade/X-ray/slice, 3 guided tours, 61 unit pass |
+| 2026-12-23 | 08 | `docs/stage-reports/stage-08.md`, `docs/screenshots/stage-08/` | SVG cell view; initial JS 84.8 KB gzip | 3 cell types, 12 organelles, 4 transport modes sim; 71 unit + 3 cell E2E pass |
 | 2026-12-23 | 00 | `docs/stage-reports/stage-00.md`, `docs/screenshots/stage-00/` | 4x CPU throttle, Chromium headless; see report | Vite+React+TS, Tauri scaffold, tests+CI, 9 unit / 3 E2E+visual passed |
 | 2026-12-23 | 01 | `docs/stage-reports/stage-01.md`, `docs/screenshots/stage-01/` | 4x CPU throttle; shell 61.7 KB gzip | Zoom model, quality tiers, state components, content schema, 32 unit tests pass |
 | 2026-12-23 | 02 | `docs/stage-reports/stage-02.md`, `docs/screenshots/stage-02/` | 4x CPU throttle; JS 65.4 KB gzip | Design system, kit, shell, 3-choice home, onboarding, settings; 43 unit + 8 Playwright pass |
@@ -297,6 +298,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 05 | `docs/stage-reports/stage-05.md`, `docs/screenshots/stage-05/` | SwiftShader + 4x CPU: 1.4 fps Medium / 2.7 fps Potato; DCL 148 ms | Post tier mapping, WebGPU opt-in setting, keyboard mirror, 55 unit + 12 Playwright pass |
 | 2026-12-23 | 06 | `docs/stage-reports/stage-06.md`, `docs/screenshots/stage-06/` | Procedural atlas 18 parts; initial JS 75.0 KB gzip, lazy 3D 356.3 KB gzip | Atlas data+schema, 7 systems filter, part inspector, 58 unit + 12 Playwright pass |
 | 2026-12-23 | 07 | `docs/stage-reports/stage-07.md`, `docs/screenshots/stage-07/` | Potato tier interactive E2E; bundle unchanged ~75 KB initial | Explode/isolate/fade/X-ray/slice, 3 guided tours, 61 unit pass |
+| 2026-12-23 | 08 | `docs/stage-reports/stage-08.md`, `docs/screenshots/stage-08/` | SVG cell view; initial JS 84.8 KB gzip | 3 cell types, 12 organelles, 4 transport modes sim; 71 unit + 3 cell E2E pass |
 
 ## Decision summary
 

@@ -176,6 +176,51 @@ try {
         await ctx.close();
       }
     }
+  } else if (stage === '08' || stage === '09') {
+    const base = 'http://127.0.0.1:4173';
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/cell`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(500);
+      await p.screenshot({ path: `${outDir}/cell-explorer-animal-en.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'fa', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/?lang=fa#/explore/cell`, { waitUntil: 'networkidle' });
+      await p.waitForTimeout(500);
+      await p.getByRole('button', { name: 'سلول گیاهی', exact: true }).click();
+      await p
+        .getByRole('button', { name: /کلروپلاست/ })
+        .last()
+        .click();
+      await p.screenshot({ path: `${outDir}/cell-explorer-plant-fa.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/cell`, { waitUntil: 'networkidle' });
+      await p.getByRole('tab', { name: 'Osmosis' }).click();
+      await p.getByRole('slider', { name: 'Tonicity' }).fill('-0.8');
+      await p.waitForTimeout(400);
+      await p.screenshot({ path: `${outDir}/cell-transport-osmosis-en.png`, fullPage: true });
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      await seed(ctx, { language: 'en', theme: 'light', quality: 'high' });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/#/explore/cell`, { waitUntil: 'networkidle' });
+      await p.getByRole('button', { name: 'Compare all three', exact: true }).click();
+      await p.screenshot({ path: `${outDir}/cell-compare.png`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light

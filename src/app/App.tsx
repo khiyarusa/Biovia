@@ -16,7 +16,13 @@ function readRoute(): Route {
   if (typeof window === 'undefined') return 'home';
   const hash = window.location.hash.replace(/^#\/?/, '');
   if (hash === '__kit' && import.meta.env.DEV) return 'kit';
-  if (hash === 'explore' || hash === 'missions' || hash === 'library') return hash;
+  if (
+    hash === 'explore' ||
+    hash.startsWith('explore/') ||
+    hash === 'missions' ||
+    hash === 'library'
+  )
+    return 'explore';
   if (window.location.pathname === '/__kit' && import.meta.env.DEV) return 'kit';
   return 'home';
 }
