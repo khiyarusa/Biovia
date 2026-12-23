@@ -135,5 +135,18 @@
   "part.noSize": "not listed",
   "difficulty.beginner": "Beginner",
   "difficulty.school": "School",
-  "difficulty.advanced": "Advanced"
+  "difficulty.advanced": "Advanced",
+  "explore.moreControls": "View controls",
+  "view.explode": "Explode view",
+  "view.xray": "X-ray",
+  "view.fadeOthers": "Fade other parts",
+  "view.isolate": "Show only selected part",
+  "view.slice": "Slice plane",
+  "view.slicePosition": "Slice position",
+  "tours.title": "Guided tours",
+  "tours.step": "Step {current} of {total}",
+  "tours.next": "Next step",
+  "tours.back": "Back",
+  "tours.finish": "Finish tour",
+  "tours.exit": "Exit tour"
 }

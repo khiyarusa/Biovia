@@ -53,6 +53,7 @@ export class SceneEngine {
   private rig: SphericalCamera = createCameraRig();
   private body: BodySceneResult | null = null;
   private viewState: BodyViewState = defaultViewState();
+  private clipPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0.6);
   private post: PostBundle | null = null;
   private raycaster = new THREE.Raycaster();
   private clock = new THREE.Clock();
@@ -315,6 +316,14 @@ export class SceneEngine {
 
   getViewState(): BodyViewState {
     return { ...this.viewState };
+  }
+
+  setSlice(enabled: boolean, position: number): void {
+    const x = 0.6 - position * 1.2;
+    this.clipPlane.constant = -x;
+    if (this.renderer && !this.renderer.constructor.name.includes('WebGPU')) {
+      this.renderer.clippingPlanes = enabled ? [this.clipPlane] : [];
+    }
   }
 
   private projectLabels(): ProjectedLabel[] {

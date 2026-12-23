@@ -135,5 +135,18 @@
   "part.noSize": "ثبت نشده",
   "difficulty.beginner": "آغازگر",
   "difficulty.school": "مدرسه",
-  "difficulty.advanced": "پیشرفته"
+  "difficulty.advanced": "پیشرفته",
+  "explore.moreControls": "کنترل‌های نما",
+  "view.explode": "نمای بازشده",
+  "view.xray": "اشعهٔ ایکس",
+  "view.fadeOthers": "محو کردن بقیهٔ بخش‌ها",
+  "view.isolate": "فقط بخش انتخاب‌شده",
+  "view.slice": "صفحهٔ برش",
+  "view.slicePosition": "جای برش",
+  "tours.title": "تورهای راهنما",
+  "tours.step": "گام {current} از {total}",
+  "tours.next": "گام بعدی",
+  "tours.back": "قبلی",
+  "tours.finish": "پایان تور",
+  "tours.exit": "خروج از تور"
 }

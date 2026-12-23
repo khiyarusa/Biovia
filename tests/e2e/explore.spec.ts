@@ -73,3 +73,31 @@ test('system filter narrows the atlas and inspector shows sourced part detail', 
   await expect(inspector).toContainText('Difficulty');
   await expect(inspector).toContainText('Related parts');
 });
+
+test('guided Heart Journey tour walks steps and closes cleanly', async ({ page }) => {
+  await seed(page, 'potato');
+  await page.goto('/#/explore');
+  await page.getByRole('button', { name: 'More', exact: true }).click({ force: true });
+  await page.getByRole('button', { name: 'Heart Journey', exact: true }).click({ force: true });
+  const panel = page.getByRole('complementary');
+  await expect(panel).toContainText('Step 1 of 4');
+  await expect(panel).toContainText('The pump');
+  await page.getByRole('button', { name: 'Next step' }).click({ force: true });
+  await expect(panel).toContainText('Step 2 of 4');
+  await expect(panel).toContainText('Pick up oxygen');
+  await page.getByRole('button', { name: 'Exit tour' }).click({ force: true });
+  await expect(page.getByRole('button', { name: 'Next step' })).toHaveCount(0);
+});
+
+test('advanced view controls toggle x-ray and explode values', async ({ page }) => {
+  await seed(page, 'potato');
+  await page.goto('/#/explore');
+  await page.getByRole('button', { name: 'More', exact: true }).click({ force: true });
+  const panel = page.getByRole('region', { name: 'View controls' });
+  await panel.getByRole('switch', { name: 'X-ray' }).click({ force: true });
+  await expect(panel.getByRole('switch', { name: 'X-ray' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  await expect(panel.getByLabel('Explode view')).toBeVisible();
+});

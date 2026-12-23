@@ -137,6 +137,45 @@ try {
       await p.screenshot({ path: `${outDir}/system-filter-respiratory.png`, fullPage: true });
       await ctx.close();
     }
+    if (stage === '07') {
+      {
+        const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+        await seed(ctx, { language: 'en', theme: 'dark', quality: 'potato' });
+        const p = await ctx.newPage();
+        await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+        await p.waitForTimeout(1200);
+        await p.getByRole('button', { name: 'More', exact: true }).click({ force: true });
+        await p.getByRole('button', { name: 'Heart Journey', exact: true }).click({ force: true });
+        await p.waitForTimeout(900);
+        await p.screenshot({ path: `${outDir}/tour-heart-en.png`, fullPage: true });
+        await ctx.close();
+      }
+      {
+        const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+        await seed(ctx, { language: 'en', theme: 'dark', quality: 'potato' });
+        const p = await ctx.newPage();
+        await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+        await p.waitForTimeout(1200);
+        await p.getByRole('button', { name: 'More', exact: true }).click({ force: true });
+        await p.getByRole('switch', { name: 'X-ray' }).click({ force: true });
+        await p.locator('input[type=range]').first().fill('70');
+        await p.waitForTimeout(700);
+        await p.screenshot({ path: `${outDir}/explode-xray-en.png`, fullPage: true });
+        await ctx.close();
+      }
+      {
+        const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+        await seed(ctx, { language: 'fa', theme: 'dark', quality: 'potato' });
+        const p = await ctx.newPage();
+        await p.goto(`${base}/#/explore`, { waitUntil: 'networkidle' });
+        await p.waitForTimeout(1200);
+        await p.getByRole('button', { name: 'بیشتر', exact: true }).click({ force: true });
+        await p.getByRole('button', { name: 'سفر گوارش', exact: true }).click({ force: true });
+        await p.waitForTimeout(900);
+        await p.screenshot({ path: `${outDir}/tour-digestion-fa.png`, fullPage: true });
+        await ctx.close();
+      }
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light

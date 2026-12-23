@@ -6,9 +6,10 @@ import { detectCapabilities } from '@/scene/capabilities';
 import { SceneEngine, type ProjectedLabel } from '@/scene/SceneEngine';
 import { Fallback2D } from '@/scene/Fallback2D';
 import { LoadingSkeleton, ErrorState } from '@/design/states/States';
-import { Button, Progress } from '@/design/components';
+import { Button, Panel, Progress, Slider, Toggle } from '@/design/components';
 import { Inspector } from '@/app/shell/Inspector';
 import { ATLAS_ITEMS, BODY_SYSTEMS, atlasItemById, type BodySystem } from '@/content/atlas';
+import { GUIDED_TOURS } from '@/content/tours';
 import { loadSceneAsset } from '@/scene/assetPipeline';
 
 export default function Explore3D() {
@@ -18,6 +19,15 @@ export default function Explore3D() {
   const engineRef = useRef<SceneEngine | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [system, setSystem] = useState<BodySystem | 'all'>('all');
+  const [showMore, setShowMore] = useState(false);
+  const [explode, setExplode] = useState(0);
+  const [xray, setXray] = useState(false);
+  const [isolate, setIsolate] = useState(false);
+  const [fadeOthers, setFadeOthers] = useState(false);
+  const [sliceEnabled, setSliceEnabled] = useState(false);
+  const [slicePos, setSlicePos] = useState(0.5);
+  const [tourId, setTourId] = useState<string | null>(null);
+  const [tourStep, setTourStep] = useState(0);
   const [labels, setLabels] = useState<ProjectedLabel[]>([]);
   const [tier, setTier] = useState<QualityTier>(() =>
     settings.quality === 'auto'
@@ -112,8 +122,31 @@ export default function Explore3D() {
   }, [settings.quality, settings.reduceMotion]);
 
   useEffect(() => {
-    engineRef.current?.setViewState({ system });
-  }, [system]);
+    engineRef.current?.setViewState({
+      system,
+      explode,
+      isolateId: isolate && selected ? selected : null,
+      fadeOthers,
+      xray,
+    });
+  }, [system, explode, isolate, selected, fadeOthers, xray]);
+
+  useEffect(() => {
+    engineRef.current?.setSlice(sliceEnabled, slicePos);
+  }, [sliceEnabled, slicePos]);
+
+  const activeTour = tourId ? (GUIDED_TOURS.find((t) => t.id === tourId) ?? null) : null;
+  const step = activeTour?.steps[tourStep] ?? null;
+
+  useEffect(() => {
+    if (step) selectPart(step.entityId);
+  }, [step, selectPart]);
+
+  const startTour = (id: string) => {
+    setTourId(id);
+    setTourStep(0);
+    setShowMore(false);
+  };
 
   if (!caps.webgl2) {
     return (
@@ -219,7 +252,7 @@ export default function Explore3D() {
             insetBlockEnd: '1rem',
             insetInlineStart: '1rem',
             maxInlineSize: 'min(34rem, calc(100% - 2rem))',
-            maxBlockSize: '42vh',
+            maxBlockSize: '38vh',
             overflow: 'auto',
           }}
           data-testid="atlas-controls"
@@ -232,7 +265,64 @@ export default function Explore3D() {
             <span className="badge">
               {t('scale.label')} {t('honesty.illustrative')}
             </span>
+            <Button
+              variant="primary"
+              onClick={() => setShowMore((v) => !v)}
+              aria-expanded={showMore}
+            >
+              {t('more.label')}
+            </Button>
           </div>
+          {showMore && (
+            <Panel title={t('explore.moreControls')}>
+              <Slider
+                label={t('view.explode')}
+                value={Math.round(explode * 100)}
+                min={0}
+                max={100}
+                onChange={(v) => setExplode(v / 100)}
+                valueText={`${Math.round(explode * 100)}%`}
+              />
+              <Toggle label={t('view.xray')} checked={xray} onChange={setXray} />
+              <Toggle label={t('view.fadeOthers')} checked={fadeOthers} onChange={setFadeOthers} />
+              <div className="field">
+                <span>{t('view.isolate')}</span>
+                <Button
+                  variant={isolate ? 'primary' : 'default'}
+                  aria-pressed={isolate}
+                  disabled={!selected}
+                  onClick={() => setIsolate((v) => !v)}
+                >
+                  {isolate ? t('settings.on') : t('settings.off')}
+                </Button>
+              </div>
+              <Toggle label={t('view.slice')} checked={sliceEnabled} onChange={setSliceEnabled} />
+              <Slider
+                label={t('view.slicePosition')}
+                value={Math.round(slicePos * 100)}
+                min={0}
+                max={100}
+                onChange={(v) => setSlicePos(v / 100)}
+                valueText={`${Math.round(slicePos * 100)}%`}
+              />
+              <div
+                className="row"
+                style={{ marginBlockStart: '0.5rem' }}
+                role="group"
+                aria-label={t('tours.title')}
+              >
+                {GUIDED_TOURS.map((tour) => (
+                  <Button
+                    key={tour.id}
+                    variant={tourId === tour.id ? 'primary' : 'default'}
+                    onClick={() => startTour(tour.id)}
+                  >
+                    {tour.title[locale]}
+                  </Button>
+                ))}
+              </div>
+            </Panel>
+          )}
           <div className="row" role="group" aria-label={t('systems.label')}>
             <Button
               variant={system === 'all' ? 'primary' : 'default'}
@@ -283,7 +373,45 @@ export default function Explore3D() {
           </p>
         </div>
       )}
-      {!loading && selected && (
+      {!loading && step && activeTour && (
+        <Inspector
+          title={activeTour.title[locale]}
+          onClose={() => setTourId(null)}
+          closeLabel={t('settings.close')}
+        >
+          <p className="badge">
+            {t('tours.step', { current: tourStep + 1, total: activeTour.steps.length })}
+          </p>
+          <h3>{step.title[locale]}</h3>
+          <p>{step.body[locale]}</p>
+          <p className="badge">{t(`honesty.${labelKey(step.label)}` as Parameters<typeof t>[0])}</p>
+          <details style={{ fontSize: 'var(--text-small)' }}>
+            <summary>{t('part.source')}</summary>
+            <p>{step.source}</p>
+          </details>
+          <div className="row" style={{ marginBlockStart: '0.75rem' }}>
+            <Button
+              onClick={() => setTourStep((s) => Math.max(0, s - 1))}
+              disabled={tourStep === 0}
+            >
+              {locale === 'fa' ? '→' : '←'} {t('tours.back')}
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                if (tourStep >= activeTour.steps.length - 1) setTourId(null);
+                else setTourStep((s) => s + 1);
+              }}
+            >
+              {tourStep >= activeTour.steps.length - 1 ? t('tours.finish') : t('tours.next')}
+            </Button>
+            <Button variant="ghost" onClick={() => setTourId(null)}>
+              {t('tours.exit')}
+            </Button>
+          </div>
+        </Inspector>
+      )}
+      {!loading && !step && selected && (
         <SelectedInspector
           id={selected}
           onClose={() => setSelected(null)}
