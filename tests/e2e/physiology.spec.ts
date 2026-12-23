@@ -43,3 +43,14 @@ test('blood fractions and blood pressure cuff explainer work', async ({ page }) 
   await expect(page.getByText(/Cuff above systolic/)).toBeVisible();
   await expect(page.getByText('Not medical advice').first()).toBeVisible();
 });
+
+test('neuron synapse and brain atlas are interactive', async ({ page }) => {
+  await openPhys(page);
+  await page.getByRole('tab', { name: 'Neuron & brain' }).click();
+  await page.getByRole('button', { name: 'Fire signal' }).click();
+  await expect(page.getByTestId('synapse-result')).toContainText('Net signal');
+  await page.getByRole('button', { name: 'Cerebellum', exact: true }).last().click();
+  await expect(page.getByTestId('brain-detail')).toContainText('Coordinates timing');
+  await page.getByRole('slider', { name: /Inhibitory input/ }).fill('10');
+  await expect(page.getByTestId('synapse-result')).toContainText('quiet');
+});

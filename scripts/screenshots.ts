@@ -383,6 +383,23 @@ try {
       await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
       await ctx.close();
     }
+  } else if (stage === '16') {
+    const base = 'http://127.0.0.1:4173';
+    for (const [lang, theme, name] of [
+      ['en', 'dark', 'neuron-synapse-en.png'],
+      ['fa', 'light', 'brain-atlas-fa.png'],
+    ] as const) {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+      await seed(ctx, { language: lang, theme, quality: 'high', reduceMotion: true });
+      const p = await ctx.newPage();
+      await p.goto(`${base}/${lang === 'fa' ? '?lang=fa' : ''}#/explore/physiology`, {
+        waitUntil: 'networkidle',
+      });
+      await p.getByRole('tab', { name: lang === 'fa' ? 'نورون و مغز' : 'Neuron & brain' }).click();
+      await p.waitForTimeout(300);
+      await p.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+      await ctx.close();
+    }
   } else {
     const base = 'http://127.0.0.1:4173';
     // home fa light

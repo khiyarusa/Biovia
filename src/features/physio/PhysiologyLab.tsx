@@ -3,8 +3,9 @@ import { useI18n } from '@/lib/i18n';
 import { Tabs } from '@/design/components';
 import { HeartLab } from '@/features/physio/HeartLab';
 import { BloodLab } from '@/features/physio/BloodLab';
+import { NeuronLab } from '@/features/physio/NeuronLab';
 
-type PhysioTab = 'heart' | 'blood';
+type PhysioTab = 'heart' | 'blood' | 'neuron';
 
 export function PhysiologyLab() {
   const { t } = useI18n();
@@ -18,11 +19,13 @@ export function PhysiologyLab() {
         tabs={[
           { id: 'heart', label: t('physio.tab.heart') },
           { id: 'blood', label: t('physio.tab.blood') },
+          { id: 'neuron', label: t('physio.tab.neuron') },
         ]}
       />
       <div style={{ marginBlockStart: '0.75rem' }}>
         {tab === 'heart' && <HeartLab />}
         {tab === 'blood' && <BloodLab />}
+        {tab === 'neuron' && <NeuronLab />}
       </div>
     </section>
   );
