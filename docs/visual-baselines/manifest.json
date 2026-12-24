@@ -1,0 +1,29 @@
+{
+  "createdAt": "2026-12-24T06:45:11.702Z",
+  "files": {
+    "body-high-en.png": {
+      "bytes": 909786,
+      "sha256": "7039223329488540"
+    },
+    "body-potato-fa.png": {
+      "bytes": 166671,
+      "sha256": "1aa2f9e54ae537ab"
+    },
+    "cell-en.png": {
+      "bytes": 178224,
+      "sha256": "fe1ba57230510eb7"
+    },
+    "dna-fa.png": {
+      "bytes": 123149,
+      "sha256": "145879cefa472029"
+    },
+    "home-en-dark.png": {
+      "bytes": 479523,
+      "sha256": "b0b3a578d5d52124"
+    },
+    "home-fa-light.png": {
+      "bytes": 500227,
+      "sha256": "89d1aac356a033d0"
+    }
+  }
+}

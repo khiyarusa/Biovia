@@ -333,6 +333,7 @@ For whoever picks this up next, human or agent.
 | 60 | Beginner clarity & guided journey | done | `docs/stage-reports/stage-60.md`, `docs/screenshots/stage-60/`, `docs/perf/stage-60.json`, 226 unit + beginner E2E fa/en, CI green on stage commit |
 | 61 | FA/EN RTL + accessibility hardening | done | `docs/stage-reports/stage-61.md`, `docs/a11y-v2.md`, `docs/screenshots/stage-61/`, `docs/perf/stage-61.json`, 226 unit + keyboard journey E2E, CI green after b3329c7 |
 | 62 | Runtime lightness | done | `docs/stage-reports/stage-62.md`, `docs/screenshots/stage-62/`, `docs/perf/stage-62.json`, 230 unit pass, CI green on stage commit |
+| 63 | Perf gates + visual QA in CI | done | `docs/stage-reports/stage-63.md`, `docs/screenshots/stage-63/`, `docs/visual-baselines/manifest.json`, `docs/perf/stage-63.json`, 233 unit pass, `check:perf` + `visual-qa` CI jobs, CI green on stage commit |
 
 ## Evidence log
 
@@ -443,7 +444,8 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 59 | `docs/stage-reports/stage-59.md`, `docs/honesty-audit-v2.md`, `docs/screenshots/stage-59/`, `docs/perf/stage-59.json` | SwiftShader + 4x CPU: high 0.8 / potato 5.7 fps; 51 glossary, 319 quiz, 979 i18n keys | +12 area glossary terms, honesty audit table + guardrail tests; 226 unit pass |
 | 2026-12-24 | 60 | `docs/stage-reports/stage-60.md`, `docs/screenshots/stage-60/`, `docs/perf/stage-60.json` | SwiftShader + 4x CPU: high 1.0 / potato 10.1 fps; DCL 146/203 ms | Beginner journey overlay home→body→heart→cell→DNA, timed E2E fa+en, disclosure/state audit; 226 unit pass |
 | 2026-12-24 | 61 | `docs/stage-reports/stage-61.md`, `docs/a11y-v2.md`, `docs/screenshots/stage-61/`, `docs/perf/stage-61.json` | SwiftShader + 4x CPU: high 0.6 / potato 5.8 fps; contrast all ≥6.0, 996 i18n keys parity | 3D text alternative, keyboard journey E2E, extended axe routes, a11y/contrast report; 226 unit pass; beginner journey overlap fixed in 15a68f8/b3329c7 |
-| 2026-12-24 | 62 | `docs/stage-reports/stage-62.md`, `docs/screenshots/stage-62/`, `docs/perf/stage-62.json` | SwiftShader + 4x CPU: high 0.8 / potato 7.4 fps; DCL 142/908 ms; entry 113.5 KB, lazy 477.3 KB | Idle+intent prefetch, battery-saver rule/hook, pause/dispose audit; 230 unit pass |
+| 2026-12-24 | 62 | `docs/stage-reports/stage-62.md`, `docs/screenshots/stage-62/`, `docs/perf/stage-62.json` | SwiftShader + 4x CPU: high 0.8 / potato 7.4 fps; DCL 142/908 ms; entry 113.5 KB, lazy 477.3 KB | Idle+intent prefetch, battery-saver rule/hook, pause/dispose audit; 230 unit pass; CI run 51529101176 |
+| 2026-12-24 | 63 | `docs/stage-reports/stage-63.md`, `docs/screenshots/stage-63/`, `docs/visual-baselines/manifest.json`, `docs/perf/stage-63.json` | SwiftShader + 4x CPU: high 0.8 / potato 7.4 fps; perf gate pass entry 113.5 KB, DCL 151/518 ms; visual diff 6/6 unchanged | CI perf gate + visual-qa artifact job, deliberately-broken budget test; 233 unit pass |
 
 ## Decision summary
 
