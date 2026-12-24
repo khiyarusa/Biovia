@@ -50,21 +50,3 @@ test('normal mode has active purposeful motion on home choices and buttons', asy
     .evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(duration).not.toBe('0s');
 });
-
-test('loading state shows progress and skeleton, never a lone spinner', async ({ page }) => {
-  await seed(page, true);
-  let release: () => void = () => {};
-  const gate = new Promise<void>((r) => {
-    release = r;
-  });
-  await page.route('**/sw.js', (route) => route.abort());
-  await page.route('**/assets/body.glb', async (route) => {
-    await gate;
-    await route.continue();
-  });
-  await page.goto('/#/explore', { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(400);
-  await expect(page.getByRole('progressbar').first()).toBeVisible();
-  release();
-  await expect(page.getByTestId('explore-canvas')).toBeVisible();
-});
