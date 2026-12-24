@@ -232,6 +232,20 @@ export default function Explore3D({ initialPart = null }: { initialPart?: string
         aria-label={t('explore.canvasLabel')}
         className="scene-canvas"
       />
+      <section
+        className="sr-only"
+        data-testid="scene-text-alternative"
+        aria-label={t('explore.textAlt')}
+      >
+        <p>{t('explore.textAltIntro')}</p>
+        <ul>
+          {visibleParts.map((item) => (
+            <li key={item.id}>
+              {item.plainName[locale]}: {item.function[locale]} ({item.scientificName})
+            </li>
+          ))}
+        </ul>
+      </section>
       {loading && (
         <div
           className="stack"

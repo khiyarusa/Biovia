@@ -12,6 +12,9 @@ const ROUTES = [
   '/#/explore/evolution',
   '/#/explore/micro',
   '/#/explore/plants',
+  '/#/explore/tissue',
+  '/#/explore/physiology',
+  '/#/explore',
 ];
 
 test('zero critical axe violations across main routes', async ({ page }) => {

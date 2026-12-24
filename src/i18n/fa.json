@@ -992,5 +992,7 @@
   "journey.next": "بعدی",
   "journey.back": "قبلی",
   "journey.done": "پایان سفر",
-  "journey.dismiss": "بستن سفر نخست"
+  "journey.dismiss": "بستن سفر نخست",
+  "explore.textAlt": "متن جایگزین صحنهٔ سه‌بعدی",
+  "explore.textAltIntro": "همهٔ بخش‌های این صحنه به‌صورت متن:"
 }

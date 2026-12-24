@@ -992,5 +992,7 @@
   "journey.next": "Next",
   "journey.back": "Back",
   "journey.done": "Finish journey",
-  "journey.dismiss": "Dismiss first journey"
+  "journey.dismiss": "Dismiss first journey",
+  "explore.textAlt": "3D scene text alternative",
+  "explore.textAltIntro": "All parts in this scene, as text:"
 }

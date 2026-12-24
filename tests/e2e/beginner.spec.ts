@@ -37,3 +37,38 @@ for (const fa of [false, true]) {
     expect(Date.now() - started).toBeLessThan(120000);
   });
 }
+
+test('keyboard-only beginner journey reaches heart, cell and DNA', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'biovia:onboarding',
+      JSON.stringify({ version: 1, step: 0, completed: true }),
+    );
+  });
+  await page.goto('/#/');
+  for (let i = 0; i < 30; i++) {
+    await page.keyboard.press('Tab');
+    const id = await page.evaluate(() => document.activeElement?.getAttribute('data-testid'));
+    if (id === 'home-explore') break;
+  }
+  await page.keyboard.press('Enter');
+  const journey = page.getByTestId('beginner-journey');
+  await expect(journey).toHaveAttribute('data-step', 'body');
+  for (const step of ['heart', 'cell', 'dna']) {
+    for (let i = 0; i < 40; i++) {
+      const id = await page.evaluate(() => document.activeElement?.getAttribute('data-testid'));
+      if (id === 'journey-next') break;
+      await page.keyboard.press('Tab');
+    }
+    await page.keyboard.press('Enter');
+    await expect(journey).toHaveAttribute('data-step', step);
+  }
+  await expect(page.getByTestId('dna-lab')).toBeVisible();
+  for (let i = 0; i < 40; i++) {
+    const id = await page.evaluate(() => document.activeElement?.getAttribute('data-testid'));
+    if (id === 'journey-finish') break;
+    await page.keyboard.press('Tab');
+  }
+  await page.keyboard.press('Enter');
+  await expect(journey).toHaveCount(0);
+});
