@@ -436,7 +436,7 @@ export default function Explore3D({ initialPart = null }: { initialPart?: string
             ))}
           </div>
           <p className="sr-only" aria-live="polite">
-            {t('explore.keyboardHint')}
+            {t('explore.keyboardHint')} {t('explore.touchHint')}
           </p>
           <div
             className="row"
@@ -462,7 +462,7 @@ export default function Explore3D({ initialPart = null }: { initialPart?: string
               color: 'var(--color-muted)',
             }}
           >
-            {t('explore.keyboardHint')}
+            {t('explore.keyboardHint')} {t('explore.touchHint')}
           </p>
         </div>
       )}

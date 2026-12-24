@@ -335,6 +335,7 @@ For whoever picks this up next, human or agent.
 | 62 | Runtime lightness | done | `docs/stage-reports/stage-62.md`, `docs/screenshots/stage-62/`, `docs/perf/stage-62.json`, 230 unit pass, CI green on stage commit |
 | 63 | Perf gates + visual QA in CI | done | `docs/stage-reports/stage-63.md`, `docs/screenshots/stage-63/`, `docs/visual-baselines/manifest.json`, `docs/perf/stage-63.json`, 233 unit pass, `check:perf` + `visual-qa` CI jobs, CI green on stage commit |
 | 64 | Animation everywhere | done | `docs/stage-reports/stage-64.md`, `docs/screenshots/stage-64/`, `docs/perf/stage-64.json`, 233 unit pass, CI green on stage commit |
+| 65 | Responsive & input | done | `docs/stage-reports/stage-65.md`, `docs/screenshots/stage-65/`, `docs/perf/stage-65.json`, 233 unit pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -448,6 +449,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 62 | `docs/stage-reports/stage-62.md`, `docs/screenshots/stage-62/`, `docs/perf/stage-62.json` | SwiftShader + 4x CPU: high 0.8 / potato 7.4 fps; DCL 142/908 ms; entry 113.5 KB, lazy 477.3 KB | Idle+intent prefetch, battery-saver rule/hook, pause/dispose audit; 230 unit pass; CI run 51529101176 |
 | 2026-12-24 | 63 | `docs/stage-reports/stage-63.md`, `docs/screenshots/stage-63/`, `docs/visual-baselines/manifest.json`, `docs/perf/stage-63.json` | SwiftShader + 4x CPU: high 0.8 / potato 7.4 fps; perf gate pass entry 113.5 KB, DCL 151/518 ms; visual diff 6/6 unchanged | CI perf gate + visual-qa artifact job, deliberately-broken budget test; 233 unit pass |
 | 2026-12-24 | 64 | `docs/stage-reports/stage-64.md`, `docs/screenshots/stage-64/`, `docs/perf/stage-64.json` | SwiftShader + 4x CPU: high 0.9 / potato 6.8 fps; DCL 146/161 ms; zoom frame sequence en+fa | Scale-change transition, genetics ambient life, motion audit, reduced motion; 233 unit pass |
+| 2026-12-24 | 65 | `docs/stage-reports/stage-65.md`, `docs/screenshots/stage-65/`, `docs/perf/stage-65.json` | SwiftShader + 4x CPU: high 0.7 / potato 7.4 fps; DCL 185/827 ms; 390/768/1440 matrix | Touch pinch zoom, mobile bottom sheets, gesture hints, viewport matrix screenshots; 233 unit pass |
 
 ## Decision summary
 

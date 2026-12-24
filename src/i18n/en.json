@@ -994,5 +994,6 @@
   "journey.done": "Finish journey",
   "journey.dismiss": "Dismiss first journey",
   "explore.textAlt": "3D scene text alternative",
-  "explore.textAltIntro": "All parts in this scene, as text:"
+  "explore.textAltIntro": "All parts in this scene, as text:",
+  "explore.touchHint": "Drag to rotate, pinch or use + and − to zoom, or use arrow keys. Pick a part from the list."
 }

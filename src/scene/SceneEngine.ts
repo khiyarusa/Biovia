@@ -77,6 +77,8 @@ export class SceneEngine {
   private goodWindows = 0;
   private lastGovernorCheck = 0;
   private pointer = { down: false, moved: false, x: 0, y: 0, lastX: 0, lastY: 0 };
+  private activePointers = new Map<number, { x: number; y: number }>();
+  private pinchDistance = 0;
   private resizeObserver: ResizeObserver | null = null;
   private opts: SceneEngineOptions;
   private canvas: HTMLCanvasElement;
@@ -309,6 +311,11 @@ export class SceneEngine {
 
   private attachEvents(): void {
     const onPointerDown = (e: PointerEvent) => {
+      this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.activePointers.size === 2) {
+        const [a, b] = [...this.activePointers.values()];
+        this.pinchDistance = Math.hypot(a!.x - b!.x, a!.y - b!.y);
+      }
       this.pointer.down = true;
       this.pointer.moved = false;
       this.pointer.x = e.clientX;
@@ -319,6 +326,19 @@ export class SceneEngine {
     };
     const onPointerMove = (e: PointerEvent) => {
       if (!this.pointer.down) return;
+      if (this.activePointers.has(e.pointerId))
+        this.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.activePointers.size >= 2) {
+        const [a, b] = [...this.activePointers.values()];
+        const dist = Math.hypot(a!.x - b!.x, a!.y - b!.y);
+        if (this.pinchDistance > 0 && dist > 0) {
+          this.rig = zoomCamera(this.rig, this.pinchDistance / dist);
+          this.applyCamera();
+        }
+        this.pinchDistance = dist;
+        this.pointer.moved = true;
+        return;
+      }
       const dx = e.clientX - this.pointer.lastX;
       const dy = e.clientY - this.pointer.lastY;
       if (Math.hypot(e.clientX - this.pointer.x, e.clientY - this.pointer.y) > 5)
@@ -330,8 +350,11 @@ export class SceneEngine {
       this.applyCamera();
     };
     const onPointerUp = (e: PointerEvent) => {
-      if (this.pointer.down && !this.pointer.moved) this.pick(e.clientX, e.clientY);
-      this.pointer.down = false;
+      if (this.pointer.down && !this.pointer.moved && this.activePointers.size <= 1)
+        this.pick(e.clientX, e.clientY);
+      this.activePointers.delete(e.pointerId);
+      this.pinchDistance = 0;
+      this.pointer.down = this.activePointers.size > 0;
     };
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
