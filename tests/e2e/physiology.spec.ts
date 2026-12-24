@@ -98,3 +98,17 @@ test('endocrine glucose loop and homeostasis dashboard respond to controls', asy
   await expect(page.getByTestId('homeo-result')).toContainText('Shiver');
   await expect(page.getByTestId('homeo-result')).toContainText('Not medical advice');
 });
+
+test('physiology v2 ambient life respects reduced motion', async ({ page }) => {
+  await openPhys(page);
+  const ambient = page.getByTestId('ambient-physiology');
+  await expect(ambient).toBeVisible();
+  await expect(ambient).toHaveAttribute('aria-hidden', 'true');
+  const anim = await page
+    .locator('[data-testid="ambient-physiology"] .ambient-dot')
+    .first()
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(anim).toBe('none');
+  await page.getByRole('tab', { name: 'Digestion, breathing & immune' }).click();
+  await expect(page.locator('.digestion-journey')).toBeVisible();
+});

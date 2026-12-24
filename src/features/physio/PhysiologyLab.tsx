@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { Tabs } from '@/design/components';
+import { AmbientLife } from '@/design/AmbientLife';
 import { HeartLab } from '@/features/physio/HeartLab';
 import { BloodLab } from '@/features/physio/BloodLab';
 import { NeuronLab } from '@/features/physio/NeuronLab';
@@ -13,7 +14,8 @@ export function PhysiologyLab() {
   const { t } = useI18n();
   const [tab, setTab] = useState<PhysioTab>('heart');
   return (
-    <section className="cell-explorer" data-testid="physiology-lab">
+    <section className="scene-v2 scene-physiology cell-explorer" data-testid="physiology-lab">
+      <AmbientLife scene="physiology" />
       <Tabs
         label={t('physio.tabs')}
         value={tab}

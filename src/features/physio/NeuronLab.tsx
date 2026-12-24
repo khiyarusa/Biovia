@@ -52,7 +52,15 @@ export function NeuronLab() {
             borderRadius: '1rem',
           }}
         >
-          <circle cx="90" cy="90" r="34" fill="#c4b5fd" stroke="#6d28d9" strokeWidth="3" />
+          <circle
+            className="neuron-soma"
+            cx="90"
+            cy="90"
+            r="34"
+            fill="#c4b5fd"
+            stroke="#6d28d9"
+            strokeWidth="3"
+          />
           <path
             d="M60 70 L25 50 M60 95 L20 105 M65 115 L35 145"
             stroke="#7c3aed"
@@ -82,6 +90,7 @@ export function NeuronLab() {
             synapse
           </text>
           <circle
+            className="neuron-pulse"
             r="8"
             cx={130 + pulse * 310}
             cy={90}

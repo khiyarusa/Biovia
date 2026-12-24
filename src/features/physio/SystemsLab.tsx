@@ -89,6 +89,43 @@ export function SystemsLab() {
               onChange={(v) => setVilli(v / 100)}
               valueText={`${Math.round(villi * 100)}%`}
             />
+            <svg
+              className="digestion-journey"
+              viewBox="0 0 340 80"
+              role="img"
+              aria-label={t('digestion.title')}
+              style={{ inlineSize: 'min(340px, 100%)', maxBlockSize: '5rem' }}
+            >
+              <path
+                d="M20 40 Q90 10 170 40 T320 40"
+                fill="none"
+                stroke="#fdba74"
+                strokeWidth="14"
+                strokeLinecap="round"
+                opacity="0.6"
+              />
+              <path
+                d="M30 40 Q90 16 170 40 T310 40"
+                fill="none"
+                stroke="#f97316"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeDasharray="8 6"
+                className="digestion-tract"
+              />
+              <circle className="digestion-bolus" cx="36" cy="38" r="8" fill="#b45309" />
+              {[60, 170, 280].map((x, i) => (
+                <circle
+                  key={x}
+                  className="digestion-enzyme"
+                  style={{ animationDelay: `${i * 0.4}s` }}
+                  cx={x}
+                  cy={i === 1 ? 34 : 44}
+                  r="4"
+                  fill="#facc15"
+                />
+              ))}
+            </svg>
             <div className="row" data-testid="digestion-result" aria-live="polite">
               <span className="badge">
                 {t('digestion.activity')}: {Math.round(activity * 100)}%
@@ -174,6 +211,53 @@ export function SystemsLab() {
                 {t(`immune.phase.${immunePhaseAt(day)}` as Parameters<typeof t>[0])}
               </span>
             </div>
+            <svg
+              className="immune-play"
+              viewBox="0 0 260 64"
+              role="img"
+              aria-label={t('immune.title')}
+              style={{ inlineSize: 'min(260px, 100%)', maxBlockSize: '4rem' }}
+            >
+              <circle
+                cx="46"
+                cy="32"
+                r="18"
+                fill="#bedbff"
+                stroke="#2563eb"
+                strokeWidth="3"
+                className="immune-cell"
+              />
+              <text x="46" y="36" textAnchor="middle" fontSize="9" fill="#1e3a8a">
+                B
+              </text>
+              <path
+                d="M92 32 L130 32"
+                stroke="#7c3aed"
+                strokeWidth="3"
+                strokeDasharray="5 4"
+                className="immune-signal"
+              />
+              <rect
+                x="146"
+                y="14"
+                width="36"
+                height="36"
+                rx="10"
+                fill="#ddd6fe"
+                stroke="#6d28d9"
+                strokeWidth="3"
+                className="immune-antibody"
+              />
+              <circle
+                cx="228"
+                cy="32"
+                r="12"
+                fill="#fde68a"
+                stroke="#b45309"
+                strokeWidth="3"
+                className="immune-antigen"
+              />
+            </svg>
             <div className="state-card" data-testid="immune-timeline">
               <strong>{immune.titleEn && locale === 'fa' ? immune.titleFa : immune.titleEn}</strong>
               <p>{locale === 'fa' ? immune.detailFa : immune.detailEn}</p>

@@ -2,13 +2,14 @@ import { useMemo } from 'react';
 import { useSettings } from '@/features/settings/useSettings';
 import { pickInitialTier, QUALITY_PRESETS } from '@/features/quality/quality';
 
-export type AmbientScene = 'micro' | 'plants' | 'ecology' | 'evolution';
+export type AmbientScene = 'micro' | 'plants' | 'ecology' | 'evolution' | 'physiology';
 
 const PALETTES: Record<AmbientScene, string[]> = {
   micro: ['#2dd4bf', '#60a5fa', '#a78bfa', '#34d399'],
   plants: ['#fde68a', '#86efac', '#bbf7d0', '#fbbf24'],
   ecology: ['#7dd3fc', '#38bdf8', '#a5f3fc', '#34d399'],
   evolution: ['#c4b5fd', '#a78bfa', '#f0abfc', '#93c5fd'],
+  physiology: ['#fb7185', '#38bdf8', '#a78bfa', '#fbbf24'],
 };
 
 /** Tier-capped decorative ambient particle count for SVG labs. */

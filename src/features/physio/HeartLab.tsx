@@ -77,6 +77,7 @@ export function HeartLab() {
             stroke="#3b82f6"
             strokeWidth="4"
             strokeDasharray="6 4"
+            className="heart-vessel"
           />
           <path
             d="M290 25 Q320 90 270 140"
@@ -84,9 +85,23 @@ export function HeartLab() {
             stroke="#ef4444"
             strokeWidth="4"
             strokeDasharray="6 4"
+            className="heart-vessel"
           />
+          {[0, 1, 2, 3].map((i) => (
+            <circle
+              key={`flow-${i}`}
+              className="heart-flow"
+              style={{ animationDelay: `${i * 0.55}s` }}
+              cx={72 + i * 5}
+              cy={162 - i * 16}
+              r="3.2"
+              fill="#60a5fa"
+              opacity="0.8"
+            />
+          ))}
           {followCell && (
             <circle
+              className="heart-flow-cell"
               r="7"
               fill={phase < 0.5 ? '#3b82f6' : '#ef4444'}
               cx={phase < 0.5 ? 70 + phase * 2 * 220 : 290 - (phase - 0.5) * 2 * 220}
