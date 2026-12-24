@@ -1067,3 +1067,73 @@ button:hover:not([disabled]) {
 [data-reduce-motion='true'] .nucleus-chromatin {
   animation: none !important;
 }
+
+/* Stage 54 DNA/RNA/protein living visuals */
+@keyframes dnaHelixShimmer {
+  0%,
+  100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes dnaBubble {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes trnaDrop {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0.3;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes dnaRibosome {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+.dna-helix {
+  animation: dnaHelixShimmer 3s var(--motion-ease) infinite;
+}
+.dna-bubble {
+  animation: dnaBubble 2.2s var(--motion-ease) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dna-ribosome {
+  animation: dnaRibosome 2.6s var(--motion-ease) infinite;
+}
+.trna-drop {
+  animation: trnaDrop 0.9s var(--motion-ease) both;
+}
+.dna-mrna-strand {
+  animation: softPulse 1.6s var(--motion-ease) infinite;
+}
+.fold-protein {
+  animation: dnaHelixShimmer 2.8s var(--motion-ease) infinite;
+}
+[data-reduce-motion='true'] .dna-helix,
+[data-reduce-motion='true'] .dna-bubble,
+[data-reduce-motion='true'] .dna-ribosome,
+[data-reduce-motion='true'] .trna-drop,
+[data-reduce-motion='true'] .dna-mrna-strand,
+[data-reduce-motion='true'] .fold-protein {
+  animation: none !important;
+}

@@ -81,3 +81,17 @@ test('protein fold toy animates and labels hydrophobic/hydrophilic residues', as
   await page.getByRole('button', { name: 'Animate folding' }).click();
   await expect(page.getByRole('slider', { name: 'Fold amount' })).toHaveValue('100');
 });
+
+test('central dogma guided path: DNA to mRNA to protein to fold', async ({ page }) => {
+  await openDna(page);
+  await expect(page.getByRole('img', { name: 'DNA double helix with base pairs' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Transcribe' }).click();
+  await page.getByRole('button', { name: 'Run transcription' }).click();
+  await expect(page.getByTestId('mrna-seq')).toContainText('AUGUAUUAA');
+  await page.getByRole('tab', { name: 'Translate' }).click();
+  await page.getByRole('button', { name: 'Show full chain' }).click();
+  await expect(page.getByTestId('aa-chain')).toContainText('Met');
+  await page.getByRole('tab', { name: 'Protein fold' }).click();
+  await expect(page.getByTestId('fold-visual')).toBeVisible();
+  await expect(page.getByText(/Hydrophobic/)).toBeVisible();
+});

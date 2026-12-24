@@ -324,6 +324,7 @@ For whoever picks this up next, human or agent.
 | 51 | Tissue scale scenes | done | `docs/stage-reports/stage-51.md`, `docs/screenshots/stage-51/`, `docs/perf/stage-51.json`, 217 unit pass, CI green on stage commit |
 | 52 | Cell scale graphics refresh | done | `docs/stage-reports/stage-52.md`, `docs/screenshots/stage-52/`, `docs/perf/stage-52.json`, 217 unit pass, CI green after explore init timeout fix |
 | 53 | Organelle scale living detail | done | `docs/stage-reports/stage-53.md`, `docs/screenshots/stage-53/`, `docs/perf/stage-53.json`, 219 unit pass, CI green on stage commit |
+| 54 | DNA/RNA/protein central dogma visuals | done | `docs/stage-reports/stage-54.md`, `docs/screenshots/stage-54/`, `docs/perf/stage-54.json`, 219 unit + guided DNA E2E, CI green on stage commit |
 
 ## Evidence log
 
@@ -426,6 +427,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 51 | `docs/stage-reports/stage-51.md`, `docs/screenshots/stage-51/`, `docs/perf/stage-51.json` | SwiftShader + 4x CPU: high 0.7 fps / potato 8.3 fps; tissue glyphs 29 high vs 10 potato | New Tissue lab route, 5 sourced tissue scenes, animated SVG, tier density; 217 unit pass |
 | 2026-12-24 | 52 | `docs/stage-reports/stage-52.md`, `docs/screenshots/stage-52/`, `docs/perf/stage-52.json` | SwiftShader + 4x CPU: body high 0.8 / potato 6.8 fps; cell SVG 6 types, lipids 22 high vs 8 potato | Lipid ring/cytoplasm/cytoskeleton/transport gate animations, 6 distinct cell types; 217 unit pass; CI had a 3D init timeout flake fixed in f2a5037 |
 | 2026-12-24 | 53 | `docs/stage-reports/stage-53.md`, `docs/screenshots/stage-53/`, `docs/perf/stage-53.json` | SwiftShader + 4x CPU: body high 0.8 / potato 7.3 fps; organelle traffic 7 high vs 2 potato | Organelle living details, 6 sourced expert layers, tier-capped traffic; 219 unit pass |
+| 2026-12-24 | 54 | `docs/stage-reports/stage-54.md`, `docs/screenshots/stage-54/`, `docs/perf/stage-54.json` | SwiftShader + 4x CPU: body high 0.8 / potato 7.3 fps; DNA step screenshots en+fa | Helix shimmer/legend, transcription bubble, ribosome/tRNA animation, folding glow, central dogma E2E; 219 unit pass |
 
 ## Decision summary
 

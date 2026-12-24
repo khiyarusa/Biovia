@@ -974,5 +974,7 @@
   "explore.sectionTissue": "آزمایشگاه بافت",
   "tissue.typeLabel": "انواع بافت",
   "tissue.glyphs": "نمادهای سلولی نمونه",
-  "tissue.didYouKnow": "نکتهٔ بافت"
+  "tissue.didYouKnow": "نکتهٔ بافت",
+  "dna.legend": "راهنمای بازها",
+  "dna.centralDogma": "DNA ← mRNA ← پروتئین"
 }

@@ -523,8 +523,46 @@ try {
       },
     ],
     '54': [
-      { name: 'dna-high-en', url: exploreUrl('dna', 'en'), lang: 'en', theme: 'light' },
-      { name: 'dna-high-fa', url: exploreUrl('dna', 'fa'), lang: 'fa', theme: 'dark' },
+      { name: 'dna-build-en', url: exploreUrl('dna', 'en'), lang: 'en', theme: 'light' },
+      { name: 'dna-build-fa', url: exploreUrl('dna', 'fa'), lang: 'fa', theme: 'dark' },
+      {
+        name: 'dna-transcribe-en',
+        url: exploreUrl('dna', 'en'),
+        lang: 'en',
+        theme: 'light',
+        reduceMotion: true,
+        act: async (p) => {
+          await p.getByRole('tab', { name: 'Transcribe' }).click();
+          await p.getByRole('button', { name: 'Run transcription' }).click();
+          await p.waitForTimeout(300);
+        },
+      },
+      {
+        name: 'dna-translate-fa',
+        url: exploreUrl('dna', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        reduceMotion: true,
+        act: async (p) => {
+          await p.getByRole('tab', { name: 'ترجمه', exact: true }).click();
+          await p.getByRole('button', { name: 'نمایش کل زنجیره', exact: true }).click();
+          await p.waitForTimeout(300);
+        },
+      },
+      {
+        name: 'dna-mutate-en',
+        url: exploreUrl('dna', 'en'),
+        lang: 'en',
+        theme: 'light',
+        act: async (p) => p.getByRole('tab', { name: 'Mutation lab' }).click(),
+      },
+      {
+        name: 'dna-fold-fa',
+        url: exploreUrl('dna', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        act: async (p) => p.getByRole('tab', { name: 'تاخوردگی پروتئین', exact: true }).click(),
+      },
     ],
     '55': [
       { name: 'micro-en', url: exploreUrl('micro', 'en'), lang: 'en', theme: 'light' },

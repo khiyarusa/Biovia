@@ -134,8 +134,30 @@ export function DnaLab() {
             aria-label={t('dna.helixLabel')}
             style={{ inlineSize: '100%', maxBlockSize: '9rem' }}
           >
-            <path d="M20 30 Q160 95 320 45 T620 35" fill="none" stroke="#2563eb" strokeWidth="5" />
-            <path d="M20 85 Q160 20 320 70 T620 85" fill="none" stroke="#db2777" strokeWidth="5" />
+            <path
+              className="dna-helix"
+              d="M20 30 Q160 95 320 45 T620 35"
+              fill="none"
+              stroke="#2563eb"
+              strokeWidth="5"
+            />
+            <path
+              className="dna-helix"
+              style={{ animationDelay: '0.9s' }}
+              d="M20 85 Q160 20 320 70 T620 85"
+              fill="none"
+              stroke="#db2777"
+              strokeWidth="5"
+            />
+            <ellipse
+              cx="320"
+              cy="57"
+              rx="26"
+              ry="48"
+              fill="#a5b4fc"
+              opacity="0.12"
+              className="dna-bubble"
+            />
             {dna.map((b, i) => {
               const x = 28 + (i * 584) / Math.max(1, dna.length - 1);
               const t1 = template[i] ?? '?';
@@ -162,6 +184,30 @@ export function DnaLab() {
               );
             })}
           </svg>
+          <div
+            className="row"
+            role="group"
+            aria-label={t('dna.legend')}
+            style={{ fontSize: 'var(--text-small)' }}
+          >
+            <span className="badge">{t('dna.centralDogma')}</span>
+            {(['A', 'T', 'C', 'G'] as const).map((b) => (
+              <span key={b} className="badge" style={{ borderColor: BASE_COLORS[b] }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    display: 'inline-block',
+                    inlineSize: '0.65rem',
+                    blockSize: '0.65rem',
+                    borderRadius: '50%',
+                    background: BASE_COLORS[b],
+                    marginInlineEnd: '0.3rem',
+                  }}
+                />
+                {b}
+              </span>
+            ))}
+          </div>
           <div className="dna-strands">
             <div className="row" role="group" aria-label={t('dna.codingStrand')}>
               <strong>{t('dna.codingStrand')} 5′→3′</strong>
@@ -265,21 +311,41 @@ export function DnaLab() {
                 );
               });
             })()}
-            {txRunning && (
-              <circle
-                cx={
+            {txRunning &&
+              (() => {
+                const px =
                   30 +
                   (Math.min(txIndex, splice ? dna.length - 3 : dna.length - 1) * 580) /
-                    Math.max(1, (splice ? dna.length - 3 : dna.length) - 1)
-                }
-                cy="34"
-                r="15"
-                fill="#0d9488"
-                opacity="0.85"
-              >
-                <title>{t('dna.polymerase')}</title>
-              </circle>
-            )}
+                    Math.max(1, (splice ? dna.length - 3 : dna.length) - 1);
+                return (
+                  <g className="dna-bubble">
+                    <ellipse cx={px} cy="55" rx="46" ry="30" fill="#99f6e4" opacity="0.35" />
+                    <path
+                      d={`M${px - 40} 55 Q${px - 20} 28 ${px} 34 T${px + 40} 55`}
+                      fill="none"
+                      stroke="#0d9488"
+                      strokeWidth="3"
+                    />
+                    <path
+                      d={`M${px - 40} 55 Q${px - 20} 82 ${px} 78 T${px + 40} 55`}
+                      fill="none"
+                      stroke="#0f766e"
+                      strokeWidth="3"
+                      strokeDasharray="5 4"
+                    />
+                    <circle cx={px} cy="34" r="15" fill="#0d9488" opacity="0.9">
+                      <title>{t('dna.polymerase')}</title>
+                    </circle>
+                    <path
+                      d={`M${px + 14} 52 q10 8 0 16`}
+                      stroke="#f59e0b"
+                      strokeWidth="3"
+                      fill="none"
+                      className="dna-mrna-strand"
+                    />
+                  </g>
+                );
+              })()}
           </svg>
           {!splice && (
             <p className="badge">
@@ -381,6 +447,7 @@ function TranslationPanel({ mrna, splice }: { mrna: string; splice: boolean }) {
           style={{ inlineSize: '100%', maxBlockSize: '10rem', marginBlockStart: '0.5rem' }}
         >
           <rect
+            className="dna-ribosome"
             x="120"
             y="18"
             width="400"
@@ -418,15 +485,26 @@ function TranslationPanel({ mrna, splice }: { mrna: string; splice: boolean }) {
                 </text>
                 {i === currentCodonIndex && playing && (
                   <>
-                    <text
-                      x={x + 39}
-                      y={72}
-                      textAnchor="middle"
-                      fontSize="11"
-                      fill="var(--color-text)"
-                    >
-                      tRNA {c.replace(/./g, (b) => ({ A: 'U', U: 'A', C: 'G', G: 'C' })[b] ?? b)}
-                    </text>
+                    <circle
+                      cx={x + 39}
+                      cy={105}
+                      r="44"
+                      fill="#0d9488"
+                      opacity="0.16"
+                      className="dna-bubble"
+                    />
+                    <g className="trna-drop">
+                      <text
+                        x={x + 39}
+                        y={72}
+                        textAnchor="middle"
+                        fontSize="11"
+                        fill="var(--color-text)"
+                      >
+                        tRNA {c.replace(/./g, (b) => ({ A: 'U', U: 'A', C: 'G', G: 'C' })[b] ?? b)}
+                      </text>
+                      <circle cx={x + 39} cy="60" r="7" fill="#f59e0b" opacity="0.85" />
+                    </g>
                     <text
                       x={x + 39}
                       y={140}
@@ -736,6 +814,7 @@ function ProteinFoldPanel() {
         }}
       >
         <polyline
+          className="fold-protein"
           points={points.map((p) => `${p.x},${p.y}`).join(' ')}
           fill="none"
           stroke="var(--color-border)"

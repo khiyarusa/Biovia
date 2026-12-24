@@ -974,5 +974,7 @@
   "explore.sectionTissue": "Tissue lab",
   "tissue.typeLabel": "Tissue types",
   "tissue.glyphs": "Illustrative cell glyphs",
-  "tissue.didYouKnow": "Tissue fact"
+  "tissue.didYouKnow": "Tissue fact",
+  "dna.legend": "Base legend",
+  "dna.centralDogma": "DNA → mRNA → protein"
 }
