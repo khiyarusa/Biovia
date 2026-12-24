@@ -574,6 +574,35 @@ try {
       { name: 'physiology-en', url: exploreUrl('physiology', 'en'), lang: 'en', theme: 'light' },
       { name: 'physiology-fa', url: exploreUrl('physiology', 'fa'), lang: 'fa', theme: 'dark' },
     ],
+    '66': [
+      {
+        name: 'after-explore-desktop-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'potato',
+      },
+      {
+        name: 'after-explore-mobile-fa',
+        url: exploreUrl('body', 'fa'),
+        lang: 'fa',
+        theme: 'light',
+        quality: 'potato',
+        viewport: { width: 390, height: 844 },
+      },
+      {
+        name: 'after-cell-en',
+        url: exploreUrl('cell', 'en'),
+        lang: 'en',
+        theme: 'light',
+      },
+      {
+        name: 'after-dna-fa',
+        url: exploreUrl('dna', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+      },
+    ],
     '65': [
       {
         name: 'mobile-home-en',

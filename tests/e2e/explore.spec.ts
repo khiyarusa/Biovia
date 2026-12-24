@@ -65,6 +65,7 @@ test('system filter narrows the atlas and inspector shows sourced part detail', 
 }) => {
   await seed(page, 'potato');
   await page.goto('/#/explore');
+  await page.getByRole('button', { name: 'More', exact: true }).click();
   await page.getByRole('button', { name: 'Skeleton', exact: true }).click();
   await page.getByRole('button', { name: 'Skull', exact: true }).click();
   const inspector = page.getByRole('complementary');

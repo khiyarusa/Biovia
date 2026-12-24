@@ -414,30 +414,27 @@ export default function Explore3D({ initialPart = null }: { initialPart?: string
                   </Button>
                 ))}
               </div>
+              <div className="row" role="group" aria-label={t('systems.label')}>
+                <Button
+                  variant={system === 'all' ? 'primary' : 'default'}
+                  onClick={() => setSystem('all')}
+                  aria-pressed={system === 'all'}
+                >
+                  {t('system.all')}
+                </Button>
+                {BODY_SYSTEMS.map((s) => (
+                  <Button
+                    key={s}
+                    variant={system === s ? 'primary' : 'default'}
+                    onClick={() => setSystem(s)}
+                    aria-pressed={system === s}
+                  >
+                    {t(`system.${s}` as Parameters<typeof t>[0])}
+                  </Button>
+                ))}
+              </div>
             </Panel>
           )}
-          <div className="row" role="group" aria-label={t('systems.label')}>
-            <Button
-              variant={system === 'all' ? 'primary' : 'default'}
-              onClick={() => setSystem('all')}
-              aria-pressed={system === 'all'}
-            >
-              {t('system.all')}
-            </Button>
-            {BODY_SYSTEMS.map((s) => (
-              <Button
-                key={s}
-                variant={system === s ? 'primary' : 'default'}
-                onClick={() => setSystem(s)}
-                aria-pressed={system === s}
-              >
-                {t(`system.${s}` as Parameters<typeof t>[0])}
-              </Button>
-            ))}
-          </div>
-          <p className="sr-only" aria-live="polite">
-            {t('explore.keyboardHint')} {t('explore.touchHint')}
-          </p>
           <div
             className="row"
             style={{ marginBlockStart: '0.45rem' }}

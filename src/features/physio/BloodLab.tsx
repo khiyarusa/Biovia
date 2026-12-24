@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { useSettings } from '@/features/settings/useSettings';
+import { formatNumber } from '@/features/settings/settings';
 import { Button, Panel, Slider } from '@/design/components';
 import {
   BLOOD_COUNTS,
@@ -12,6 +14,9 @@ import {
 
 export function BloodLab() {
   const { t, locale } = useI18n();
+  const settings = useSettings();
+  const fmt = (v: number) =>
+    formatNumber(v.toLocaleString('en-US'), locale, settings.persianNumerals);
   const [systolic, setSystolic] = useState(DEFAULT_BP.systolic);
   const [diastolic, setDiastolic] = useState(DEFAULT_BP.diastolic);
   const [cuffPressure, setCuffPressure] = useState(0);
@@ -51,18 +56,18 @@ export function BloodLab() {
         </p>
         <div className="row">
           <span className="badge">
-            {t('blood.rbc')}: {BLOOD_COUNTS.rbcPerMicroliter.min.toLocaleString()}–
-            {BLOOD_COUNTS.rbcPerMicroliter.max.toLocaleString()}{' '}
-            {BLOOD_COUNTS.rbcPerMicroliter.unit} ({t('honesty.estimate')})
+            {t('blood.rbc')}: {fmt(BLOOD_COUNTS.rbcPerMicroliter.min)}–
+            {fmt(BLOOD_COUNTS.rbcPerMicroliter.max)} {BLOOD_COUNTS.rbcPerMicroliter.unit} (
+            {t('honesty.estimate')})
           </span>
           <span className="badge">
-            {t('blood.wbc')}: {BLOOD_COUNTS.wbcPerMicroliter.min.toLocaleString()}–
-            {BLOOD_COUNTS.wbcPerMicroliter.max.toLocaleString()}{' '}
-            {BLOOD_COUNTS.wbcPerMicroliter.unit} ({t('honesty.estimate')})
+            {t('blood.wbc')}: {fmt(BLOOD_COUNTS.wbcPerMicroliter.min)}–
+            {fmt(BLOOD_COUNTS.wbcPerMicroliter.max)} {BLOOD_COUNTS.wbcPerMicroliter.unit} (
+            {t('honesty.estimate')})
           </span>
           <span className="badge">
-            {t('blood.platelets')}: {BLOOD_COUNTS.plateletsPerMicroliter.min.toLocaleString()}–
-            {BLOOD_COUNTS.plateletsPerMicroliter.max.toLocaleString()}{' '}
+            {t('blood.platelets')}: {fmt(BLOOD_COUNTS.plateletsPerMicroliter.min)}–
+            {fmt(BLOOD_COUNTS.plateletsPerMicroliter.max)}{' '}
             {BLOOD_COUNTS.plateletsPerMicroliter.unit} ({t('honesty.estimate')})
           </span>
         </div>
