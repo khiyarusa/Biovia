@@ -542,3 +542,197 @@ select {
 [data-high-contrast='true'] .btn {
   border-width: 2px;
 }
+
+/* Stage 42: spacious canvas-dominant shell */
+.shell {
+  height: 100vh;
+}
+.shell > main,
+.shell > .explore-page {
+  flex: 1;
+  min-height: 0;
+}
+.shell > main:not(.hero-canvas) {
+  overflow: auto;
+}
+.topbar {
+  padding: 0.35rem 1rem;
+  gap: var(--space-2);
+}
+.status-bar {
+  padding: 0.2rem var(--space-4);
+}
+.explore-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.section-rail {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0.35rem var(--space-4);
+  background: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 0 0 auto;
+}
+.section-rail > * {
+  flex: 0 0 auto;
+}
+.section-rail::-webkit-scrollbar {
+  display: none;
+}
+.explore-page > main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.explore-page > main.hero-canvas {
+  overflow: hidden;
+}
+.hero-canvas {
+  min-height: 0;
+  padding: 0;
+}
+.scene-canvas {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+  touch-action: none;
+  outline-offset: -4px;
+}
+.floating-controls {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline-start: var(--space-4);
+  inline-size: min(30rem, calc(100% - 2 * var(--space-4)));
+  max-block-size: 32vh;
+  overflow: auto;
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+.panel-toggle {
+  position: absolute;
+  inset-block-end: var(--space-4);
+  inset-inline-start: var(--space-4);
+  z-index: 2;
+}
+@media (max-width: 720px) {
+  .topbar .version {
+    display: none;
+  }
+  .topbar h1 {
+    font-size: 1.1rem;
+  }
+  .floating-controls {
+    inset-inline: var(--space-2);
+    inset-block-end: calc(var(--space-2) + 3.2rem);
+    inline-size: auto;
+    max-block-size: 34vh;
+  }
+  .panel-toggle {
+    inset-inline-start: var(--space-2);
+    inset-block-end: var(--space-2);
+  }
+}
+.home-shell {
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      color-mix(in srgb, var(--color-primary) 16%, transparent),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      color-mix(in srgb, var(--color-accent) 14%, transparent),
+      transparent 50%
+    ),
+    var(--color-bg);
+}
+.home-content {
+  position: relative;
+  z-index: 1;
+  inline-size: 100%;
+  max-inline-size: var(--home-max-inline);
+  padding: var(--space-4);
+}
+.home-topline {
+  justify-content: space-between;
+}
+.home-tagline {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+}
+.home-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.home-aurora .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.5;
+  animation: orbDrift 14s ease-in-out infinite alternate;
+}
+.home-aurora .orb-1 {
+  inline-size: 22rem;
+  block-size: 22rem;
+  inset-inline-start: -6rem;
+  inset-block-start: -5rem;
+  background: var(--color-primary);
+}
+.home-aurora .orb-2 {
+  inline-size: 18rem;
+  block-size: 18rem;
+  inset-inline-end: -4rem;
+  inset-block-end: -3rem;
+  background: var(--color-accent);
+  animation-delay: -5s;
+}
+.home-aurora .orb-3 {
+  inline-size: 12rem;
+  block-size: 12rem;
+  inset-inline-end: 30%;
+  inset-block-start: 12%;
+  background: color-mix(in srgb, var(--color-focus) 40%, transparent);
+  animation-delay: -9s;
+}
+.home-aurora .molecule-ring {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: 26rem;
+  block-size: 26rem;
+  margin: -13rem 0 0 -13rem;
+  border: 2px dashed color-mix(in srgb, var(--color-primary) 35%, transparent);
+  border-radius: 50%;
+  animation: ringSpin 40s linear infinite;
+}
+@keyframes orbDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2rem, -1.5rem, 0) scale(1.12);
+  }
+}
+@keyframes ringSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 720px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+  .choice-card {
+    min-height: 8rem;
+    padding: var(--space-4);
+  }
+}

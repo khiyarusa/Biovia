@@ -311,6 +311,7 @@ For whoever picks this up next, human or agent.
 | 39 | Release 1.0 Launch QA Part B | done (desktop installers unsigned/unavailable, recorded) | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, GitHub Release v1.0.0 assets+checksums, CI green on stage commit |
 | 40 | v2 truth audit, baseline, budgets & harness | done | `docs/stage-reports/stage-40.md`, `docs/v2-audit-v1.md`, `docs/budgets-v2.md`, `docs/screenshots/stage-40/`, `docs/perf/stage-40.json`, 188 unit pass, CI green on stage commit |
 | 41 | Design system 2.0 tokens/components | done | `docs/stage-reports/stage-41.md`, `docs/screenshots/stage-41/`, `docs/perf/stage-41.json`, 191 unit pass, CI green on stage commit |
+| 42 | Spacious shell redesign | done | `docs/stage-reports/stage-42.md`, `docs/screenshots/stage-42/`, `docs/perf/stage-42.json`, 191 unit + 3 layout E2E pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -401,6 +402,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-23 | 39 | `docs/stage-reports/stage-39.md`, `docs/qa-1.0.0.md`, `docs/screenshots/stage-39/`, `docs/release-checksums-1.0.0.txt` | v1.0.0 web release; entry JS 111.3 KB gzip; 187 unit + 75 Playwright tests | Final QA matrix, web bundle zip + SHA256SUMS GitHub Release v1.0.0 (tag commit 8b648f8, CI run 51462441094); desktop installers not built/signed (blocker recorded honestly) |
 | 2026-12-24 | 40 | `docs/stage-reports/stage-40.md`, `docs/v2-audit-v1.md`, `docs/budgets-v2.md`, `docs/screenshots/stage-40/`, `docs/perf/stage-40.json` | SwiftShader + 4x CPU: high 1.8 fps / potato 3.3 fps; entry JS 111.3 KB gzip | Audit, per-tier budget table, generic v2 harness + CI artifact job; 188 unit tests pass |
 | 2026-12-24 | 41 | `docs/stage-reports/stage-41.md`, `docs/screenshots/stage-41/`, `docs/perf/stage-41.json` | SwiftShader + 4x CPU: high 1.7 / potato 2.9 fps; entry JS 111.4 KB gzip | Design tokens 2.0 typed+CSS, rebuilt components, contrast+token parity tests; 191 unit tests pass |
+| 2026-12-24 | 42 | `docs/stage-reports/stage-42.md`, `docs/screenshots/stage-42/`, `docs/perf/stage-42.json` | SwiftShader + 4x CPU; canvas ≥75% viewport desktop+mobile | Canvas-dominant shell, collapsible floating controls, animated home hero; 191 unit + 3 layout E2E pass |
 
 ## Decision summary
 

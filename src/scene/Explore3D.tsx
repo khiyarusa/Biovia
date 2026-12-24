@@ -21,6 +21,7 @@ export default function Explore3D() {
   const [selected, setSelected] = useState<string | null>(null);
   const [system, setSystem] = useState<BodySystem | 'all'>('all');
   const [showMore, setShowMore] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(true);
   const [explode, setExplode] = useState(0);
   const [xray, setXray] = useState(false);
   const [isolate, setIsolate] = useState(false);
@@ -203,13 +204,7 @@ export default function Explore3D() {
         ref={canvasRef}
         tabIndex={0}
         aria-label={t('explore.canvasLabel')}
-        style={{
-          inlineSize: '100%',
-          blockSize: '100%',
-          minBlockSize: '70vh',
-          display: 'block',
-          touchAction: 'none',
-        }}
+        className="scene-canvas"
       />
       {loading && (
         <div
@@ -256,19 +251,27 @@ export default function Explore3D() {
             );
           })}
       {!loading && (
-        <div
-          className="panel"
-          style={{
-            position: 'absolute',
-            insetBlockEnd: '1rem',
-            insetInlineStart: '1rem',
-            maxInlineSize: 'min(34rem, calc(100% - 2rem))',
-            maxBlockSize: '38vh',
-            overflow: 'auto',
-          }}
-          data-testid="atlas-controls"
+        <Button
+          className="panel-toggle"
+          variant="primary"
+          onClick={() => setPanelOpen((v) => !v)}
+          aria-expanded={panelOpen}
+          data-testid="atlas-toggle"
         >
+          {t('parts.label')}
+        </Button>
+      )}
+      {!loading && panelOpen && (
+        <div className="panel floating-controls" data-testid="atlas-controls">
           <div className="row" style={{ marginBlockEnd: '0.35rem' }}>
+            <span className="spacer" />
+            <Button
+              variant="ghost"
+              onClick={() => setPanelOpen(false)}
+              aria-label={t('settings.close')}
+            >
+              ×
+            </Button>
             <span className="badge" data-testid="quality-tier">
               {t('quality.label')}: {t(`settings.quality.${tier}` as Parameters<typeof t>[0])}
             </span>

@@ -72,16 +72,8 @@ export function ExplorePage() {
     window.history.replaceState(null, '', next === 'body' ? '#/explore' : `#/explore/${next}`);
   };
   return (
-    <div className="stack" style={{ gap: 0 }}>
-      <nav
-        className="row"
-        aria-label={t('explore.sections')}
-        style={{
-          padding: '0.5rem 1rem',
-          background: 'var(--color-surface)',
-          borderBlockEnd: '1px solid var(--color-border)',
-        }}
-      >
+    <div className="explore-page" data-testid="explore-page">
+      <nav className="section-rail" aria-label={t('explore.sections')}>
         {NAV.map((item) => (
           <Button
             key={item.id}

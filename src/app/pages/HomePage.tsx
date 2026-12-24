@@ -19,10 +19,21 @@ export function HomePage({
     { id: 'library' as const, icon: '📚', title: t('home.library'), body: t('home.libraryHint') },
   ];
   return (
-    <main id="main-content" tabIndex={-1} className="hero-canvas" aria-label={t('app.tagline')}>
-      <div className="stack" style={{ inlineSize: '100%', maxInlineSize: '64rem' }}>
-        <div className="row" style={{ justifyContent: 'space-between' }}>
-          <p style={{ margin: 0, color: 'var(--color-muted)' }}>{t('app.tagline')}</p>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="hero-canvas home-shell"
+      aria-label={t('app.tagline')}
+    >
+      <div className="home-aurora" aria-hidden="true">
+        <span className="orb orb-1" />
+        <span className="orb orb-2" />
+        <span className="orb orb-3" />
+        <span className="molecule-ring" />
+      </div>
+      <div className="stack home-content">
+        <div className="row home-topline">
+          <p className="home-tagline">{t('app.tagline')}</p>
           <span className="badge" data-testid="theme-badge">
             {settings.theme === 'dark' ? '🌙' : '☀'} {settings.theme}
           </span>
