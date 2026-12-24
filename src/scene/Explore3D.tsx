@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { useSettings } from '@/features/settings/useSettings';
-import { pickInitialTier, type QualityTier } from '@/features/quality/quality';
+import { nextLowerTier, pickInitialTier, type QualityTier } from '@/features/quality/quality';
+import { useBatterySaver } from '@/features/quality/useBatterySaver';
 import { detectCapabilities } from '@/scene/capabilities';
 import { SceneEngine, type ProjectedLabel, type SceneStats } from '@/scene/SceneEngine';
 import { Fallback2D } from '@/scene/Fallback2D';
@@ -50,6 +51,23 @@ export default function Explore3D({ initialPart = null }: { initialPart?: string
   const [backend, setBackend] = useState('WebGL2');
   const [stats, setStats] = useState<SceneStats | null>(null);
   const caps = useMemo(() => detectCapabilities(), []);
+  const batterySaver = useBatterySaver();
+  const pickTier = useCallback(
+    () =>
+      batterySaver
+        ? nextLowerTier(
+            settings.quality === 'auto'
+              ? pickInitialTier({ prefersReducedMotion: settings.reduceMotion })
+              : settings.quality,
+          )
+        : settings.quality === 'auto'
+          ? pickInitialTier({ prefersReducedMotion: settings.reduceMotion })
+          : settings.quality,
+    [batterySaver, settings.quality, settings.reduceMotion],
+  );
+  useEffect(() => {
+    document.documentElement.dataset.batterySaver = String(batterySaver);
+  }, [batterySaver]);
   const lastLabelPush = useRef(0);
 
   useEffect(() => {
@@ -81,10 +99,7 @@ export default function Explore3D({ initialPart = null }: { initialPart?: string
     setError(null);
     setProgress(12);
     setBackend('WebGL2');
-    const initialTier =
-      settings.quality === 'auto'
-        ? pickInitialTier({ prefersReducedMotion: settings.reduceMotion })
-        : settings.quality;
+    const initialTier = pickTier();
 
     const start = async () => {
       await loadSceneAsset(
@@ -133,6 +148,7 @@ export default function Explore3D({ initialPart = null }: { initialPart?: string
     settings.reduceMotion,
     settings.webgpuOptIn,
     settings.postEffects,
+    pickTier,
   ]);
 
   useEffect(() => {
@@ -153,10 +169,8 @@ export default function Explore3D({ initialPart = null }: { initialPart?: string
   useEffect(() => {
     const engine = engineRef.current;
     if (!engine) return;
-    if (settings.quality === 'auto')
-      engine.setTier(pickInitialTier({ prefersReducedMotion: settings.reduceMotion }), false);
-    else engine.setTier(settings.quality, true);
-  }, [settings.quality, settings.reduceMotion]);
+    engine.setTier(pickTier(), settings.quality !== 'auto' && !batterySaver);
+  }, [settings.quality, settings.reduceMotion, pickTier, batterySaver]);
 
   useEffect(() => {
     engineRef.current?.setViewState({

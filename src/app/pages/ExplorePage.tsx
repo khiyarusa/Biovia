@@ -1,9 +1,10 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { LoadingSkeleton } from '@/design/states/States';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { Button } from '@/design/components';
 import { BeginnerJourney, JOURNEY_STEPS } from '@/features/onboarding/BeginnerJourney';
+import { prefetchOnIdle, prefetchOnIntent } from '@/lib/prefetch';
 
 const Explore3D = lazy(() => import('@/scene/Explore3D'));
 const CellExplorer = lazy(() =>
@@ -72,6 +73,19 @@ const NAV: { id: ExploreSection; key: string }[] = [
   { id: 'plants', key: 'explore.sectionPlants' },
 ];
 
+const SECTION_LOADERS: Record<ExploreSection, () => Promise<unknown>> = {
+  body: () => import('@/scene/Explore3D'),
+  tissue: () => import('@/features/tissue/TissueLab'),
+  cell: () => import('@/features/cell/CellExplorer'),
+  dna: () => import('@/features/dna/DnaLab'),
+  genetics: () => import('@/features/genetics/GeneticsLab'),
+  physiology: () => import('@/features/physio/PhysiologyLab'),
+  ecology: () => import('@/features/ecology/EcologyLab'),
+  evolution: () => import('@/features/evolution/EvolutionLab'),
+  micro: () => import('@/features/micro/MicroLab'),
+  plants: () => import('@/features/plants/PlantsLab'),
+};
+
 export function ExplorePage() {
   const { t } = useI18n();
   const [section, setSection] = useState<ExploreSection>(initialSection);
@@ -99,6 +113,15 @@ export function ExplorePage() {
     else if (step === 'cell') go('cell');
     else go('dna');
   };
+  // Prefetch only adjacent labs on idle (never on home).
+  useEffect(() => {
+    const idx = NAV.findIndex((n) => n.id === section);
+    const neighbours = [NAV[idx - 1], NAV[idx + 1]]
+      .filter((n): n is { id: ExploreSection; key: string } => Boolean(n))
+      .map((n) => SECTION_LOADERS[n.id]);
+    if (neighbours.length === 0) return;
+    return prefetchOnIdle(neighbours);
+  }, [section]);
   const journeyPart =
     journeyStep !== null && JOURNEY_STEPS[journeyStep] === 'heart' ? 'heart' : null;
   return (
@@ -118,6 +141,8 @@ export function ExplorePage() {
             variant={section === item.id ? 'primary' : 'default'}
             aria-pressed={section === item.id}
             onClick={() => go(item.id)}
+            onPointerEnter={() => prefetchOnIntent(SECTION_LOADERS[item.id])}
+            onFocus={() => prefetchOnIntent(SECTION_LOADERS[item.id])}
           >
             {t(item.key as Parameters<typeof t>[0])}
           </Button>
