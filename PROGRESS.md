@@ -264,7 +264,7 @@ For whoever picks this up next, human or agent.
   - Performance check: measure this on the weak-system profile before calling it done.
 - Keep this file boring and factual; excitement belongs in the app
   - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
-- **Last updated:** 2026-12-23, Stage 39 complete — Release 1.0.0 published at https://github.com/khiyarusa/Biovia/releases/tag/v1.0.0
+- **Last updated:** 2026-12-24, Stage 67 complete — v2 docs/guides FA+EN and draft 2.0.0 release notes; Release 1.0.0 remains the published version until Stage 69
   - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
 
 ## Stage table
@@ -337,6 +337,7 @@ For whoever picks this up next, human or agent.
 | 64 | Animation everywhere | done | `docs/stage-reports/stage-64.md`, `docs/screenshots/stage-64/`, `docs/perf/stage-64.json`, 233 unit pass, CI green on stage commit |
 | 65 | Responsive & input | done | `docs/stage-reports/stage-65.md`, `docs/screenshots/stage-65/`, `docs/perf/stage-65.json`, 233 unit pass, CI green on stage commit |
 | 66 | Bug bash & declutter | done | `docs/stage-reports/stage-66.md`, `docs/screenshots/stage-66/`, `docs/perf/stage-66.json`, 233 unit pass, CI green on stage commit |
+| 67 | Docs & guides FA/EN + release notes | done | `docs/stage-reports/stage-67.md`, `docs/release-notes-2.0.0.md`, `docs/screenshots/stage-67/`, `docs/screenshots/release-2.0/`, 235 unit pass, docs links test 2/2, CI green on stage commit |
 
 ## Evidence log
 
@@ -452,6 +453,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 64 | `docs/stage-reports/stage-64.md`, `docs/screenshots/stage-64/`, `docs/perf/stage-64.json` | SwiftShader + 4x CPU: high 0.9 / potato 6.8 fps; DCL 146/161 ms; zoom frame sequence en+fa | Scale-change transition, genetics ambient life, motion audit, reduced motion; 233 unit pass |
 | 2026-12-24 | 65 | `docs/stage-reports/stage-65.md`, `docs/screenshots/stage-65/`, `docs/perf/stage-65.json` | SwiftShader + 4x CPU: high 0.7 / potato 7.4 fps; DCL 185/827 ms; 390/768/1440 matrix | Touch pinch zoom, mobile bottom sheets, gesture hints, viewport matrix screenshots; 233 unit pass |
 | 2026-12-24 | 66 | `docs/stage-reports/stage-66.md`, `docs/screenshots/stage-66/`, `docs/perf/stage-66.json` | SwiftShader + 4x CPU: high 0.9 / potato 8.5 fps; DCL 149/192 ms | Bug bash + declutter: duplicate hint removed, system filter behind More, Persian numerals in blood lab; 233 unit pass |
+| 2026-12-24 | 67 | `docs/stage-reports/stage-67.md`, `docs/release-notes-2.0.0.md`, `docs/screenshots/stage-67/`, `docs/screenshots/release-2.0/` | No runtime change; stage-66 weak profile carried: high 0.9 / potato 8.5 fps; entry 113.7 KB gzip | README/guides/FAQ/troubleshooting FA+EN v2 update, in-app help strings, draft 2.0.0 release notes, docs link integrity test; 235 unit pass (46 files) |
 
 ## Decision summary
 
@@ -547,33 +549,33 @@ tidy animated UI, extreme runtime lightness, deeper biology hidden until
 needed, design system, beginner clarity, fa/en, accessibility. A stage is
 done only with pushed commit + CI green + evidence here.
 
-- [ ] Stage 40 — Truth Audit, Visual/Perf Baseline, Budgets & Screenshot Harness — `docs/stages/stage-40.md`
-- [ ] Stage 41 — Design System 2.0 — Tokens, Typography, Color, Elevation, Themes — `docs/stages/stage-41.md`
-- [ ] Stage 42 — Spacious Shell Redesign — Canvas-Dominant, Floating Panels, ≤3 Home Choices — `docs/stages/stage-42.md`
-- [ ] Stage 43 — Animated UI System — Micro-Interactions, Transitions, Reduced Motion — `docs/stages/stage-43.md`
-- [ ] Stage 44 — Graphics Engine Core — Tiers, Adaptive Quality, LOD, Instancing Budgets — `docs/stages/stage-44.md`
-- [ ] Stage 45 — PBR Materials & Texture Pipeline — `docs/stages/stage-45.md`
-- [ ] Stage 46 — Lighting — Volumetric, Fog, HDR Tone Mapping, Soft Shadows — `docs/stages/stage-46.md`
-- [ ] Stage 47 — Post-Processing — Depth of Field, Bloom, AA, Reflections/Refraction — `docs/stages/stage-47.md`
-- [ ] Stage 48 — Particles & Instanced Life — Cells, Molecules, Ambient Motion — `docs/stages/stage-48.md`
-- [ ] Stage 49 — Body Scale — Skin SSS, Anatomy Detail, Living Idle — `docs/stages/stage-49.md`
-- [ ] Stage 50 — Organ Scale — Heart, Brain, Lungs, Liver, Kidney Detail — `docs/stages/stage-50.md`
-- [ ] Stage 51 — Tissue Scale — Epithelium, Muscle, Nerve, Blood, Bone — `docs/stages/stage-51.md`
-- [ ] Stage 52 — Cell Scale — Membrane, Cytoplasm, Cytoskeleton — `docs/stages/stage-52.md`
-- [ ] Stage 53 — Organelle Scale — Mitochondria, Nucleus, ER, Golgi, Lysosome — `docs/stages/stage-53.md`
-- [ ] Stage 54 — DNA/RNA/Protein — Helix, Transcription, Translation Visuals — `docs/stages/stage-54.md`
-- [ ] Stage 55 — Microbes, Plants, Ecology, Evolution — Scene Graphics Refresh — `docs/stages/stage-55.md`
-- [ ] Stage 56 — Physiology Labs — Circulation, Neurons, Digestion, Immunity Visuals — `docs/stages/stage-56.md`
-- [ ] Stage 57 — Biology Depth I — Body/Organ/Tissue Hand-Authored Expansion — `docs/stages/stage-57.md`
-- [ ] Stage 58 — Biology Depth II — Cell/Organelle/DNA Hand-Authored Expansion — `docs/stages/stage-58.md`
-- [ ] Stage 59 — Biology Depth III — Genetics/Physiology/Micro/Ecology + Honesty Audit — `docs/stages/stage-59.md`
-- [ ] Stage 60 — Beginner Clarity — Guided First Success, Progressive Disclosure, Plain Language — `docs/stages/stage-60.md`
-- [ ] Stage 61 — i18n RTL/LTR Full Audit + Accessibility Hardening — `docs/stages/stage-61.md`
-- [ ] Stage 62 — Runtime Lightness — Startup, Memory, CPU/GPU/Battery, Streaming — `docs/stages/stage-62.md`
-- [ ] Stage 63 — Perf Gates + Visual QA in CI — Budgets Enforced, Screenshot Regression — `docs/stages/stage-63.md`
-- [ ] Stage 64 — Animation Everywhere — Scene Journeys, Living Idle, Loading States — `docs/stages/stage-64.md`
-- [ ] Stage 65 — Responsive & Input — Touch/Mouse/Keyboard, Weak-Device Matrix — `docs/stages/stage-65.md`
-- [ ] Stage 66 — Bug Bash & Declutter — Remove Clutter, Duplicates, Jargon; Polish — `docs/stages/stage-66.md`
-- [ ] Stage 67 — Docs & Guides FA/EN, Release-Notes Preparation — `docs/stages/stage-67.md`
+- [x] Stage 40 — Truth Audit, Visual/Perf Baseline, Budgets & Screenshot Harness — `docs/stages/stage-40.md`
+- [x] Stage 41 — Design System 2.0 — Tokens, Typography, Color, Elevation, Themes — `docs/stages/stage-41.md`
+- [x] Stage 42 — Spacious Shell Redesign — Canvas-Dominant, Floating Panels, ≤3 Home Choices — `docs/stages/stage-42.md`
+- [x] Stage 43 — Animated UI System — Micro-Interactions, Transitions, Reduced Motion — `docs/stages/stage-43.md`
+- [x] Stage 44 — Graphics Engine Core — Tiers, Adaptive Quality, LOD, Instancing Budgets — `docs/stages/stage-44.md`
+- [x] Stage 45 — PBR Materials & Texture Pipeline — `docs/stages/stage-45.md`
+- [x] Stage 46 — Lighting — Volumetric, Fog, HDR Tone Mapping, Soft Shadows — `docs/stages/stage-46.md`
+- [x] Stage 47 — Post-Processing — Depth of Field, Bloom, AA, Reflections/Refraction — `docs/stages/stage-47.md`
+- [x] Stage 48 — Particles & Instanced Life — Cells, Molecules, Ambient Motion — `docs/stages/stage-48.md`
+- [x] Stage 49 — Body Scale — Skin SSS, Anatomy Detail, Living Idle — `docs/stages/stage-49.md`
+- [x] Stage 50 — Organ Scale — Heart, Brain, Lungs, Liver, Kidney Detail — `docs/stages/stage-50.md`
+- [x] Stage 51 — Tissue Scale — Epithelium, Muscle, Nerve, Blood, Bone — `docs/stages/stage-51.md`
+- [x] Stage 52 — Cell Scale — Membrane, Cytoplasm, Cytoskeleton — `docs/stages/stage-52.md`
+- [x] Stage 53 — Organelle Scale — Mitochondria, Nucleus, ER, Golgi, Lysosome — `docs/stages/stage-53.md`
+- [x] Stage 54 — DNA/RNA/Protein — Helix, Transcription, Translation Visuals — `docs/stages/stage-54.md`
+- [x] Stage 55 — Microbes, Plants, Ecology, Evolution — Scene Graphics Refresh — `docs/stages/stage-55.md`
+- [x] Stage 56 — Physiology Labs — Circulation, Neurons, Digestion, Immunity Visuals — `docs/stages/stage-56.md`
+- [x] Stage 57 — Biology Depth I — Body/Organ/Tissue Hand-Authored Expansion — `docs/stages/stage-57.md`
+- [x] Stage 58 — Biology Depth II — Cell/Organelle/DNA Hand-Authored Expansion — `docs/stages/stage-58.md`
+- [x] Stage 59 — Biology Depth III — Genetics/Physiology/Micro/Ecology + Honesty Audit — `docs/stages/stage-59.md`
+- [x] Stage 60 — Beginner Clarity — Guided First Success, Progressive Disclosure, Plain Language — `docs/stages/stage-60.md`
+- [x] Stage 61 — i18n RTL/LTR Full Audit + Accessibility Hardening — `docs/stages/stage-61.md`
+- [x] Stage 62 — Runtime Lightness — Startup, Memory, CPU/GPU/Battery, Streaming — `docs/stages/stage-62.md`
+- [x] Stage 63 — Perf Gates + Visual QA in CI — Budgets Enforced, Screenshot Regression — `docs/stages/stage-63.md`
+- [x] Stage 64 — Animation Everywhere — Scene Journeys, Living Idle, Loading States — `docs/stages/stage-64.md`
+- [x] Stage 65 — Responsive & Input — Touch/Mouse/Keyboard, Weak-Device Matrix — `docs/stages/stage-65.md`
+- [x] Stage 66 — Bug Bash & Declutter — Remove Clutter, Duplicates, Jargon; Polish — `docs/stages/stage-66.md`
+- [x] Stage 67 — Docs & Guides FA/EN, Release-Notes Preparation — `docs/stages/stage-67.md`
 - [ ] Stage 68 — Release 2.0 Packaging — GitHub Actions Heavy Builds, Checksums — `docs/stages/stage-68.md`
 - [ ] Stage 69 — Final QA & Release 2.0 — Publish, PROGRESS Evidence, Handoff — `docs/stages/stage-69.md`

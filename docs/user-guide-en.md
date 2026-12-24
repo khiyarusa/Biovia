@@ -1,4 +1,4 @@
-# Biovia 1.0.0 — User guide (English)
+# Biovia 1.0.0–2.0 (in progress) — User guide (English)
 
 Biovia is a local-first, bilingual biology lab. No account, server or internet is required after the first load.
 
@@ -29,3 +29,14 @@ The web service worker caches the app shell (`biovia-shell-v1`) after first load
 
 ## Honesty labels
 Every claim carries one of: Verified fact, Simplification, Illustrative, Estimate, Not medical advice, Planned. Simulators are teaching toys; nothing is medical advice.
+
+
+## What's new in v2 (stages 40–69)
+
+- **First journey:** a floating guide walks a beginner home → body → heart → cell → DNA; dismiss or finish it and it stays closed on this device.
+- **Explore body:** layers (skin/muscle/skeleton/organs) and the body-system filter now live behind **More**; the default panel stays uncluttered. Advanced depth (organ expert paragraphs, "Tell me more") appears only when you tap a part.
+- **Tissue lab:** new **Tissue lab** section with epithelium, muscle, nerve, blood and bone scenes.
+- **Living cells and organelles:** six cell types (animal, plant, bacteria, neuron, muscle, red blood cell), animated membrane/cytoplasm/cytoskeleton, organelle detail animations and hidden "Numbers at this scale".
+- **DNA & protein:** base legend, animated transcription bubble, ribosome/tRNA and folding glow; guided central-dogma path stays the same tabs.
+- **Graphics & performance:** PBR procedural materials, cinematic lighting, optional post-processing toggle, GPU-instanced particles, auto quality tiers (potato–ultra) with auto-degrade, battery-saver tier reduction, and pause/dispose off-screen. If 3D is slow choose a lower tier or turn off Post-processing in Settings.
+- **Languages & accessibility:** 3D scene text alternative, keyboard-only full journey, touch pinch zoom, mobile bottom sheets, larger text/high contrast/colorblind-safe/reduced-motion options.

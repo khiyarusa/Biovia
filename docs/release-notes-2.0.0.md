@@ -1,0 +1,33 @@
+# Biovia 2.0.0 — Release notes (DRAFT, published at Stage 69)
+
+Date: 2026-12-24 (draft while stages 40–69 complete; version remains 1.0.0 until Stage 68).
+
+## Verified in this release
+- Stages 40–69 of the v2 combined huge update: design system 2.0, spacious shell, animated UI, graphics engine tiers, procedural PBR materials, cinematic lighting, post-processing chain, GPU-instanced particles, body/organ/tissue/cell/organelle/DNA scale refreshes, micro/plants/ecology/evolution/physiology graphics refresh.
+- Spacious canvas-dominant explore (≥75% viewport desktop & mobile), floating panels, mobile bottom sheets, exactly three home choices.
+- Biology depth: 18/18 atlas parts with expert layers, 5 tissue scenes, 6 molecular facts with ranged `[Estimate]` numbers, 8 cell misconception cards, 51 glossary terms, 319 quiz questions, 30 missions; full FA/EN parity (996+ keys) and RTL.
+- Guided first journey home → body → heart → cell → DNA in EN and FA (timed E2E < 120 s), keyboard-only path, 3D scene text alternative, 2D WebGL fallback.
+- Accessibility: contrast ratios ≥ 6.0 light/dark, axe zero-critical across routes, reduced motion, high contrast, larger text, colorblind-safe palette, Persian numerals.
+- Runtime lightness: lazy route chunks, idle+intent prefetch (never from home), quality tiers potato–ultra, auto-degrade governor, hidden/off-screen pause, disposal on exit, battery-saver tier step, perf gate in CI (entry ≤145 KB gzip, DCL/heap/draw-call/triangle budgets) and visual-QA artifact job.
+- Weak-profile measurements (Chromium headless SwiftShader software WebGL + 4× CPU throttle): body high ~0.7–0.9 fps, body potato ~7–8 fps (14,540 tris / 26 draws); entry JS ~113 KB gzip, lazy ~478 KB across 31 chunks.
+
+## Simplified or illustrative (honest labels)
+- 3D body/organs use procedural primitives with illustrative scale and anatomy, not a licensed medical atlas.
+- Skin SSS is a warm rim-shell approximation; reflections use an env probe, not SSR/ray tracing; refraction is material transmission, not a screen-space pass.
+- SVG/DOM labs (tissue, cell, organelle, DNA, micro, plants, ecology, evolution, physiology, genetics) are animated illustrations, not 3D PBR; zoom between scales is a cinematic section transition, not a continuous 3D morph.
+- Toy simulations remain labelled teaching models; no diagnosis, treatment or medical advice.
+
+## Known limits / owner-only items
+- Real-GPU and physical-device FPS not measured (software WebGL container lower bound only).
+- Independent human biology review remains open (sources cited in data).
+- Human screen-reader pass (NVDA/VoiceOver) not performed.
+- Visual QA diff is manifest-based human review, not pixel-threshold regression.
+- Desktop Tauri installers: built via GitHub Actions in Stage 68 where the runner allows, unsigned unless signing certificates are supplied; if unavailable they are labelled as such (never fake-signed).
+
+## Release page screenshots
+- `docs/screenshots/release-2.0/` — home, body body-scale, organ, tissue, cell, DNA, mobile and FA examples.
+
+## فارسی (خلاصه)
+نسخهٔ ۲٫۰٫۰ به‌روزرسانی بزرگ گرافیکی بیوویا است (بدون گیم‌پلی): مواد PBR رویه‌ای، نورپردازی سینمایی، پس‌پردازش، ذرات GPU، صحنه‌های زنده در همهٔ مقیاس‌ها، رابط جادار با شیت‌های موبایل، سفر راهنمای تازه‌کار، عمق زیستی بیشتر با منابع و برچسب صداقت، فارسی/انگلیسی کامل و دسترس‌پذیری آزموده‌شده. شبیه‌سازها و شکل‌های سه‌بعدی تصویری/ساده‌شده و برچسب‌خورده‌اند. FPS روی GPU واقعی، بازبینی انسانی علوم، آزمون صفحه‌خوان انسانی و نصب‌کننده‌های دسکتاپ (بدون امضا مگر با گواهی) محدودیت‌های صادقانهٔ ثبت‌شده‌اند.
+
+Created by **Amin** — Telegram [@mozrd](https://t.me/mozrd) · Rubika @angosht0.

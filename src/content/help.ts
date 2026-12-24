@@ -19,8 +19,8 @@ export const HELP_GUIDE: HelpEntry[] = [
     id: 'explore',
     title: { en: 'Explore the zoom journey', fa: 'سفر کاوش را ببین' },
     body: {
-      en: 'Inside Explore, the Body atlas shows the 3D body; other tabs open Cell, DNA, Genetics, Physiology, Ecology, Evolution, Micro and Plant labs. Every screen carries an honesty label explaining how far to trust a claim.',
-      fa: 'در کاوش، اطلس بدن بدن سه‌بعدی را نشان می‌دهد؛ زبانه‌های دیگر آزمایشگاه‌های سلول، DNA، ژنتیک، فیزیولوژی، بوم‌شناسی، تکامل، میکروب و گیاه را باز می‌کنند. هر صفحه برچسب صداقت دارد که می‌گوید تا چه اندازه به آن ادعا اعتماد کنی.',
+      en: "Inside Explore, the Body atlas shows the 3D body plus a Tissue lab, Cell, DNA, Genetics, Physiology, Ecology, Evolution, Micro and Plant labs. A floating first journey walks from body to heart, cell and DNA. Graphics, particles and quality tiers adapt to weak devices; expert depth opens under 'Tell me more'. Every screen carries an honesty label explaining how far to trust a claim.",
+      fa: 'در کاوش، اطلس بدن بدن سه‌بعدی و آزمایشگاه بافت را نشان می‌دهد و زبانه‌های دیگر آزمایشگاه‌های سلول، DNA، ژنتیک، فیزیولوژی، بوم‌شناسی، تکامل، میکروب و گیاه را باز می‌کنند. سفر نخست شناور از بدن تا قلب، سلول و DNA همراهی می‌کند. گرافیک، ذرات و سطوح کیفیت با دستگاه‌های ضعیف سازگار می‌شوند و عمق تخصصی زیر «بیشتر بگو» باز می‌شود. هر صفحه برچسب صداقت دارد که می‌گوید تا چه اندازه به آن ادعا اعتماد کنی.',
     },
   },
   {

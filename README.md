@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Project | Biovia — interactive biology lab |
-| Status | Planning specification — not yet built |
+| Status | Released v1.0.0; v2 graphics upgrade (stages 40–69) in progress, see PROGRESS.md |
 | Languages | Persian (RTL) and English (LTR), both first-class |
 | Creator | Amin |
 | Creator on Telegram | @mozrd |
@@ -307,3 +307,44 @@ Biovia is created by **Amin** — Telegram: [@mozrd](https://t.me/mozrd) · Rubi
 This document is a planning specification `[Planned]`; wherever it describes a capability that is not built yet, do not treat it as existing fact.
 
 > Stages: 40 small stages (00–39) in `docs/stages/`; each original stage was split into Part A / Part B. Work one stage at a time, in order.
+
+
+---
+
+## Biovia v2 (stages 40–69, in progress)
+
+The v2 combined huge update is graphics-only (never gameplay) plus a spacious
+tidy UI, stronger runtime lightness, deeper hand-authored biology, FA/EN and
+accessibility. Honest summary of what is built and measured:
+
+- **Graphics:** procedural PBR material library (nine kinds, tier-capped
+  procedural albedo/normal/roughness maps), per-tier cinematic lighting rig
+  (fog, soft shadows, light shafts, exposure adaptation), post chain (optional
+  DOF, bloom, FXAA, vignette/grain; env probe reflections), GPU-animated
+  instanced blood cells and ambient/organ FX particles, skin SSS **approximation**
+  (rim shell, high/ultra only), organ heartbeat/lung/brain/liver/kidney idle
+  animation, living SVG/DOM labs (tissue, cell, organelle, DNA/RNA/protein,
+  micro, plants, ecology, evolution, physiology, genetics) with ambient
+  tier-capped particles.
+- **Weak-system behaviour:** quality tiers potato→ultra auto-detected and
+  overridable; frame-time governor steps tier down; DPR capped; particles,
+  shadows, post effects and texture resolution shrink with tier; frames pause
+  when hidden/off-screen and dispose on exit; battery saver lowers tier when
+  unplugged ≤20% (where Battery Status API exists). Measured weak profile is
+  Chromium headless SwiftShader software WebGL + 4× CPU throttle (container
+  lower bound, not real GPU).
+- **UI:** design tokens 2.0, canvas-dominant explore (≥75% viewport), floating
+  panels/sheets, maximum three home choices, animated micro-interactions with
+  reduced-motion stop, floating first-journey guide (home → body → heart →
+  cell → DNA).
+- **Biology depth:** 18/18 atlas parts with plain + expert layers, 5 tissue
+  scenes, molecular facts with ranged `[Estimate]` numbers, 8 cell
+  misconception cards, 51 glossary terms, 319 quiz questions, 30 missions —
+  all bilingual and sourced.
+- **Honesty limits:** the 3D body/labs use procedural `[Illustrative]`
+  geometry, not a licensed medical atlas; SVG/DOM labs are not 3D PBR;
+  real-GPU and physical-device FPS and a human science review remain open
+  gaps. See `docs/honesty-audit-v2.md`, `docs/a11y-v2.md`,
+  `docs/release-notes-2.0.0.md` and `PROGRESS.md`.
+
+Created by **Amin** — Telegram [@mozrd](https://t.me/mozrd) · Rubika @angosht0.
