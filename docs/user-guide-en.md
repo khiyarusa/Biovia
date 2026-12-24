@@ -1,4 +1,4 @@
-# Biovia 1.0.0–2.0 (in progress) — User guide (English)
+# Biovia 2.0.0 — User guide (English)
 
 Biovia is a local-first, bilingual biology lab. No account, server or internet is required after the first load.
 

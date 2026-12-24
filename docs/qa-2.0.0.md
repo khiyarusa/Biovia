@@ -17,7 +17,7 @@ Date: 2026-12-24 · Version: 2.0.0 · Evidence: unit `46 files / 235 passed`, Pl
 | Weak profile | Chromium headless SwiftShader WebGL + 4x CPU throttle, 1280×900 | `docs/perf/stage-69.json`: high 0.8 fps (57,572 tris / 104 draws), potato 8.1 fps (14,540 tris / 26 draws), DCL 149 / 1595 ms | PASS (container lower bound; real GPU SKIP) |
 | Bundle / perf gates | entry JS 113.7 KB gzip ≤ 145, lazy 477.9 KB, CSS 6.5 KB; perf gate on stage-62 numbers | `npm run check:bundle`, `npm run check:perf` in CI | PASS |
 | Packaging | web zip + 5 unsigned desktop bundles (NSIS exe, MSI, DMG arm64, AppImage, deb) + `SHA256SUMS` | release workflow run 51544489146; checksums verified 9/9 via `sha256sum -c`; committed at `docs/release-checksums-2.0.0.txt` | PASS (unsigned; clean-VM install SKIP) |
-| Release v2.0.0 | GitHub Release page + downloaded assets + checksums | verified at Stage 69 (see `docs/stage-reports/stage-69.md`) | PASS |
+| Release v2.0.0 | GitHub Release page + downloaded assets + checksums | https://github.com/khiyarusa/Biovia/releases/tag/v2.0.0 — 10 assets (web zip, 5 unsigned desktop bundles, 3 UNSIGNED notes, SHA256SUMS), downloaded and verified 9/9 with `sha256sum -c`; checksum copy at `docs/release-checksums-2.0.0.txt` | PASS |
 
 ## Counts
 

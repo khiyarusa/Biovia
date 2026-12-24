@@ -264,7 +264,7 @@ For whoever picks this up next, human or agent.
   - Performance check: measure this on the weak-system profile before calling it done.
 - Keep this file boring and factual; excitement belongs in the app
   - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
-- **Last updated:** 2026-12-24, Stage 68 complete — version 2.0.0 single-source + GitHub Actions web/desktop unsigned builds with checksums; Stage 69 publishes v2.0.0
+- **Last updated:** 2026-12-24, Stage 69 complete — Release v2.0.0 published at https://github.com/khiyarusa/Biovia/releases/tag/v2.0.0; combined v2 update (stages 40–69) complete
   - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
 
 ## Stage table
@@ -339,6 +339,7 @@ For whoever picks this up next, human or agent.
 | 66 | Bug bash & declutter | done | `docs/stage-reports/stage-66.md`, `docs/screenshots/stage-66/`, `docs/perf/stage-66.json`, 233 unit pass, CI green on stage commit |
 | 67 | Docs & guides FA/EN + release notes | done | `docs/stage-reports/stage-67.md`, `docs/release-notes-2.0.0.md`, `docs/screenshots/stage-67/`, `docs/screenshots/release-2.0/`, 235 unit pass, docs links test 2/2, CI green on stage commit |
 | 68 | Release 2.0 packaging + Actions builds | done (unsigned; clean-VM installs & signing certs logged) | `docs/stage-reports/stage-68.md`, `docs/release-checksums-2.0.0.txt`, `docs/screenshots/stage-68/`, `docs/perf/stage-68.json`, release workflow run 51544489146 success, 5 unsigned installers + web zip + SHA256SUMS verified 9/9, 235 unit pass, CI green on `e1bc7ed` |
+| 69 | Final QA & Release 2.0 | done (v2.0.0 published; owner-only gaps logged) | `docs/stage-reports/stage-69.md`, `docs/qa-2.0.0.md`, `docs/screenshots/stage-69/`, `docs/perf/stage-69.json`, GitHub Release v2.0.0 (tag `0121bc3`, workflow run 51547086566 success, assets downloaded & checksums 9/9 OK), 235 unit + 85 Playwright pass, CI green on final HEAD |
 
 ## Evidence log
 
@@ -456,6 +457,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 66 | `docs/stage-reports/stage-66.md`, `docs/screenshots/stage-66/`, `docs/perf/stage-66.json` | SwiftShader + 4x CPU: high 0.9 / potato 8.5 fps; DCL 149/192 ms | Bug bash + declutter: duplicate hint removed, system filter behind More, Persian numerals in blood lab; 233 unit pass |
 | 2026-12-24 | 67 | `docs/stage-reports/stage-67.md`, `docs/release-notes-2.0.0.md`, `docs/screenshots/stage-67/`, `docs/screenshots/release-2.0/` | No runtime change; stage-66 weak profile carried: high 0.9 / potato 8.5 fps; entry 113.7 KB gzip | README/guides/FAQ/troubleshooting FA+EN v2 update, in-app help strings, draft 2.0.0 release notes, docs link integrity test; 235 unit pass (46 files) |
 | 2026-12-24 | 68 | `docs/stage-reports/stage-68.md`, `docs/release-checksums-2.0.0.txt`, `docs/screenshots/stage-68/`, `docs/perf/stage-68.json` | SwiftShader + 4x CPU: high 0.8 / potato 7.0 fps; DCL 153/1509 ms; entry 113.7 KB gzip | Version 2.0.0 single-source; release workflow built web zip + 5 unsigned Tauri installers (linux/windows/macos) + SHA256SUMS artifact (run 51544489146); 9/9 checksums verified; 235 unit pass |
+| 2026-12-24 | 69 | `docs/stage-reports/stage-69.md`, `docs/qa-2.0.0.md`, `docs/screenshots/stage-69/`, `docs/perf/stage-69.json`, `docs/release-checksums-2.0.0.txt` | SwiftShader + 4x CPU: high 0.8 / potato 8.1 fps; DCL 149/1595 ms; entry 113.7 KB gzip | Final QA matrix pass/fail/skip; GitHub Release v2.0.0 published (workflow 51547086566), 10 assets downloaded, 9/9 checksums OK; 235 unit + 85 Playwright pass; final PROGRESS + handoff |
 
 ## Decision summary
 
@@ -580,4 +582,14 @@ done only with pushed commit + CI green + evidence here.
 - [x] Stage 66 — Bug Bash & Declutter — Remove Clutter, Duplicates, Jargon; Polish — `docs/stages/stage-66.md`
 - [x] Stage 67 — Docs & Guides FA/EN, Release-Notes Preparation — `docs/stages/stage-67.md`
 - [x] Stage 68 — Release 2.0 Packaging — GitHub Actions Heavy Builds, Checksums — `docs/stages/stage-68.md`
-- [ ] Stage 69 — Final QA & Release 2.0 — Publish, PROGRESS Evidence, Handoff — `docs/stages/stage-69.md`
+- [x] Stage 69 — Final QA & Release 2.0 — Publish, PROGRESS Evidence, Handoff — `docs/stages/stage-69.md`
+
+
+## v2 final handoff (stages 40–69)
+
+- **Published release:** https://github.com/khiyarusa/Biovia/releases/tag/v2.0.0 — tag `v2.0.0` on commit `0121bc3`, publish workflow run 51547086566 success. 10 assets (web zip, NSIS exe, MSI, DMG arm64, AppImage, deb, 3 `UNSIGNED-*.txt`, `SHA256SUMS`), downloaded and verified 9/9; checksum copy at `docs/release-checksums-2.0.0.txt`.
+- **Final QA:** `docs/qa-2.0.0.md` — unit 235/235 passed (46 files), Playwright 85/85 passed (24 files, CI run 51545962040), perf/bundle/tauri gates pass, release workflow all jobs success. Weak profile (Chromium headless SwiftShader + 4x CPU): high 0.8 fps / potato 8.1 fps, DCL 149/1595 ms, entry 113.7 KB gzip.
+- **Stages 40–69 evidence:** stage reports in `docs/stage-reports/stage-40.md` … `stage-69.md`, screenshots in `docs/screenshots/stage-40/` … `stage-69/` plus `docs/screenshots/release-2.0/`, perf recordings `docs/perf/stage-40.json` … `stage-69.json`, visual manifest `docs/visual-baselines/manifest.json`, audits `docs/honesty-audit-v2.md`, `docs/a11y-v2.md`, `docs/budgets-v2.md`, `docs/v2-audit-v1.md`.
+- **Known limits / owner-only items:** real-GPU / physical-device FPS not measured (software WebGL lower bound only); human screen-reader pass (NVDA/VoiceOver) not performed; clean-VM install/upgrade on physical OSes not performed; desktop bundles unsigned unless owner supplies signing certificates; independent human biology review still open; 3D visuals are procedural `[Illustrative]` geometry, SVG/DOM labs are animated illustrations, and cross-scale zoom is a cinematic section transition, not a continuous 3D morph; visual QA is manifest-based human review, not pixel-threshold diff.
+- **How to release a future version:** bump version single-source (package.json/package-lock/Cargo.toml/tauri.conf.json via `npm version X --no-git-tag-version` + edits), update the release notes (`docs/release-notes-<version>.md`), push tag `vX` — `.github/workflows/release.yml` builds web + Tauri bundles on Actions, generates checksums and publishes the release. Never fake signing; label unsigned artifacts honestly.
+- **Creator corner intact:** Biovia by Amin — Telegram @mozrd, Rubika @angosht0.

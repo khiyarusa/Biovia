@@ -5,7 +5,7 @@
 | Field | Value |
 |---|---|
 | Project | Biovia — interactive biology lab |
-| Status | Released v1.0.0; v2 graphics upgrade (stages 40–69) in progress, see PROGRESS.md |
+| Status | Released v2.0.0 (stages 40–69 complete), see PROGRESS.md |
 | Languages | Persian (RTL) and English (LTR), both first-class |
 | Creator | Amin |
 | Creator on Telegram | @mozrd |
@@ -311,7 +311,7 @@ This document is a planning specification `[Planned]`; wherever it describes a c
 
 ---
 
-## Biovia v2 (stages 40–69, in progress)
+## Biovia v2 (stages 40–69, released as 2.0.0)
 
 The v2 combined huge update is graphics-only (never gameplay) plus a spacious
 tidy UI, stronger runtime lightness, deeper hand-authored biology, FA/EN and
@@ -341,6 +341,7 @@ accessibility. Honest summary of what is built and measured:
   scenes, molecular facts with ranged `[Estimate]` numbers, 8 cell
   misconception cards, 51 glossary terms, 319 quiz questions, 30 missions —
   all bilingual and sourced.
+- **Release:** v2.0.0 at https://github.com/khiyarusa/Biovia/releases/tag/v2.0.0 with web zip + unsigned desktop bundles and `SHA256SUMS` (`docs/release-checksums-2.0.0.txt`).
 - **Honesty limits:** the 3D body/labs use procedural `[Illustrative]`
   geometry, not a licensed medical atlas; SVG/DOM labs are not 3D PBR;
   real-GPU and physical-device FPS and a human science review remain open

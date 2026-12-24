@@ -1,6 +1,6 @@
 # Biovia 2.0.0 — Release notes
 
-Date: 2026-12-24 (version 2.0.0 is single-source across package/Cargo/Tauri from Stage 68; published at Stage 69).
+Date: 2026-12-24 (version 2.0.0 single-source across package/Cargo/Tauri; published at https://github.com/khiyarusa/Biovia/releases/tag/v2.0.0 in Stage 69).
 
 ## Verified in this release
 - Stages 40–69 of the v2 combined huge update: design system 2.0, spacious shell, animated UI, graphics engine tiers, procedural PBR materials, cinematic lighting, post-processing chain, GPU-instanced particles, body/organ/tissue/cell/organelle/DNA scale refreshes, micro/plants/ecology/evolution/physiology graphics refresh.
@@ -23,12 +23,12 @@ Date: 2026-12-24 (version 2.0.0 is single-source across package/Cargo/Tauri from
 - Human screen-reader pass (NVDA/VoiceOver) not performed.
 - Visual QA diff is manifest-based human review, not pixel-threshold regression.
 - Desktop Tauri installers are built **unsigned** on GitHub Actions runners (NSIS `.exe`, MSI, DMG arm64, AppImage, deb) because no signing certificates are supplied; Windows/macOS may show unsigned warnings. Clean-VM install/upgrade runs on physical OSes were not performed here.
-- Installer names, sizes and SHA-256 checksums are recorded in `docs/release-checksums-2.0.0.txt` and in the release workflow artifact `biovia-2.0.0-release` (run 51544489146).
+- Installer names, sizes and SHA-256 checksums are recorded in `docs/release-checksums-2.0.0.txt` and attached as `SHA256SUMS` on the published GitHub Release; verified locally 9/9 with `sha256sum -c`.
 
 ## Release artifacts
 - Web: `biovia-web-2.0.0.zip` (production `dist/` with service worker + `RELEASE_NOTES.md`).
 - Desktop unsigned: `Biovia_2.0.0_x64-setup.exe` (NSIS), `Biovia_2.0.0_x64_en-US.msi`, `Biovia_2.0.0_aarch64.dmg`, `Biovia_2.0.0_amd64.AppImage`, `Biovia_2.0.0_amd64.deb`.
-- Checksums: `SHA256SUMS` (verified locally with `sha256sum -c`), copy committed at `docs/release-checksums-2.0.0.txt`. Each desktop artifact includes an `UNSIGNED-<platform>.txt` note.
+- Checksums: `SHA256SUMS` attached to Release v2.0.0 (rebuilt from tag `v2.0.0` workflow run 51547086566; verified locally 9/9 with `sha256sum -c`), copy committed at `docs/release-checksums-2.0.0.txt`. Each desktop artifact includes an `UNSIGNED-<platform>.txt` note.
 
 ## Release page screenshots
 - `docs/screenshots/release-2.0/` — home, body body-scale, organ, tissue, cell, DNA, mobile and FA examples.

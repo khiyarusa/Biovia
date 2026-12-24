@@ -25,3 +25,12 @@
   `sw.js`-based build output and `RELEASE_NOTES.md`.
 - Tag `v2.0.0` publication is deferred to Stage 69 as planned; pushing the tag triggers the
   publish job in the same workflow.
+
+## Correction (Stage 69)
+
+- Tag `v2.0.0` triggered a fresh release build (run 51547086566) whose installer bytes differ
+  from the Stage 68 workflow_dispatch preview run 51544489146 due to build timestamps. The
+  published release assets were verified 9/9 with `sha256sum -c`; `docs/release-checksums-2.0.0.txt`
+  now holds the published-release `SHA256SUMS` (the preview checksums remain visible in run
+  51544489146's artifact). Stage 68's original 9/9 verification of its own artifact was true and
+  is not erased here.
