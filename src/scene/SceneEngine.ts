@@ -14,6 +14,7 @@ import {
   zoomCamera,
   type SphericalCamera,
 } from '@/scene/cameraRig';
+import { createLightShafts, exposureFor, lightingFor, type LightingConfig } from '@/scene/lighting';
 import {
   QUALITY_PRESETS,
   evaluateGovernor,
@@ -77,6 +78,8 @@ export class SceneEngine {
   private canvas: HTMLCanvasElement;
   private boundHandlers: Array<() => void> = [];
   private stats: SceneStats;
+  private shafts: ReturnType<typeof createLightShafts> | null = null;
+  private lightCfg: LightingConfig;
   private fpsFrames = 0;
   private fpsSince = 0;
 
@@ -85,6 +88,7 @@ export class SceneEngine {
     this.opts = opts;
     this.tier = opts.tier;
     this.manualTier = opts.manualTier;
+    this.lightCfg = lightingFor(opts.tier);
     this.stats = { triangles: 0, drawCalls: 0, fps: 0, tier: opts.tier };
   }
 
@@ -101,15 +105,33 @@ export class SceneEngine {
       }
       this.renderer = renderer;
       this.renderer.info.autoReset = false;
-      this.scene.background = new THREE.Color(0x0a1a17);
-      this.scene.fog = new THREE.Fog(0x0a1a17, 7, 14);
+      const cfg = lightingFor(this.tier);
+      this.lightCfg = cfg;
+      this.scene.background = new THREE.Color(cfg.background);
+      this.scene.fog = new THREE.FogExp2(cfg.fogColor, cfg.fogDensity);
+      this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      this.renderer.toneMappingExposure = cfg.exposure;
+      this.renderer.shadowMap.enabled = cfg.shadows;
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-      const hemi = new THREE.HemisphereLight(0xf2fffb, 0x0c211b, 1.15);
-      const key = new THREE.DirectionalLight(0xffffff, 2.1);
-      key.position.set(2.4, 4, 3.2);
-      const rim = new THREE.DirectionalLight(0x74f0d1, 1.1);
-      rim.position.set(-3, 1.5, -2.4);
-      this.scene.add(hemi, key, rim);
+      const hemi = new THREE.HemisphereLight(cfg.hemiSky, cfg.hemiGround, cfg.hemiIntensity);
+      const key = new THREE.DirectionalLight(cfg.keyColor, cfg.keyIntensity);
+      key.position.set(...cfg.keyPosition);
+      key.castShadow = cfg.shadows;
+      if (cfg.shadows) {
+        key.shadow.mapSize.set(cfg.shadowMapSize, cfg.shadowMapSize);
+        key.shadow.bias = -0.0015;
+        key.shadow.radius = 3;
+      }
+      const fill = new THREE.DirectionalLight(cfg.fillColor, cfg.fillIntensity);
+      fill.position.set(...cfg.fillPosition);
+      const rim = new THREE.DirectionalLight(cfg.rimColor, cfg.rimIntensity);
+      rim.position.set(...cfg.rimPosition);
+      this.scene.add(hemi, key, fill, rim);
+      if (cfg.shafts) {
+        this.shafts = createLightShafts(cfg.shaftOpacity);
+        this.scene.add(this.shafts.group);
+      }
 
       this.body = buildBodyScene(this.tier);
       this.body.setViewState(this.viewState);
@@ -229,6 +251,10 @@ export class SceneEngine {
     const [x, y, z] = cameraPosition(this.rig);
     this.camera.position.set(x, y, z);
     this.camera.lookAt(...this.rig.target);
+    if (this.renderer) {
+      const exposure = exposureFor(this.lightCfg, this.rig.radius);
+      this.renderer.toneMappingExposure = exposure;
+    }
   }
 
   private attachEvents(): void {
@@ -372,6 +398,7 @@ export class SceneEngine {
     const delta = Math.min(this.clock.getDelta(), 0.05);
     const elapsed = this.clock.elapsedTime;
     if (this.body) this.body.update(elapsed, this.tier);
+    this.shafts?.update(elapsed);
     this.opts.onLabels(this.projectLabels());
 
     if (!document.hidden) {
@@ -437,6 +464,7 @@ export class SceneEngine {
     for (const off of this.boundHandlers) off();
     this.resizeObserver?.disconnect();
     this.post?.composer.dispose();
+    this.shafts?.dispose();
     this.body?.dispose();
     this.renderer?.dispose();
     this.scene.clear();

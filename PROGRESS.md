@@ -315,6 +315,7 @@ For whoever picks this up next, human or agent.
 | 43 | Animated UI system | done | `docs/stage-reports/stage-43.md`, `docs/screenshots/stage-43/`, `docs/perf/stage-43.json`, 192 unit + 2 motion E2E pass, CI green on stage commit |
 | 44 | Graphics engine core | done | `docs/stage-reports/stage-44.md`, `docs/screenshots/stage-44/`, `docs/perf/stage-44.json`, 195 unit pass, CI green on stage commit |
 | 45 | PBR materials & textures | done | `docs/stage-reports/stage-45.md`, `docs/procedural-materials.md`, `docs/screenshots/stage-45/`, `docs/perf/stage-45.json`, 198 unit pass, CI green on stage commit |
+| 46 | Cinematic lighting | done | `docs/stage-reports/stage-46.md`, `docs/screenshots/stage-46/`, `docs/perf/stage-46.json`, 201 unit pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -409,6 +410,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 43 | `docs/stage-reports/stage-43.md`, `docs/screenshots/stage-43/`, `docs/perf/stage-43.json` | SwiftShader + 4x CPU: high 1.5 / potato 2.7 fps; CSS 4.8 KB gzip | Motion system, lively loading, reduced-motion E2E; 192 unit + 2 motion E2E pass |
 | 2026-12-24 | 44 | `docs/stage-reports/stage-44.md`, `docs/screenshots/stage-44/`, `docs/perf/stage-44.json` | SwiftShader + 4x CPU: high 1.7 fps (21,379 tris/40 draws) / potato 2.6 fps (38,684 tris/26 draws) | Tier config fields, frustum culling, hidden diagnostics, disposal/instancing tests; 195 unit pass |
 | 2026-12-24 | 45 | `docs/stage-reports/stage-45.md`, `docs/procedural-materials.md`, `docs/screenshots/stage-45/`, `docs/perf/stage-45.json` | SwiftShader + 4x CPU: high 1.6 fps / potato 7.1 fps; texture mem 4.0 MB high / 0.25 MB potato | Procedural 9-kind PBR library, tier caps, memory estimator + dispose; 198 unit pass |
+| 2026-12-24 | 46 | `docs/stage-reports/stage-46.md`, `docs/screenshots/stage-46/`, `docs/perf/stage-46.json` | SwiftShader + 4x CPU: high 1.6 fps (26,561 tris/55 draws) / potato 6.5 fps (25,292 tris/24 draws) | Per-tier lighting rig, fog, soft shadows, shafts, exposure adaptation; 201 unit pass |
 
 ## Decision summary
 

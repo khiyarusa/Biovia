@@ -57,6 +57,8 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
   torso.position.set(0, 1.1, 0);
   torso.scale.set(1, 1, 0.72);
   torso.userData.entityId = 'skin';
+  torso.castShadow = true;
+  torso.receiveShadow = true;
   group.add(torso);
   pickables.push(torso);
   disposables.push(bodyGeo, torsoMat);
@@ -65,6 +67,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
   const headMat = createPBRMaterial('skin', tier, 0xcfe8de);
   const head = new THREE.Mesh(headGeo, headMat);
   head.position.set(0, 1.78, 0);
+  head.castShadow = true;
   group.add(head);
   disposables.push(headGeo, headMat);
 
@@ -95,6 +98,8 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
     mesh.rotation.z = spec.rotationZ ?? 0;
     mesh.userData.entityId = item.id;
     mesh.name = item.id;
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
     mesh.frustumCulled = true;
     let lod: THREE.LOD | null = null;
     if (item.layer === 'organs' && qualityLevel >= 2) {
