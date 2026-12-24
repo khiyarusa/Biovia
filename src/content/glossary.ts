@@ -548,4 +548,172 @@ export const GLOSSARY: GlossaryTerm[] = [
     source: ANA,
     label: 'Verified fact',
   },
+  {
+    id: 'codominance',
+    term: { en: 'Codominance', fa: 'هم\u200cغلبی' },
+    definition: {
+      en: 'Both alleles show fully in the phenotype at the same time.',
+      fa: 'هر دو الل هم\u200cزمان و به\u200cطور کامل در فنوتیپ ظاهر می\u200cشوند.',
+    },
+    example: {
+      en: 'In AB blood type, both A and B markers are present.',
+      fa: 'در گروه خونی AB هم نشانگر A و هم B دیده می\u200cشود.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'carrier',
+    term: { en: 'Carrier', fa: 'حامل' },
+    definition: {
+      en: 'A person with one recessive allele for a condition who usually has no symptoms.',
+      fa: 'فردی که یک الل مغلوب یک صفت را دارد و معمولاً نشانه\u200cای ندارد.',
+    },
+    example: {
+      en: 'Two carrier parents can have an affected child.',
+      fa: 'دو والد حامل می\u200cتوانند فرزند مبتلا داشته باشند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'action-potential',
+    term: { en: 'Action potential', fa: 'پتانسیل عمل' },
+    definition: {
+      en: 'A brief electrical change across a neuron membrane that travels as a signal.',
+      fa: 'تغییر الکتریکی کوتاه در غشای نورون که به\u200cصورت پیام منتشر می\u200cشود.',
+    },
+    example: {
+      en: 'Myelin helps action potentials travel faster.',
+      fa: 'میلین به سریع\u200cتر حرکت کردن پتانسیل عمل کمک می\u200cکند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'synapse',
+    term: { en: 'Synapse', fa: 'سیناپس' },
+    definition: {
+      en: 'The junction where one neuron passes a signal to another cell.',
+      fa: 'محل اتصالی که یک نورون پیام را به سلول دیگری می\u200cرساند.',
+    },
+    example: {
+      en: 'Signals cross most synapses using chemical messengers.',
+      fa: 'پیام\u200cها در بیشتر سیناپس\u200cها با پیام\u200cرسان\u200cهای شیمیایی عبور می\u200cکنند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'antibiotic-resistance',
+    term: { en: 'Antibiotic resistance', fa: 'مقاومت آنتی\u200cبیوتیکی' },
+    definition: {
+      en: 'When bacteria survive and grow despite antibiotics that would normally stop them.',
+      fa: 'وقتی باکتری\u200cها با وجود آنتی\u200cبیوتیکی که معمولاً جلوی آن\u200cها را می\u200cگیرد زنده می\u200cمانند و رشد می\u200cکنند.',
+    },
+    example: {
+      en: 'Using antibiotics only when needed helps slow resistance.',
+      fa: 'مصرف آنتی\u200cبیوتیک فقط هنگام نیاز به کند شدن مقاومت کمک می\u200cکند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'microbiome',
+    term: { en: 'Microbiome', fa: 'میکروبیوم' },
+    definition: {
+      en: 'The community of microbes living in a particular place, such as the gut.',
+      fa: 'جامعهٔ میکروب\u200cهایی که در جایی خاص مانند روده زندگی می\u200cکنند.',
+    },
+    example: {
+      en: 'Gut microbiome members help break down some food.',
+      fa: 'اعضای میکروبیوم روده به تجزیهٔ برخی غذاها کمک می\u200cکنند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'carrying-capacity',
+    term: { en: 'Carrying capacity', fa: 'ظرفیت برد' },
+    definition: {
+      en: 'The largest population an environment can support with its resources.',
+      fa: 'بزرگ\u200cترین جمعیتی که یک محیط با منابع خود می\u200cتواند نگه دارد.',
+    },
+    example: {
+      en: 'Food and space set a habitat’s carrying capacity.',
+      fa: 'غذا و فضا ظرفیت برد یک زیستگاه را تعیین می\u200cکنند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'biodiversity',
+    term: { en: 'Biodiversity', fa: 'تنوع زیستی' },
+    definition: {
+      en: 'The variety of species and ecosystems in an area.',
+      fa: 'گوناگونی گونه\u200cها و زیست\u200cبوم\u200cها در یک منطقه.',
+    },
+    example: {
+      en: 'More diverse ecosystems often recover better from disturbance.',
+      fa: 'زیست\u200cبوم\u200cهای متنوع\u200cتر اغلب بهتر از آشفتگی بازمی\u200cگردند.',
+    },
+    source: ANA,
+    label: 'Simplification',
+  },
+  {
+    id: 'common-ancestor',
+    term: { en: 'Common ancestor', fa: 'نیای مشترک' },
+    definition: {
+      en: 'An earlier species from which two or more later lineages evolved.',
+      fa: 'گونه\u200cای کهن\u200cتر که دو یا چند تبار بعدی از آن تکامل یافته\u200cاند.',
+    },
+    example: {
+      en: 'Shared traits can hint at a common ancestor.',
+      fa: 'صفت\u200cهای مشترک می\u200cتوانند به نیای مشترک اشاره کنند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'genetic-drift',
+    term: { en: 'Genetic drift', fa: 'رانش ژنتیکی' },
+    definition: {
+      en: 'Random change in allele frequencies, especially strong in small populations.',
+      fa: 'تغییر تصادفی بسامد الل\u200cها که به\u200cویژه در جمعیت\u200cهای کوچک اثر زیادی دارد.',
+    },
+    example: {
+      en: 'A small population can lose an allele by chance.',
+      fa: 'جمعیت کوچک می\u200cتواند یک الل را تصادفی از دست بدهد.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'chlorophyll',
+    term: { en: 'Chlorophyll', fa: 'کلروفیل' },
+    definition: {
+      en: 'The green pigment that absorbs light energy for photosynthesis.',
+      fa: 'رنگدانهٔ سبزی که انرژی نور را برای فتوسنتز جذب می\u200cکند.',
+    },
+    example: {
+      en: 'Chlorophyll is mainly in chloroplasts of plant cells.',
+      fa: 'کلروفیل عمدتاً در کلروپلاست\u200cهای سلول\u200cهای گیاهی است.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'pollination',
+    term: { en: 'Pollination', fa: 'گرده\u200cافشانی' },
+    definition: {
+      en: 'The transfer of pollen from an anther to a stigma.',
+      fa: 'انتقال گرده از بساک به کلاله.',
+    },
+    example: {
+      en: 'Bees can carry pollen between flowers.',
+      fa: 'زنبورها می\u200cتوانند گرده را میان گل\u200cها ببرند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
 ];
