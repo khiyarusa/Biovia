@@ -35,6 +35,7 @@ export interface AtlasItem {
   scientificName: string;
   function: { en: string; fa: string; label: AtlasLabel; source: string };
   funFact: { en: string; fa: string };
+  expert?: { en: string; fa: string; label: AtlasLabel; source: string };
   related: string[];
   difficulty: Difficulty;
   size?: { min: number; max: number; unit: string; label: AtlasLabel };
@@ -326,6 +327,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       en: 'It uses about a fifth of the body’s resting energy.',
       fa: 'حدود یک‌پنجم انرژی بدن در حالت استراحت را مصرف می‌کند.',
     },
+    expert: {
+      en: 'Neurons communicate at junctions called synapses, mainly with chemical signals. The brain also has glial cells that support and insulate neurons.',
+      fa: 'نورون‌ها در محل‌هایی به نام سیناپس، عمدتاً با پیام‌های شیمیایی، با هم ارتباط برقرار می‌کنند. مغز همچنین نوروگلیا دارد که از نورون‌ها پشتیبانی و عایق‌بندی می‌کند.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
+    },
     related: ['skull', 'spine'],
     difficulty: 'beginner',
     size: { min: 1.3, max: 1.5, unit: 'kg', label: 'Estimate' },
@@ -351,6 +358,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'A resting heart beats roughly 60 to 100 times a minute.',
       fa: 'قلب در حال استراحت حدود ۶۰ تا ۱۰۰ بار در دقیقه می‌تپد.',
+    },
+    expert: {
+      en: 'The heart has four chambers. The right side pumps blood to the lungs and the left side pumps blood to the rest of the body; valves keep blood moving one way.',
+      fa: 'قلب چهار حفره دارد. سمت راست خون را به شش‌ها و سمت چپ خون را به بقیهٔ بدن می‌فرستد؛ دریچه‌ها خون را در یک جهت نگه می‌دارند.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
     },
     related: ['lungs', 'ribcage'],
     difficulty: 'beginner',
@@ -378,6 +391,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       en: 'The left lung is a little smaller to make room for the heart.',
       fa: 'شش چپ کمی کوچک‌تر است تا جای قلب باز شود.',
     },
+    expert: {
+      en: 'Hundreds of millions of tiny air sacs called alveoli give the lungs a huge surface for gas exchange with nearby capillaries. The exact count varies between people.',
+      fa: 'صدها میلیون کیسهٔ هوایی کوچک به نام آلوئول سطح بسیار بزرگی برای تبادل گاز با مویرگ‌های اطراف فراهم می‌کند. تعداد دقیق در افراد مختلف متفاوت است.',
+      label: 'Estimate',
+      source: SOURCE_ANATOMY,
+    },
     related: ['heart', 'ribcage'],
     difficulty: 'beginner',
     scene: {
@@ -403,6 +422,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       en: 'It can break down many substances the body needs to remove.',
       fa: 'می‌تواند بسیاری از مواد لازم برای پاک‌سازی بدن را تجزیه کند.',
     },
+    expert: {
+      en: 'Liver cells are arranged in lobules that receive nutrient-rich blood from the digestive tract and process it before it returns to general circulation. This is a simplified picture of a complex organ.',
+      fa: 'سلول‌های کبد در لوبول‌هایی چیده شده‌اند که خون غنی از مواد مغذی را از دستگاه گوارش می‌گیرند و پیش از بازگشت به گردش عمومی پردازش می‌کنند. این تصویری ساده‌شده از اندامی پیچیده است.',
+      label: 'Simplification',
+      source: SOURCE_ANATOMY,
+    },
     related: ['stomach', 'intestines'],
     difficulty: 'beginner',
     scene: {
@@ -427,6 +452,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'Each kidney is about the size of a fist.',
       fa: 'هر کلیه حدود اندازهٔ یک مشت است.',
+    },
+    expert: {
+      en: 'Each kidney contains roughly a million nephrons, tiny filtering units that clean blood and adjust water and salts. This number is an approximation.',
+      fa: 'هر کلیه حدود یک میلیون نفرون دارد؛ واحدهای تصفیهٔ کوچکی که خون را پاک می‌کنند و آب و نمک‌ها را تنظیم می‌کنند. این عدد تقریبی است.',
+      label: 'Estimate',
+      source: SOURCE_ANATOMY,
     },
     related: ['pelvis'],
     difficulty: 'beginner',

@@ -969,5 +969,6 @@
   "layer.skin": "Skin",
   "layer.muscular": "Muscle",
   "layer.skeleton": "Skeleton",
-  "layer.organs": "Organs"
+  "layer.organs": "Organs",
+  "part.tellMore": "Tell me more"
 }

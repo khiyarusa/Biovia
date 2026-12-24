@@ -502,6 +502,15 @@ function SelectedInspector({
       <p className="badge">
         {t(`honesty.${labelKey(item.function.label)}` as Parameters<typeof t>[0])}
       </p>
+      {item.expert && (
+        <details style={{ marginBlock: '0.5rem', fontSize: 'var(--text-small)' }}>
+          <summary>{t('part.tellMore')}</summary>
+          <p>{item.expert[locale]}</p>
+          <p className="badge">
+            {t(`honesty.${labelKey(item.expert.label)}` as Parameters<typeof t>[0])}
+          </p>
+        </details>
+      )}
       <h3 style={{ marginBlock: '0.75rem 0.25rem' }}>{t('part.funFact')}</h3>
       <p style={{ fontSize: 'var(--text-small)' }}>{item.funFact[locale]}</p>
       <p className="badge">

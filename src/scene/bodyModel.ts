@@ -13,6 +13,7 @@ import {
   skinSubsurfaceMaterial,
 } from '@/scene/materials';
 import { createAmbientMotes, createBloodCells } from '@/scene/particles';
+import { createOrganFx } from '@/scene/organFx';
 import type { QualityTier } from '@/features/quality/quality';
 
 export interface BodyViewState {
@@ -41,6 +42,7 @@ export interface PartEntry {
   lod: THREE.LOD | null;
   material: THREE.MeshPhysicalMaterial;
   basePosition: THREE.Vector3;
+  baseScale: THREE.Vector3;
   baseOpacity: number;
   targetOpacity: number;
 }
@@ -136,11 +138,17 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
     skinShells.push(headShell);
   }
 
+  let heartShell: THREE.Mesh | null = null;
   for (const item of ATLAS_ITEMS) {
     if (!item.scene) continue;
     const spec = item.scene;
     const geo = geometryFor(spec.geometry);
-    const mat = createPBRMaterial('organ', tier, spec.color);
+    const mat = createPBRMaterial(
+      'organ',
+      tier,
+      spec.color,
+      item.id === 'brain' ? 0x7a4cff : 0x000000,
+    );
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(...spec.position);
     mesh.scale.set(...spec.scale);
@@ -174,6 +182,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
       lod,
       material: mat,
       basePosition,
+      baseScale: new THREE.Vector3(...spec.scale),
       baseOpacity: item.layer === 'skin' ? 0.86 : 1,
       targetOpacity: item.layer === 'skin' ? 0.86 : 1,
     });
@@ -187,6 +196,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
       shell.rotation.z = mesh.rotation.z;
       shell.userData.entityId = 'heart';
       group.add(shell);
+      heartShell = shell;
       disposables.push(shell.material);
     }
   }
@@ -201,6 +211,20 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
   const motes = motesBundle.points;
   group.add(motes);
   disposables.push(motesBundle);
+
+  const centerOf = (id: string, fallback: [number, number, number]): [number, number, number] => {
+    const e = parts.get(id);
+    return e ? [e.basePosition.x, e.basePosition.y, e.basePosition.z] : fallback;
+  };
+  const organFx = createOrganFx(tier, {
+    heart: centerOf('heart', [0.14, 1.24, 0.1]),
+    lungs: centerOf('lungs', [-0.15, 1.3, -0.02]),
+    brain: centerOf('brain', [0, 1.78, 0.02]),
+    liver: centerOf('liver', [-0.12, 1.05, 0.08]),
+    kidneys: centerOf('kidneys', [0, 0.9, -0.08]),
+  });
+  group.add(organFx.points);
+  disposables.push(organFx);
 
   let lastTier = tier;
   let motionTime = 0;
@@ -300,9 +324,51 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
       skinShells[0].position.y = 1.1 + breath * 0.06;
     }
     if (skinShells[1]) skinShells[1].position.y = head.position.y;
-    if (currentState.isolateId === null && currentState.explode === 0) {
-      const heart = parts.get('heart');
-      if (heart) heart.mesh.rotation.x = Math.sin(t * 2.2) * 0.03;
+    organFx.setTime(t);
+    // Organ idle animations: heartbeat deformation, lung breathing, brain pulse.
+    const beatPhase = 0.5 + 0.5 * Math.sin(t * 7.4);
+    const beat = 1 + beatPhase * 0.07;
+    const heart = parts.get('heart');
+    if (heart) {
+      heart.mesh.scale
+        .copy(heart.baseScale)
+        .multiply(new THREE.Vector3(beat, 1 + beatPhase * 0.045, beat));
+      if (heartShell) {
+        heartShell.scale
+          .copy(heart.baseScale)
+          .multiplyScalar(1.08)
+          .multiply(new THREE.Vector3(beat, 1 + beatPhase * 0.045, beat));
+      }
+      if (currentState.isolateId === null && currentState.explode === 0) {
+        heart.mesh.rotation.x = Math.sin(t * 2.2) * 0.03;
+      }
+    }
+    const breathWave = Math.sin(t * 1.15);
+    const lungs = parts.get('lungs');
+    if (lungs) {
+      lungs.mesh.scale.set(
+        lungs.baseScale.x * (1 + breathWave * 0.055),
+        lungs.baseScale.y * (1 + breathWave * 0.035),
+        lungs.baseScale.z * (1 + breathWave * 0.07),
+      );
+      if (lungs.lod?.children[1]) {
+        lungs.lod.children[1].scale.copy(lungs.mesh.scale);
+      }
+    }
+    const brain = parts.get('brain');
+    if (brain) {
+      const pulse = 0.5 + 0.5 * Math.sin(t * 2.4);
+      brain.material.emissive.setHex(0x7a4cff);
+      brain.material.emissiveIntensity = qualityLevel >= 2 ? 0.18 + pulse * 0.42 : 0;
+      const brainBreath = 1 + breathWave * 0.012;
+      brain.mesh.scale.copy(brain.baseScale).multiplyScalar(brainBreath);
+    }
+    const shimmer = 0.12 + 0.12 * (0.5 + 0.5 * Math.sin(t * 1.6));
+    for (const id of ['liver', 'kidneys']) {
+      const organ = parts.get(id);
+      if (!organ) continue;
+      organ.material.emissive.setHex(id === 'liver' ? 0x5a2a12 : 0x4a1f3f);
+      organ.material.emissiveIntensity = qualityLevel >= 2 ? shimmer : 0;
     }
   };
 

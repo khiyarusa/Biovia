@@ -193,3 +193,51 @@ describe('body scale skin and living idle', () => {
     body.dispose();
   });
 });
+
+describe('organ scale animation and expert depth', () => {
+  it('animates heartbeat and lung breathing, and freezes both under reduced motion', () => {
+    const body = buildBodyScene('high');
+    const heart = body.parts.get('heart')!;
+    const lungs = body.parts.get('lungs')!;
+    body.update(0.21, 'high', false);
+    const heartA = heart.mesh.scale.x;
+    const lungsA = lungs.mesh.scale.x;
+    body.update(0.42, 'high', false);
+    expect(heart.mesh.scale.x).not.toBeCloseTo(heartA, 4);
+    expect(lungs.mesh.scale.x).not.toBeCloseTo(lungsA, 4);
+    const frozenHeart = heart.mesh.scale.x;
+    body.update(1.0, 'high', true);
+    const pausedHeart = heart.mesh.scale.x;
+    body.update(2.0, 'high', true);
+    expect(heart.mesh.scale.x).toBe(pausedHeart);
+    expect(pausedHeart).not.toBe(frozenHeart);
+    body.dispose();
+  });
+
+  it('creates a tier-capped organ FX layer and brain glow stays off on weak tiers', () => {
+    const high = buildBodyScene('high');
+    const fx = high.group.children.filter(
+      (c) => c instanceof THREE.Points && c.renderOrder === 1,
+    ) as THREE.Points[];
+    expect(fx).toHaveLength(1);
+    expect(fx[0]!.geometry.drawRange.count).toBeLessThanOrEqual(QUALITY_PRESETS.high.maxParticles);
+    high.dispose();
+    const potato = buildBodyScene('potato');
+    potato.update(0.5, 'potato', false);
+    expect(potato.parts.get('brain')!.material.emissiveIntensity).toBe(0);
+    potato.dispose();
+  });
+
+  it('ships sourced expert layers for heart, brain, lungs, liver and kidneys', () => {
+    const body = buildBodyScene('potato');
+    for (const id of ['heart', 'brain', 'lungs', 'liver', 'kidneys']) {
+      const expert = body.parts.get(id)!.item.expert;
+      expect(expert, id).toBeDefined();
+      expect(expert!.en.length).toBeGreaterThan(20);
+      expect(expert!.fa.length).toBeGreaterThan(10);
+      expect(expert!.source.length).toBeGreaterThan(3);
+      expect(['Verified fact', 'Simplification', 'Estimate']).toContain(expert!.label);
+    }
+    body.dispose();
+  });
+});

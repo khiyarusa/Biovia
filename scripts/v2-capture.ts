@@ -317,7 +317,12 @@ try {
         url: exploreUrl('body', 'en'),
         lang: 'en',
         theme: 'dark',
-        act: async (p) => p.getByRole('button', { name: 'Heart', exact: true }).first().click(),
+        act: async (p) =>
+          p
+            .getByRole('button', { name: 'Heart', exact: true })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
       },
       {
         name: 'organ-lungs-fa',
@@ -328,7 +333,56 @@ try {
           p
             .getByRole('button', { name: 'شش‌ها', exact: true })
             .first()
-            .click()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'organ-brain-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: 'Brain', exact: true })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'organ-liver-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: 'Liver', exact: true })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'organ-kidneys-fa',
+        url: exploreUrl('body', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: 'کلیه‌ها', exact: true })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'organ-heart-potato-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'potato',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: 'Heart', exact: true })
+            .first()
+            .click({ timeout: 8000 })
             .catch(() => {}),
       },
     ],

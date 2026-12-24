@@ -35,6 +35,7 @@ export const atlasItemSchema = z.object({
   scientificName: z.string().min(1),
   function: localized.extend({ label: labelSchema, source: z.string().min(3) }),
   funFact: localized,
+  expert: localized.extend({ label: labelSchema, source: z.string().min(3) }).optional(),
   related: z.array(z.string()),
   difficulty: z.enum(['beginner', 'school', 'advanced']),
   size: z
