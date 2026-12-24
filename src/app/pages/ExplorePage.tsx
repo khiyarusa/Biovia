@@ -46,6 +46,7 @@ type ExploreSection =
 function initialSection(): ExploreSection {
   if (typeof window === 'undefined') return 'body';
   if (window.location.hash.includes('/explore/tissue')) return 'tissue';
+  if (window.location.hash.includes('/explore/organelle')) return 'cell';
   if (window.location.hash.includes('/explore/cell')) return 'cell';
   if (window.location.hash.includes('/explore/dna')) return 'dna';
   if (window.location.hash.includes('/explore/genetics')) return 'genetics';

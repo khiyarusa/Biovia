@@ -984,3 +984,86 @@ button:hover:not([disabled]) {
 [data-reduce-motion='true'] .transport-gate {
   animation: none !important;
 }
+
+/* Stage 53 organelle living details */
+@keyframes organelleGlow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes nucleusPorePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes vesicleTravel {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(26px, -18px) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes lysosomeDigest {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.45);
+    opacity: 0.35;
+  }
+}
+@keyframes ribosomeBuild {
+  0% {
+    transform: translateY(6px) scale(0.4);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-8px) scale(1);
+    opacity: 0.2;
+  }
+}
+.organelle-glow {
+  animation: organelleGlow 2.4s var(--motion-ease) infinite;
+}
+.nucleus-pore {
+  animation: nucleusPorePulse 2.8s var(--motion-ease) infinite;
+}
+.vesicle-traffic {
+  animation: vesicleTravel 3.2s linear infinite;
+}
+.lysosome-digest {
+  animation: lysosomeDigest 1.8s var(--motion-ease) infinite;
+}
+.ribosome-build {
+  animation: ribosomeBuild 2.6s linear infinite;
+}
+.nucleus-chromatin {
+  animation: softPulse 4s var(--motion-ease) infinite;
+}
+[data-reduce-motion='true'] .organelle-glow,
+[data-reduce-motion='true'] .nucleus-pore,
+[data-reduce-motion='true'] .vesicle-traffic,
+[data-reduce-motion='true'] .lysosome-digest,
+[data-reduce-motion='true'] .ribosome-build,
+[data-reduce-motion='true'] .nucleus-chromatin {
+  animation: none !important;
+}

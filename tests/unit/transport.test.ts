@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_TRANSPORT, simulateTransport, stepTransport } from '@/sim/transport';
-import { CELL_TYPES, MISCONCEPTIONS, ORGANELLES } from '@/content/cells';
+import { CELL_TYPES, MISCONCEPTIONS, ORGANELLES, organelleParticleCount } from '@/content/cells';
 import { validateCellData } from '@/content/cellsSchema';
 
 describe('cell content schema', () => {
@@ -111,5 +111,24 @@ describe('transport simulation', () => {
     expect(
       stepTransport({ inside: 10, outside: 0 }, DEFAULT_TRANSPORT, 5).inside,
     ).toBeLessThanOrEqual(10);
+  });
+});
+
+describe('organelle depth and traffic budget', () => {
+  it('ships bilingual sourced expert layers for hero organelles', () => {
+    for (const id of ['nucleus', 'mitochondria', 'er', 'golgi', 'lysosome', 'ribosome']) {
+      const o = ORGANELLES.find((x) => x.id === id)!;
+      expect(o.expert, id).toBeDefined();
+      expect(o.expert!.en.length).toBeGreaterThan(30);
+      expect(o.expert!.fa.length).toBeGreaterThan(20);
+      expect(o.expert!.source.length).toBeGreaterThan(3);
+    }
+  });
+  it('caps organelle traffic particles per quality tier', () => {
+    const potato = organelleParticleCount(0.3);
+    const high = organelleParticleCount(0.9);
+    expect(potato).toBe(2);
+    expect(high).toBe(7);
+    expect(organelleParticleCount(10)).toBeLessThanOrEqual(12);
   });
 });

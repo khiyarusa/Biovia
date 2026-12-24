@@ -7,6 +7,7 @@ export interface Organelle {
   scientificName: string;
   function: { en: string; fa: string; label: CellLabel; source: string };
   funFact: { en: string; fa: string };
+  expert?: { en: string; fa: string; label: CellLabel; source: string };
   color: string;
   presentIn: Record<CellTypeId, boolean>;
   note?: { en: string; fa: string };
@@ -31,6 +32,11 @@ export interface Misconception {
 
 const SRC_BIO = 'OpenStax Biology 2e (openstax.org)';
 const SRC_ALBERTS = 'Alberts et al., Molecular Biology of the Cell (NCBI Bookshelf)';
+
+/** Tier-capped glyph count for organelle traffic/particles (honest visual density). */
+export function organelleParticleCount(labelDensity: number): number {
+  return Math.max(2, Math.min(12, Math.round(labelDensity * 8)));
+}
 
 export const CELL_TYPES: CellTypeInfo[] = [
   {
@@ -111,6 +117,12 @@ export const ORGANELLES: Organelle[] = [
       en: 'The nucleus has pores that let molecules move in and out.',
       fa: 'هسته منفذهایی دارد که رفت‌وآمد مولکول‌ها را ممکن می‌کند.',
     },
+    expert: {
+      en: 'Nuclear pores let RNA and proteins move between the nucleus and cytoplasm. DNA is wound around histone proteins as chromatin, which condenses into chromosomes during cell division.',
+      fa: 'منافذ هسته‌ای رفت‌وآمد RNA و پروتئین‌ها را میان هسته و سیتوپلاسم ممکن می‌کنند. DNA دور پروتئین‌های هیستونی به شکل کروماتین پیچیده می‌شود و هنگام تقسیم سلولی به کروموزوم فشرده می‌شود.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
     presentIn: {
       animal: true,
       plant: true,
@@ -139,6 +151,12 @@ export const ORGANELLES: Organelle[] = [
       en: 'They have their own small DNA and divide inside the cell.',
       fa: 'آن‌ها DNA کوچک خودشان را دارند و درون سلول تقسیم می‌شوند.',
     },
+    expert: {
+      en: 'The inner membrane folds into cristae that increase the surface area for the electron transport chain and ATP synthase. Mitochondria have their own small circular DNA and ribosomes.',
+      fa: 'غشای داخلی به چین‌خوردگی‌هایی به نام کریستا تبدیل می‌شود که سطح را برای زنجیرهٔ انتقال الکترون و ATP synthase افزایش می‌دهد. میتوکندری DNA حلقوی کوچک و ریبوزوم‌های خودش را دارد.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
     presentIn: {
       animal: true,
       plant: true,
@@ -162,6 +180,12 @@ export const ORGANELLES: Organelle[] = [
     funFact: {
       en: 'Ribosomes are found in every cell type, including bacteria.',
       fa: 'ریبوزوم‌ها در همهٔ انواع سلول، از جمله باکتری‌ها، وجود دارند.',
+    },
+    expert: {
+      en: 'Ribosomes read mRNA codons and match them with tRNA carrying amino acids, building a polypeptide chain. Ribosomal RNA itself catalyses the peptide bond.',
+      fa: 'ریبوزوم‌ها کدون‌های mRNA را می‌خوانند و با tRNA حامل آمینواسیدها جفت می‌کنند و زنجیرهٔ پلی‌پپتیدی می‌سازند. خود RNA ریبوزومی پیوند پپتیدی را کاتالیز می‌کند.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
     },
     presentIn: {
       animal: true,
@@ -187,6 +211,12 @@ export const ORGANELLES: Organelle[] = [
       en: 'Rough ER is studded with ribosomes; smooth ER is not.',
       fa: 'شبکهٔ آندوپلاسمی زبر ریبوزوم دارد؛ شبکهٔ صاف ندارد.',
     },
+    expert: {
+      en: 'Rough ER is studded with ribosomes and folds new proteins; smooth ER makes lipids and helps store calcium. Vesicles bud from the ER and travel to the Golgi.',
+      fa: 'شبکهٔ آندوپلاسمی زبر با ریبوزوم پوشیده شده و پروتئین‌های تازه را تا می‌زند؛ شبکهٔ صاف لیپید می‌سازد و به ذخیرهٔ کلسیم کمک می‌کند. وزیکول‌ها از شبکه جوانه می‌زنند و به دستگاه گلژی می‌روند.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
     presentIn: {
       animal: true,
       plant: true,
@@ -211,6 +241,12 @@ export const ORGANELLES: Organelle[] = [
       en: 'It looks like a stack of flattened pouches.',
       fa: 'شبیه دسته‌ای از کیسه‌های پهن‌شده است.',
     },
+    expert: {
+      en: 'The Golgi stacks modify, sort and package proteins and lipids into vesicles for delivery inside or outside the cell.',
+      fa: 'بسته‌های دستگاه گلژی پروتئین‌ها و لیپیدها را تغییر می‌دهند، مرتب و بسته‌بندی می‌کنند تا درون یا بیرون سلول فرستاده شوند.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
+    },
     presentIn: {
       animal: true,
       plant: true,
@@ -234,6 +270,12 @@ export const ORGANELLES: Organelle[] = [
     funFact: {
       en: 'It keeps digestive enzymes safely inside a membrane.',
       fa: 'آنزیم‌های گوارشی را با خیال راحت داخل یک غشا نگه می‌دارد.',
+    },
+    expert: {
+      en: 'Lysosomes contain acid hydrolases that break down worn-out organelles, food particles and engulfed microbes. Their interior is kept acidic by proton pumps.',
+      fa: 'لیزوزوم‌ها آنزیم‌های هیدرولاز اسیدی دارند که اندامک‌های فرسوده، ذرات غذا و میکروب‌های بلعیده‌شده را تجزیه می‌کنند. پمپ‌های پروتونی درون آن‌ها را اسیدی نگه می‌دارند.',
+      label: 'Verified fact',
+      source: SRC_ALBERTS,
     },
     presentIn: {
       animal: true,

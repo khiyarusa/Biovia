@@ -7,6 +7,7 @@ import {
   CELL_TYPES,
   MISCONCEPTIONS,
   ORGANELLES,
+  organelleParticleCount,
   type CellTypeId,
   type Organelle,
 } from '@/content/cells';
@@ -66,6 +67,7 @@ export function CellExplorer() {
   const density = QUALITY_PRESETS[tier].labelDensity;
   const lipidCount = Math.max(8, Math.round(density * 24));
   const cytoDots = Math.max(4, Math.round(density * 16));
+  const traffic = organelleParticleCount(density);
   const [cellType, setCellType] = useState<CellTypeId>('animal');
   const [selectedId, setSelectedId] = useState<string>('nucleus');
   const [cutaway, setCutaway] = useState(true);
@@ -482,6 +484,18 @@ export function CellExplorer() {
                       strokeLinecap="round"
                       opacity="0.8"
                     />
+                    {Array.from({ length: traffic }, (_, k) => (
+                      <circle
+                        key={`ev-${k}`}
+                        className="vesicle-traffic"
+                        style={{ animationDelay: `${k * 0.55}s` }}
+                        cx={100 + k * 14}
+                        cy={200 + (k % 2) * 8}
+                        r="2.8"
+                        fill={o.color}
+                        opacity="0.75"
+                      />
+                    ))}
                   </g>
                 ))}
               {present
@@ -508,7 +522,42 @@ export function CellExplorer() {
                         stroke="#4c1d95"
                         strokeWidth="3"
                       />
-                      {cutaway && <circle cx={x} cy={y} r="17" fill="#4c1d95" opacity="0.55" />}
+                      {cutaway && (
+                        <>
+                          <circle cx={x} cy={y} r="17" fill="#4c1d95" opacity="0.55" />
+                          {[0, 1, 2, 3].map((k) => {
+                            const a = (k / 4) * Math.PI * 2 + 0.4;
+                            return (
+                              <path
+                                key={k}
+                                className="nucleus-chromatin"
+                                style={{ animationDelay: `${k * 0.4}s` }}
+                                d={`M${x + Math.cos(a) * 20} ${y + Math.sin(a) * 20} q10 -12 20 0 t18 2`}
+                                fill="none"
+                                stroke="#ddd6fe"
+                                strokeWidth="2"
+                                opacity="0.8"
+                              />
+                            );
+                          })}
+                        </>
+                      )}
+                      {Array.from({ length: 8 }, (_, k) => {
+                        const a = (k / 8) * Math.PI * 2;
+                        return (
+                          <circle
+                            key={`pore-${k}`}
+                            className="nucleus-pore"
+                            style={{ animationDelay: `${k * 0.3}s` }}
+                            cx={x + Math.cos(a) * 44}
+                            cy={y + Math.sin(a) * 44}
+                            r="3.2"
+                            fill="#ede9fe"
+                            stroke="#4c1d95"
+                            strokeWidth="1"
+                          />
+                        );
+                      })}
                       <text x={x} y={y + 4} textAnchor="middle" fontSize="10" fill="#fff">
                         {labelOf(o, locale)}
                       </text>
@@ -539,14 +588,29 @@ export function CellExplorer() {
                         opacity="0.85"
                         stroke="#991b1b"
                         strokeWidth="2"
+                        className="organelle-glow"
                       />
                       {cutaway && (
-                        <path
-                          d={`M${x - 18} ${y} q9 -10 18 0 t18 0`}
-                          fill="none"
-                          stroke="#fee2e2"
-                          strokeWidth="2"
-                        />
+                        <>
+                          {[-10, -2, 6, 13].map((dy, k) => (
+                            <path
+                              key={k}
+                              d={`M${x - 18} ${y + dy} q9 -9 18 0 t18 0`}
+                              fill="none"
+                              stroke="#fee2e2"
+                              strokeWidth="2"
+                              opacity="0.9"
+                            />
+                          ))}
+                          <circle
+                            cx={x}
+                            cy={y}
+                            r="24"
+                            fill="#f97316"
+                            opacity="0.18"
+                            className="organelle-glow"
+                          />
+                        </>
                       )}
                     </g>
                   );
@@ -624,6 +688,21 @@ export function CellExplorer() {
                         fill="none"
                         strokeLinecap="round"
                       />
+                      {Array.from({ length: traffic }, (_, k) => (
+                        <circle
+                          key={`gv-${k}`}
+                          className="vesicle-traffic"
+                          style={{
+                            animationDelay: `${k * 0.45}s`,
+                            animationDuration: `${2.8 + (k % 3) * 0.5}s`,
+                          }}
+                          cx={x - 18 + k * 8}
+                          cy={y - 22}
+                          r="3"
+                          fill={o.color}
+                          opacity="0.8"
+                        />
+                      ))}
                     </g>
                   );
                 })}
@@ -632,19 +711,33 @@ export function CellExplorer() {
                 .map((o) => {
                   const [x, y] = SHAPE_POS.lysosome!;
                   return (
-                    <circle
+                    <g
                       key={o.id}
-                      cx={x}
-                      cy={y}
-                      r="13"
-                      fill={o.color}
-                      stroke="#3f6212"
-                      strokeWidth="2"
                       onClick={() => choose(o.id)}
                       role="button"
                       tabIndex={0}
                       aria-label={labelOf(o, locale)}
-                    />
+                    >
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="13"
+                        fill={o.color}
+                        stroke="#3f6212"
+                        strokeWidth="2"
+                      />
+                      {Array.from({ length: Math.min(4, traffic) }, (_, k) => (
+                        <circle
+                          key={k}
+                          className="lysosome-digest"
+                          style={{ animationDelay: `${k * 0.35}s` }}
+                          cx={x - 5 + (k % 2) * 9}
+                          cy={y - 4 + Math.floor(k / 2) * 8}
+                          r="2.2"
+                          fill="#3f6212"
+                        />
+                      ))}
+                    </g>
                   );
                 })}
               {present
@@ -664,6 +757,17 @@ export function CellExplorer() {
                         cy={180 + Math.floor(i / 3) * 14}
                         r="3.5"
                         fill={o.color}
+                      />
+                    ))}
+                    {Array.from({ length: Math.min(5, traffic) }, (_, k) => (
+                      <circle
+                        key={`chain-${k}`}
+                        className="ribosome-build"
+                        style={{ animationDelay: `${k * 0.4}s` }}
+                        cx={222 + k * 6}
+                        cy={196 - k * 3}
+                        r="2.5"
+                        fill="#f59e0b"
                       />
                     ))}
                   </g>
@@ -772,6 +876,18 @@ export function CellExplorer() {
                   {t(`honesty.${honestyKey(myth.label)}` as Parameters<typeof t>[0])}
                 </span>
               </div>
+            )}
+            {selected.expert && (
+              <details
+                style={{ marginBlock: '0.5rem', fontSize: 'var(--text-small)' }}
+                data-testid="organelle-expert"
+              >
+                <summary>{t('part.tellMore')}</summary>
+                <p>{selected.expert[locale]}</p>
+                <span className="badge">
+                  {t(`honesty.${honestyKey(selected.expert.label)}` as Parameters<typeof t>[0])}
+                </span>
+              </details>
             )}
             <details style={{ marginBlockStart: '0.5rem', fontSize: 'var(--text-small)' }}>
               <summary>{t('part.source')}</summary>

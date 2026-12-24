@@ -13,6 +13,7 @@ export const organelleSchema = z.object({
     source: z.string().min(3),
   }),
   funFact: localized,
+  expert: localized.extend({ label, source: z.string().min(3) }).optional(),
   color: z.string().min(3),
   presentIn: z.object({
     animal: z.boolean(),

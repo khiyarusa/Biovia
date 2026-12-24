@@ -461,8 +461,66 @@ try {
       },
     ],
     '53': [
-      { name: 'organelle-en', url: exploreUrl('organelle', 'en'), lang: 'en', theme: 'light' },
-      { name: 'organelle-fa', url: exploreUrl('organelle', 'fa'), lang: 'fa', theme: 'dark' },
+      {
+        name: 'organelle-mitochondria-en',
+        url: exploreUrl('cell', 'en'),
+        lang: 'en',
+        theme: 'light',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: /Mitochondria/ })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'organelle-nucleus-fa',
+        url: exploreUrl('cell', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: /هسته/ })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'organelle-golgi-en',
+        url: exploreUrl('cell', 'en'),
+        lang: 'en',
+        theme: 'light',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: /Golgi/ })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'organelle-lysosome-en',
+        url: exploreUrl('cell', 'en'),
+        lang: 'en',
+        theme: 'light',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: /Lysosome/ })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'organelle-ribosome-fa',
+        url: exploreUrl('cell', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: /ریبوزوم/ })
+            .first()
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
     ],
     '54': [
       { name: 'dna-high-en', url: exploreUrl('dna', 'en'), lang: 'en', theme: 'light' },
