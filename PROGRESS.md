@@ -264,7 +264,7 @@ For whoever picks this up next, human or agent.
   - Performance check: measure this on the weak-system profile before calling it done.
 - Keep this file boring and factual; excitement belongs in the app
   - Language check: Persian and English strings must both be complete, with correct RTL/LTR layout.
-- **Last updated:** 2026-12-24, Stage 67 complete — v2 docs/guides FA+EN and draft 2.0.0 release notes; Release 1.0.0 remains the published version until Stage 69
+- **Last updated:** 2026-12-24, Stage 68 complete — version 2.0.0 single-source + GitHub Actions web/desktop unsigned builds with checksums; Stage 69 publishes v2.0.0
   - Honesty check: mark whether this is verified fact, simplification, illustration, or estimate.
 
 ## Stage table
@@ -338,6 +338,7 @@ For whoever picks this up next, human or agent.
 | 65 | Responsive & input | done | `docs/stage-reports/stage-65.md`, `docs/screenshots/stage-65/`, `docs/perf/stage-65.json`, 233 unit pass, CI green on stage commit |
 | 66 | Bug bash & declutter | done | `docs/stage-reports/stage-66.md`, `docs/screenshots/stage-66/`, `docs/perf/stage-66.json`, 233 unit pass, CI green on stage commit |
 | 67 | Docs & guides FA/EN + release notes | done | `docs/stage-reports/stage-67.md`, `docs/release-notes-2.0.0.md`, `docs/screenshots/stage-67/`, `docs/screenshots/release-2.0/`, 235 unit pass, docs links test 2/2, CI green on stage commit |
+| 68 | Release 2.0 packaging + Actions builds | done (unsigned; clean-VM installs & signing certs logged) | `docs/stage-reports/stage-68.md`, `docs/release-checksums-2.0.0.txt`, `docs/screenshots/stage-68/`, `docs/perf/stage-68.json`, release workflow run 51544489146 success, 5 unsigned installers + web zip + SHA256SUMS verified 9/9, 235 unit pass, CI green on `e1bc7ed` |
 
 ## Evidence log
 
@@ -454,6 +455,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 65 | `docs/stage-reports/stage-65.md`, `docs/screenshots/stage-65/`, `docs/perf/stage-65.json` | SwiftShader + 4x CPU: high 0.7 / potato 7.4 fps; DCL 185/827 ms; 390/768/1440 matrix | Touch pinch zoom, mobile bottom sheets, gesture hints, viewport matrix screenshots; 233 unit pass |
 | 2026-12-24 | 66 | `docs/stage-reports/stage-66.md`, `docs/screenshots/stage-66/`, `docs/perf/stage-66.json` | SwiftShader + 4x CPU: high 0.9 / potato 8.5 fps; DCL 149/192 ms | Bug bash + declutter: duplicate hint removed, system filter behind More, Persian numerals in blood lab; 233 unit pass |
 | 2026-12-24 | 67 | `docs/stage-reports/stage-67.md`, `docs/release-notes-2.0.0.md`, `docs/screenshots/stage-67/`, `docs/screenshots/release-2.0/` | No runtime change; stage-66 weak profile carried: high 0.9 / potato 8.5 fps; entry 113.7 KB gzip | README/guides/FAQ/troubleshooting FA+EN v2 update, in-app help strings, draft 2.0.0 release notes, docs link integrity test; 235 unit pass (46 files) |
+| 2026-12-24 | 68 | `docs/stage-reports/stage-68.md`, `docs/release-checksums-2.0.0.txt`, `docs/screenshots/stage-68/`, `docs/perf/stage-68.json` | SwiftShader + 4x CPU: high 0.8 / potato 7.0 fps; DCL 153/1509 ms; entry 113.7 KB gzip | Version 2.0.0 single-source; release workflow built web zip + 5 unsigned Tauri installers (linux/windows/macos) + SHA256SUMS artifact (run 51544489146); 9/9 checksums verified; 235 unit pass |
 
 ## Decision summary
 
@@ -577,5 +579,5 @@ done only with pushed commit + CI green + evidence here.
 - [x] Stage 65 — Responsive & Input — Touch/Mouse/Keyboard, Weak-Device Matrix — `docs/stages/stage-65.md`
 - [x] Stage 66 — Bug Bash & Declutter — Remove Clutter, Duplicates, Jargon; Polish — `docs/stages/stage-66.md`
 - [x] Stage 67 — Docs & Guides FA/EN, Release-Notes Preparation — `docs/stages/stage-67.md`
-- [ ] Stage 68 — Release 2.0 Packaging — GitHub Actions Heavy Builds, Checksums — `docs/stages/stage-68.md`
+- [x] Stage 68 — Release 2.0 Packaging — GitHub Actions Heavy Builds, Checksums — `docs/stages/stage-68.md`
 - [ ] Stage 69 — Final QA & Release 2.0 — Publish, PROGRESS Evidence, Handoff — `docs/stages/stage-69.md`

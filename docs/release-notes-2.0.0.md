@@ -22,7 +22,13 @@ Date: 2026-12-24 (version 2.0.0 is single-source across package/Cargo/Tauri from
 - Independent human biology review remains open (sources cited in data).
 - Human screen-reader pass (NVDA/VoiceOver) not performed.
 - Visual QA diff is manifest-based human review, not pixel-threshold regression.
-- Desktop Tauri installers: built via GitHub Actions in Stage 68 where the runner allows, unsigned unless signing certificates are supplied; if unavailable they are labelled as such (never fake-signed).
+- Desktop Tauri installers are built **unsigned** on GitHub Actions runners (NSIS `.exe`, MSI, DMG arm64, AppImage, deb) because no signing certificates are supplied; Windows/macOS may show unsigned warnings. Clean-VM install/upgrade runs on physical OSes were not performed here.
+- Installer names, sizes and SHA-256 checksums are recorded in `docs/release-checksums-2.0.0.txt` and in the release workflow artifact `biovia-2.0.0-release` (run 51544489146).
+
+## Release artifacts
+- Web: `biovia-web-2.0.0.zip` (production `dist/` with service worker + `RELEASE_NOTES.md`).
+- Desktop unsigned: `Biovia_2.0.0_x64-setup.exe` (NSIS), `Biovia_2.0.0_x64_en-US.msi`, `Biovia_2.0.0_aarch64.dmg`, `Biovia_2.0.0_amd64.AppImage`, `Biovia_2.0.0_amd64.deb`.
+- Checksums: `SHA256SUMS` (verified locally with `sha256sum -c`), copy committed at `docs/release-checksums-2.0.0.txt`. Each desktop artifact includes an `UNSIGNED-<platform>.txt` note.
 
 ## Release page screenshots
 - `docs/screenshots/release-2.0/` — home, body body-scale, organ, tissue, cell, DNA, mobile and FA examples.
