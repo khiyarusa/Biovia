@@ -27,9 +27,13 @@ const MicroLab = lazy(() =>
 const PlantsLab = lazy(() =>
   import('@/features/plants/PlantsLab').then((m) => ({ default: m.PlantsLab })),
 );
+const TissueLab = lazy(() =>
+  import('@/features/tissue/TissueLab').then((m) => ({ default: m.TissueLab })),
+);
 
 type ExploreSection =
   | 'body'
+  | 'tissue'
   | 'cell'
   | 'dna'
   | 'genetics'
@@ -41,6 +45,7 @@ type ExploreSection =
 
 function initialSection(): ExploreSection {
   if (typeof window === 'undefined') return 'body';
+  if (window.location.hash.includes('/explore/tissue')) return 'tissue';
   if (window.location.hash.includes('/explore/cell')) return 'cell';
   if (window.location.hash.includes('/explore/dna')) return 'dna';
   if (window.location.hash.includes('/explore/genetics')) return 'genetics';
@@ -54,6 +59,7 @@ function initialSection(): ExploreSection {
 
 const NAV: { id: ExploreSection; key: string }[] = [
   { id: 'body', key: 'explore.sectionBody' },
+  { id: 'tissue', key: 'explore.sectionTissue' },
   { id: 'cell', key: 'explore.sectionCell' },
   { id: 'dna', key: 'explore.sectionDna' },
   { id: 'genetics', key: 'explore.sectionGenetics' },
@@ -107,6 +113,7 @@ export function ExplorePage() {
             retryLabel={t('error.retry')}
           >
             <main id="main-content" tabIndex={-1}>
+              {section === 'tissue' && <TissueLab />}
               {section === 'cell' && <CellExplorer />}
               {section === 'dna' && <DnaLab />}
               {section === 'genetics' && <GeneticsLab />}

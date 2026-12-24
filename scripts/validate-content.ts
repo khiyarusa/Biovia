@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { validateEntities } from '../src/content/schema';
 import { validateAtlas } from '../src/content/atlasSchema';
+import { validateTissues, TISSUES } from '../src/content/tissues';
 import { ATLAS_ITEMS } from '../src/content/atlas';
 import { validateTours } from '../src/content/toursSchema';
 import { GUIDED_TOURS } from '../src/content/tours';
@@ -31,6 +32,7 @@ import { QUESTION_BANK } from '../src/content/quizBank';
 
 const entities = validateEntities(JSON.parse(readFileSync('content/fixture.json', 'utf8')));
 const atlas = validateAtlas(ATLAS_ITEMS);
+const tissues = validateTissues(TISSUES);
 const tours = validateTours(GUIDED_TOURS);
 const cells = validateCellData({
   cellTypes: CELL_TYPES,
@@ -108,5 +110,5 @@ if (missingFa.length || missingEn.length) {
   );
 }
 console.log(
-  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${micro.lifecycle.length} fungus lifecycle steps, ${plants.stages.length} plant stages, ${plants.facts.length} plant facts, ${plants.flowerParts.length} flower parts, ${plants.dispersal.length} dispersal methods, ${missions.missions.length} missions across ${missions.paths.length} paths, ${quiz.questions.length} quiz questions, ${SCENE_PRESETS.length} scene presets, ${glossary.length} glossary terms, ${enKeys.length} i18n keys with parity.`,
+  `Content validation passed: ${entities.length} fixture entities, ${atlas.length} atlas parts, ${tissues.length} tissues, ${tours.length} guided tours, ${cells.organelles.length} organelles, ${cells.cellTypes.length} cell types, ${evolution.tree.length} tree nodes, ${evolution.fossils.length} fossils, ${evolution.myths.length} misconception cards, ${micro.shapes.length} bacteria shapes, ${micro.structures.length} bacteria structures, ${micro.cycle.length} virus cycle steps, ${micro.lifecycle.length} fungus lifecycle steps, ${plants.stages.length} plant stages, ${plants.facts.length} plant facts, ${plants.flowerParts.length} flower parts, ${plants.dispersal.length} dispersal methods, ${missions.missions.length} missions across ${missions.paths.length} paths, ${quiz.questions.length} quiz questions, ${SCENE_PRESETS.length} scene presets, ${glossary.length} glossary terms, ${enKeys.length} i18n keys with parity.`,
 );

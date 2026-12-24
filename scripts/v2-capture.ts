@@ -389,6 +389,28 @@ try {
     '51': [
       { name: 'tissue-en', url: exploreUrl('tissue', 'en'), lang: 'en', theme: 'light' },
       { name: 'tissue-fa', url: exploreUrl('tissue', 'fa'), lang: 'fa', theme: 'dark' },
+      {
+        name: 'tissue-muscle-en',
+        url: exploreUrl('tissue', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        act: async (p) => p.getByRole('button', { name: 'Muscle tissue', exact: true }).click(),
+      },
+      {
+        name: 'tissue-blood-fa',
+        url: exploreUrl('tissue', 'fa'),
+        lang: 'fa',
+        theme: 'light',
+        act: async (p) => p.getByRole('button', { name: 'بافت خون', exact: true }).click(),
+      },
+      {
+        name: 'tissue-nerve-potato-en',
+        url: exploreUrl('tissue', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'potato',
+        act: async (p) => p.getByRole('button', { name: 'Nerve tissue', exact: true }).click(),
+      },
     ],
     '52': [
       {

@@ -321,6 +321,7 @@ For whoever picks this up next, human or agent.
 | 48 | Particles & instanced life | done | `docs/stage-reports/stage-48.md`, `docs/screenshots/stage-48/`, `docs/perf/stage-48.json`, 209 unit pass, CI green on stage commit |
 | 49 | Body scale skin SSS & living idle | done | `docs/stage-reports/stage-49.md`, `docs/screenshots/stage-49/`, `docs/perf/stage-49.json`, 212 unit pass, CI green on stage commit |
 | 50 | Organ scale detail & animation | done | `docs/stage-reports/stage-50.md`, `docs/screenshots/stage-50/`, `docs/perf/stage-50.json`, 215 unit pass, CI green on stage commit |
+| 51 | Tissue scale scenes | done | `docs/stage-reports/stage-51.md`, `docs/screenshots/stage-51/`, `docs/perf/stage-51.json`, 217 unit pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -420,6 +421,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 48 | `docs/stage-reports/stage-48.md`, `docs/screenshots/stage-48/`, `docs/perf/stage-48.json` | SwiftShader + 4x CPU: high 0.8 fps (53,108 tris/98 draws) / potato 7 fps (14,540 tris/25 draws) | GPU-animated instanced blood cells + motes, static matrices, visibility/offscreen pause, calm motion; 209 unit pass |
 | 2026-12-24 | 49 | `docs/stage-reports/stage-49.md`, `docs/screenshots/stage-49/`, `docs/perf/stage-49.json` | SwiftShader + 4x CPU: high 0.8 fps (57,572 tris/102 draws) / potato 6.5 fps (14,540 tris/25 draws) | Skin SSS rim approximation, layer fade transitions + layer chips, breathing/posture idle; 212 unit pass |
 | 2026-12-24 | 50 | `docs/stage-reports/stage-50.md`, `docs/screenshots/stage-50/`, `docs/perf/stage-50.json` | SwiftShader + 4x CPU: high 0.7 fps (57,572 tris/104 draws) / potato 7.7 fps (14,540 tris/26 draws) | Organ FX single-draw GPU particles, heartbeat/lung/brain/liver/kidney idle, sourced expert layers; 215 unit pass |
+| 2026-12-24 | 51 | `docs/stage-reports/stage-51.md`, `docs/screenshots/stage-51/`, `docs/perf/stage-51.json` | SwiftShader + 4x CPU: high 0.7 fps / potato 8.3 fps; tissue glyphs 29 high vs 10 potato | New Tissue lab route, 5 sourced tissue scenes, animated SVG, tier density; 217 unit pass |
 
 ## Decision summary
 

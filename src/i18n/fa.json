@@ -970,5 +970,9 @@
   "layer.muscular": "عضله",
   "layer.skeleton": "اسکلت",
   "layer.organs": "اندام‌ها",
-  "part.tellMore": "بیشتر بگو"
+  "part.tellMore": "بیشتر بگو",
+  "explore.sectionTissue": "آزمایشگاه بافت",
+  "tissue.typeLabel": "انواع بافت",
+  "tissue.glyphs": "نمادهای سلولی نمونه",
+  "tissue.didYouKnow": "نکتهٔ بافت"
 }

@@ -880,3 +880,58 @@ button:hover:not([disabled]) {
   animation: none !important;
   transform: none !important;
 }
+
+/* Stage 51 tissue labs: transform/opacity-only living motion */
+@keyframes tissueContract {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.86);
+  }
+}
+@keyframes tissuePulseX {
+  0% {
+    transform: translateX(0);
+    opacity: 0.2;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(318px);
+    opacity: 0.2;
+  }
+}
+@keyframes tissueFlow {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(14px, -8px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+.tissue-contract {
+  animation: tissueContract 1.6s var(--motion-ease) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tissue-pulse-x {
+  animation: tissuePulseX 2.4s linear infinite;
+}
+.tissue-flow {
+  animation: tissueFlow 5s var(--motion-ease) infinite;
+}
+.tissue-shimmer {
+  animation: softPulse 3.4s var(--motion-ease) infinite;
+}
+[data-reduce-motion='true'] .tissue-anim {
+  animation: none !important;
+}

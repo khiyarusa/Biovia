@@ -970,5 +970,9 @@
   "layer.muscular": "Muscle",
   "layer.skeleton": "Skeleton",
   "layer.organs": "Organs",
-  "part.tellMore": "Tell me more"
+  "part.tellMore": "Tell me more",
+  "explore.sectionTissue": "Tissue lab",
+  "tissue.typeLabel": "Tissue types",
+  "tissue.glyphs": "Illustrative cell glyphs",
+  "tissue.didYouKnow": "Tissue fact"
 }
