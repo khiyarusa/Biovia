@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { Tabs } from '@/design/components';
+import { AmbientLife } from '@/design/AmbientLife';
 import { PhotosynthesisTab } from './PhotosynthesisTab';
 import { GrowthTab } from './GrowthTab';
 import { StomataTab } from './StomataTab';
@@ -13,7 +14,8 @@ export function PlantsLab() {
   const { t } = useI18n();
   const [tab, setTab] = useState<PlantTab>('photosynthesis');
   return (
-    <section className="cell-explorer" data-testid="plants-lab">
+    <section className="scene-v2 scene-plants cell-explorer" data-testid="plants-lab">
+      <AmbientLife scene="plants" />
       <Tabs
         label={t('plant.tabs')}
         value={tab}

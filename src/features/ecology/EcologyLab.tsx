@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { emitAppEvent } from '@/lib/events';
 import { useI18n } from '@/lib/i18n';
+import { AmbientLife } from '@/design/AmbientLife';
 import { Button, Panel, Slider, Tabs } from '@/design/components';
 import { SPECIES, speciesById } from '@/content/ecology';
 import {
@@ -84,7 +85,8 @@ export function EcologyLab() {
       .join(' ');
 
   return (
-    <section className="cell-explorer" data-testid="ecology-lab">
+    <section className="scene-v2 scene-ecology cell-explorer" data-testid="ecology-lab">
+      <AmbientLife scene="ecology" />
       <Tabs
         label={t('eco.tabs')}
         value={tab}

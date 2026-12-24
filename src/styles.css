@@ -1137,3 +1137,112 @@ button:hover:not([disabled]) {
 [data-reduce-motion='true'] .fold-protein {
   animation: none !important;
 }
+
+/* Stage 55 v2 scene graphics language for SVG labs: fog/glow + ambient life */
+.scene-v2 {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.1rem;
+}
+.scene-v2::before,
+.scene-v2::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.scene-v2::before {
+  opacity: 0.55;
+}
+.scene-micro::before {
+  background:
+    radial-gradient(circle at 18% 12%, #14b8a633, transparent 55%),
+    radial-gradient(circle at 82% 78%, #6366f133, transparent 55%);
+}
+.scene-plants::before {
+  background:
+    radial-gradient(circle at 20% 10%, #fde68a55, transparent 52%),
+    radial-gradient(circle at 80% 82%, #86efac44, transparent 55%);
+}
+.scene-ecology::before {
+  background:
+    radial-gradient(circle at 30% 10%, #38bdf844, transparent 58%),
+    radial-gradient(circle at 76% 86%, #0d94883d, transparent 58%);
+}
+.scene-evolution::before {
+  background:
+    radial-gradient(circle at 24% 16%, #a78bfa44, transparent 56%),
+    radial-gradient(circle at 80% 84%, #f0abfc33, transparent 56%);
+}
+.scene-v2 > * {
+  position: relative;
+  z-index: 1;
+}
+.ambient-life {
+  position: absolute !important;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: 0 !important;
+  pointer-events: none;
+  opacity: 0.6;
+}
+@keyframes ambientDrift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(2.4px, -3px);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.15;
+  }
+}
+.ambient-dot {
+  animation: ambientDrift 9s var(--motion-ease) infinite;
+}
+@keyframes plantRay {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+@keyframes treePulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.plant-sun {
+  animation: softPulse 3.2s var(--motion-ease) infinite;
+}
+.plant-ray {
+  animation: plantRay 2.6s var(--motion-ease) infinite;
+}
+.plant-leaf {
+  animation: plantRay 3.8s var(--motion-ease) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tree-node {
+  animation: treePulse 3s var(--motion-ease) infinite;
+}
+[data-reduce-motion='true'] .ambient-dot,
+[data-reduce-motion='true'] .plant-sun,
+[data-reduce-motion='true'] .plant-ray,
+[data-reduce-motion='true'] .plant-leaf,
+[data-reduce-motion='true'] .tree-node {
+  animation: none !important;
+}

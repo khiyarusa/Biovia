@@ -199,7 +199,7 @@ export function TreeTab() {
               />
             );
           })}
-          {positioned.map((n) => {
+          {positioned.map((n, i) => {
             const isCommon = common.includes(n.id);
             const isA = n.id === groupA;
             const isB = n.id === groupB;
@@ -207,7 +207,14 @@ export function TreeTab() {
             const showLabel = showAllLabels || n.depth <= showDepth || isA || isB || isCommon;
             return (
               <g key={n.id} data-testid={`tree-node-${n.id}`}>
-                <circle cx={n.x} cy={n.y} r={isA || isB ? 9 : 6} fill={fill} />
+                <circle
+                  className="tree-node"
+                  style={{ animationDelay: `${(i % 8) * 0.35}s` }}
+                  cx={n.x}
+                  cy={n.y}
+                  r={isA || isB ? 9 : 6}
+                  fill={fill}
+                />
                 {isA && <circle cx={n.x} cy={n.y} r={13} fill="none" stroke="#2563eb" />}
                 {isB && <rect x={n.x + 12} y={n.y - 4} width={8} height={8} fill="#0d9488" />}
                 {showLabel && (

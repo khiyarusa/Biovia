@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { Tabs } from '@/design/components';
+import { AmbientLife } from '@/design/AmbientLife';
 import { BacteriaTab } from './BacteriaTab';
 import { VirusTab } from './VirusTab';
 import { ResistanceTab } from './ResistanceTab';
@@ -13,7 +14,8 @@ export function MicroLab() {
   const { t } = useI18n();
   const [tab, setTab] = useState<MicroTab>('bacteria');
   return (
-    <section className="cell-explorer" data-testid="micro-lab">
+    <section className="scene-v2 scene-micro cell-explorer" data-testid="micro-lab">
+      <AmbientLife scene="micro" />
       <Tabs
         label={t('micro.tabs')}
         value={tab}

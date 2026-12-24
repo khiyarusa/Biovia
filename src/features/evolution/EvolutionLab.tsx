@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useI18n } from '@/lib/i18n';
 import { Tabs } from '@/design/components';
+import { AmbientLife } from '@/design/AmbientLife';
 import { SelectionTab } from './SelectionTab';
 import { SpeciationTab } from './SpeciationTab';
 import { TreeTab } from './TreeTab';
@@ -13,7 +14,8 @@ export function EvolutionLab() {
   const { t } = useI18n();
   const [tab, setTab] = useState<EvoTab>('selection');
   return (
-    <section className="cell-explorer" data-testid="evolution-lab">
+    <section className="scene-v2 scene-evolution cell-explorer" data-testid="evolution-lab">
+      <AmbientLife scene="evolution" />
       <Tabs
         label={t('evo.tabs')}
         value={tab}

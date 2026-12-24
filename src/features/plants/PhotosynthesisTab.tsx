@@ -84,6 +84,46 @@ export function PhotosynthesisTab() {
       </div>
       <h3>{t('plant.photo.graph')}</h3>
       <svg
+        className="plant-light-play"
+        viewBox="0 0 300 70"
+        role="img"
+        aria-label={t('plant.photo.title')}
+        style={{ inlineSize: '100%', maxBlockSize: '5rem' }}
+      >
+        <circle cx="42" cy="35" r="16" fill="#fbbf24" className="plant-sun" />
+        {Array.from({ length: 6 }, (_, i) => (
+          <line
+            key={i}
+            className="plant-ray"
+            style={{ animationDelay: `${i * 0.25}s`, transformOrigin: '42px 35px' }}
+            x1={42 + Math.cos((i / 6) * Math.PI * 2) * 22}
+            y1={35 + Math.sin((i / 6) * Math.PI * 2) * 22}
+            x2={42 + Math.cos((i / 6) * Math.PI * 2) * 32}
+            y2={35 + Math.sin((i / 6) * Math.PI * 2) * 32}
+            stroke="#f59e0b"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        ))}
+        <path
+          d="M150 58 Q210 18 276 44"
+          fill="none"
+          stroke="#22c55e"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
+        <ellipse
+          cx="220"
+          cy="34"
+          rx="18"
+          ry="10"
+          fill="#86efac"
+          stroke="#15803d"
+          strokeWidth="2"
+          className="plant-leaf"
+        />
+      </svg>
+      <svg
         viewBox="0 0 300 120"
         role="img"
         aria-label={t('plant.photo.graph')}
