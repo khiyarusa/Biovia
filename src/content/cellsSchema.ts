@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 const localized = z.object({ en: z.string().min(1), fa: z.string().min(1) });
 const label = z.enum(['Verified fact', 'Simplification', 'Illustrative', 'Estimate']);
-const cellTypeIds = ['animal', 'plant', 'bacteria'] as const;
+const cellTypeIds = ['animal', 'plant', 'bacteria', 'neuron', 'muscle', 'red-blood'] as const;
 
 export const organelleSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -14,7 +14,14 @@ export const organelleSchema = z.object({
   }),
   funFact: localized,
   color: z.string().min(3),
-  presentIn: z.object({ animal: z.boolean(), plant: z.boolean(), bacteria: z.boolean() }),
+  presentIn: z.object({
+    animal: z.boolean(),
+    plant: z.boolean(),
+    bacteria: z.boolean(),
+    neuron: z.boolean(),
+    muscle: z.boolean(),
+    'red-blood': z.boolean(),
+  }),
   note: localized.optional(),
 });
 
@@ -29,7 +36,7 @@ export const cellTypeSchema = z.object({
     source: z.string().min(3),
   }),
   summary: localized,
-  shape: z.enum(['round', 'boxy', 'rod']),
+  shape: z.enum(['round', 'boxy', 'rod', 'star', 'fiber', 'disc']),
 });
 
 export const misconceptionSchema = z.object({
@@ -49,7 +56,7 @@ export function validateCellData(raw: {
   const cellTypes = z.array(cellTypeSchema).parse(raw.cellTypes);
   const organelles = z.array(organelleSchema).parse(raw.organelles);
   const misconceptions = z.array(misconceptionSchema).parse(raw.misconceptions);
-  if (cellTypes.length !== 3) throw new Error('Expected three cell types');
+  if (cellTypes.length !== 6) throw new Error('Expected six cell types');
   for (const ct of cellTypes)
     if (ct.sizeRange.max < ct.sizeRange.min)
       throw new Error(`Cell type ${ct.id} has bad size range`);

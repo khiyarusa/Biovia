@@ -935,3 +935,52 @@ button:hover:not([disabled]) {
 [data-reduce-motion='true'] .tissue-anim {
   animation: none !important;
 }
+
+/* Stage 52 cell lab: membrane shimmer, cytoplasm flow, cytoskeleton, transport gates */
+@keyframes cellCytoDrift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate(12px, -10px);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+}
+@keyframes cellCytoDash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes transportGate {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+.cell-lipid {
+  animation: softPulse 3.2s var(--motion-ease) infinite;
+}
+.cell-cytoplasm {
+  animation: cellCytoDrift 6s var(--motion-ease) infinite;
+}
+.cell-cyto {
+  stroke-dasharray: 8 6;
+  animation: cellCytoDash 2.4s linear infinite;
+}
+.transport-gate {
+  animation: transportGate 1.5s var(--motion-ease) infinite;
+}
+[data-reduce-motion='true'] .cell-lipid,
+[data-reduce-motion='true'] .cell-cytoplasm,
+[data-reduce-motion='true'] .cell-cyto,
+[data-reduce-motion='true'] .transport-gate {
+  animation: none !important;
+}

@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { useSettings } from '@/features/settings/useSettings';
+import { pickInitialTier, QUALITY_PRESETS } from '@/features/quality/quality';
 import { useI18n } from '@/lib/i18n';
 import { Button, Panel, Slider, Tabs, Tooltip } from '@/design/components';
 import {
@@ -56,6 +58,14 @@ const honestyKey = (label: string) =>
 
 export function CellExplorer() {
   const { t, locale } = useI18n();
+  const settings = useSettings();
+  const tier =
+    settings.quality === 'auto'
+      ? pickInitialTier({ prefersReducedMotion: settings.reduceMotion })
+      : settings.quality;
+  const density = QUALITY_PRESETS[tier].labelDensity;
+  const lipidCount = Math.max(8, Math.round(density * 24));
+  const cytoDots = Math.max(4, Math.round(density * 16));
   const [cellType, setCellType] = useState<CellTypeId>('animal');
   const [selectedId, setSelectedId] = useState<string>('nucleus');
   const [cutaway, setCutaway] = useState(true);
@@ -71,13 +81,14 @@ export function CellExplorer() {
   const present = useMemo(() => ORGANELLES.filter((o) => o.presentIn[cellType]), [cellType]);
   const selected =
     ORGANELLES.find((o) => o.id === selectedId && o.presentIn[cellType]) ?? present[0]!;
+  const hasWall = cellType === 'plant' || cellType === 'bacteria';
   const inputs: TransportInputs = {
     mode,
     outside,
     inside,
     tonicity,
     atp,
-    hasCellWall: cellType !== 'animal',
+    hasCellWall: hasWall,
   };
   const result = simulateTransport(inputs);
   const myth = MISCONCEPTIONS.find((m) => m.organelleId === selected.id);
@@ -204,6 +215,174 @@ export function CellExplorer() {
                   onClick={() => choose('cell-wall')}
                 />
               )}
+              {cellType === 'neuron' && (
+                <g
+                  onClick={() => choose('membrane')}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={labelOf(
+                    present.find((o) => o.id === 'membrane')!,
+                    locale,
+                  )}
+                >
+                  {[0, 1, 2, 3, 4, 5].map((i) => {
+                    const a = (i / 6) * Math.PI * 2;
+                    return (
+                      <line
+                        key={i}
+                        x1={140 + Math.cos(a) * 44}
+                        y1={150 + Math.sin(a) * 44}
+                        x2={140 + Math.cos(a) * 86}
+                        y2={150 + Math.sin(a) * 86}
+                        stroke="#a78bfa"
+                        strokeWidth="7"
+                        strokeLinecap="round"
+                      />
+                    );
+                  })}
+                  <line
+                    x1="190"
+                    y1="150"
+                    x2="380"
+                    y2="150"
+                    stroke="#8b5cf6"
+                    strokeWidth="14"
+                    strokeLinecap="round"
+                  />
+                  {[0, 1, 2, 3].map((k) => (
+                    <rect
+                      key={k}
+                      x={218 + k * 40}
+                      y="140"
+                      width="30"
+                      height="20"
+                      rx="9"
+                      fill="#ddd6fe"
+                      stroke="#7c3aed"
+                      strokeWidth="1.5"
+                    />
+                  ))}
+                  <circle
+                    cx="140"
+                    cy="150"
+                    r="52"
+                    fill="#f5f3ff"
+                    stroke="#8b5cf6"
+                    strokeWidth="7"
+                  />
+                </g>
+              )}
+              {cellType === 'muscle' && (
+                <g
+                  onClick={() => choose('membrane')}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={labelOf(
+                    present.find((o) => o.id === 'membrane')!,
+                    locale,
+                  )}
+                >
+                  <rect
+                    x="40"
+                    y="96"
+                    width="340"
+                    height="108"
+                    rx="52"
+                    fill="#fecaca"
+                    stroke="#f87171"
+                    strokeWidth="9"
+                  />
+                  {Array.from({ length: 11 }, (_, k) => (
+                    <line
+                      key={k}
+                      x1={70 + k * 28}
+                      y1="104"
+                      x2={70 + k * 28}
+                      y2="196"
+                      stroke="#fee2e2"
+                      strokeWidth="3"
+                    />
+                  ))}
+                </g>
+              )}
+              {cellType === 'red-blood' && (
+                <g
+                  onClick={() => choose('membrane')}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={labelOf(
+                    present.find((o) => o.id === 'membrane')!,
+                    locale,
+                  )}
+                >
+                  <ellipse
+                    cx="210"
+                    cy="150"
+                    rx="155"
+                    ry="100"
+                    fill="#fca5a5"
+                    stroke="#ef4444"
+                    strokeWidth="9"
+                  />
+                  <ellipse cx="210" cy="150" rx="92" ry="52" fill="#f87171" opacity="0.75" />
+                  <ellipse cx="210" cy="150" rx="66" ry="36" fill="#fecaca" opacity="0.9" />
+                </g>
+              )}
+              {/* Shimmering phospholipid membrane ring (tier-capped heads + tails). */}
+              {(() => {
+                const ring: Record<CellTypeId, [number, number]> = {
+                  animal: [162, 108],
+                  plant: [150, 95],
+                  bacteria: [145, 62],
+                  neuron: [52, 52],
+                  muscle: [170, 55],
+                  'red-blood': [155, 100],
+                };
+                const [rx, ry] = ring[cellType];
+                return Array.from({ length: lipidCount }, (_, i) => {
+                  const a = (i / lipidCount) * Math.PI * 2;
+                  const x = 210 + Math.cos(a) * rx;
+                  const y = 150 + Math.sin(a) * ry;
+                  return (
+                    <g
+                      key={`lipid-${i}`}
+                      className="cell-lipid"
+                      style={{ animationDelay: `${(i % 8) * 0.3}s` }}
+                    >
+                      <line
+                        x1={x}
+                        y1={y}
+                        x2={x - Math.cos(a) * 12}
+                        y2={y - Math.sin(a) * 12}
+                        stroke="#60a5fa"
+                        strokeWidth="2"
+                        opacity="0.75"
+                      />
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="4"
+                        fill="#bfdbfe"
+                        stroke="#2563eb"
+                        strokeWidth="1.4"
+                      />
+                    </g>
+                  );
+                });
+              })()}
+              {/* Flowing cytoplasm motes. */}
+              {Array.from({ length: cytoDots }, (_, i) => (
+                <circle
+                  key={`cyto-${i}`}
+                  className="cell-cytoplasm"
+                  style={{ animationDelay: `${(i % 6) * 0.7}s` }}
+                  cx={80 + ((i * 67) % 260)}
+                  cy={80 + ((i * 47) % 150)}
+                  r={2 + (i % 3)}
+                  fill="#38bdf8"
+                  opacity="0.35"
+                />
+              ))}
               {(cellType === 'animal' || cellType === 'plant') && (
                 <ellipse
                   cx="210"
@@ -246,6 +425,7 @@ export function CellExplorer() {
                     {[0, 1, 2, 3, 4].map((i) => (
                       <line
                         key={i}
+                        className="cell-cyto"
                         x1={80 + i * 55}
                         y1={60}
                         x2={120 + i * 55}
@@ -701,6 +881,17 @@ export function CellExplorer() {
               stroke={cellType === 'plant' ? '#84cc16' : '#60a5fa'}
               strokeWidth="4"
             />
+            <g className="transport-gate" style={{ transformOrigin: '55px 45px' }}>
+              <rect x="49" y="30" width="12" height="12" rx="4" fill="#6366f1" />
+              <rect x="49" y="48" width="12" height="12" rx="4" fill="#6366f1" />
+            </g>
+            <g
+              className="transport-gate"
+              style={{ transformOrigin: '165px 45px', animationDelay: '0.6s' }}
+            >
+              <rect x="159" y="30" width="12" height="12" rx="4" fill="#6366f1" />
+              <rect x="159" y="48" width="12" height="12" rx="4" fill="#6366f1" />
+            </g>
             {Array.from({ length: 5 }, (_, i) => (
               <circle
                 key={i}

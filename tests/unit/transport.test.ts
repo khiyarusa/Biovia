@@ -4,13 +4,13 @@ import { CELL_TYPES, MISCONCEPTIONS, ORGANELLES } from '@/content/cells';
 import { validateCellData } from '@/content/cellsSchema';
 
 describe('cell content schema', () => {
-  it('validates all three cell types and 12 organelles', () => {
+  it('validates all six cell types and 12 organelles', () => {
     const parsed = validateCellData({
       cellTypes: CELL_TYPES,
       organelles: ORGANELLES,
       misconceptions: MISCONCEPTIONS,
     });
-    expect(parsed.cellTypes).toHaveLength(3);
+    expect(parsed.cellTypes).toHaveLength(6);
     expect(parsed.organelles.length).toBeGreaterThanOrEqual(12);
   });
   it('plant cells have mitochondria while bacteria do not', () => {
@@ -18,6 +18,8 @@ describe('cell content schema', () => {
     expect(mito.presentIn.plant).toBe(true);
     expect(mito.presentIn.animal).toBe(true);
     expect(mito.presentIn.bacteria).toBe(false);
+    expect(mito.presentIn.neuron).toBe(true);
+    expect(mito.presentIn['red-blood']).toBe(false);
   });
   it('rejects duplicate organelles', () => {
     const dup = [...ORGANELLES, ORGANELLES[0]!];

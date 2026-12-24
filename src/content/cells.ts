@@ -1,4 +1,4 @@
-export type CellTypeId = 'animal' | 'plant' | 'bacteria';
+export type CellTypeId = 'animal' | 'plant' | 'bacteria' | 'neuron' | 'muscle' | 'red-blood';
 export type CellLabel = 'Verified fact' | 'Simplification' | 'Illustrative' | 'Estimate';
 
 export interface Organelle {
@@ -17,7 +17,7 @@ export interface CellTypeInfo {
   name: { en: string; fa: string };
   sizeRange: { min: number; max: number; unit: string; label: CellLabel; source: string };
   summary: { en: string; fa: string };
-  shape: 'round' | 'boxy' | 'rod';
+  shape: 'round' | 'boxy' | 'rod' | 'star' | 'fiber' | 'disc';
 }
 
 export interface Misconception {
@@ -63,6 +63,36 @@ export const CELL_TYPES: CellTypeInfo[] = [
       fa: 'سلولی کوچک بدون هسته؛ DNA آن در سیتوپلاسم قرار دارد.',
     },
   },
+  {
+    id: 'neuron',
+    name: { en: 'Neuron', fa: 'نورون' },
+    shape: 'star',
+    sizeRange: { min: 4, max: 100, unit: 'µm', label: 'Estimate', source: SRC_ALBERTS },
+    summary: {
+      en: 'A signalling cell with branching dendrites and a long axon that carries impulses away.',
+      fa: 'سلولی پیام‌رسان با دندریت‌های شاخه‌دار و آکسونی بلند که پیام‌ها را دور می‌کند.',
+    },
+  },
+  {
+    id: 'muscle',
+    name: { en: 'Muscle cell', fa: 'سلول ماهیچه‌ای' },
+    shape: 'fiber',
+    sizeRange: { min: 10, max: 100, unit: 'µm', label: 'Estimate', source: SRC_BIO },
+    summary: {
+      en: 'A long fiber packed with contractile filaments; it shortens when it contracts.',
+      fa: 'فیبری بلند پر از رشته‌های انقباضی؛ هنگام انقباض کوتاه می‌شود.',
+    },
+  },
+  {
+    id: 'red-blood',
+    name: { en: 'Red blood cell', fa: 'گلبول قرمز' },
+    shape: 'disc',
+    sizeRange: { min: 6, max: 8, unit: 'µm', label: 'Estimate', source: SRC_ALBERTS },
+    summary: {
+      en: 'A biconcave disc packed with hemoglobin; mature human red blood cells have no nucleus.',
+      fa: 'دیسکی دوطرف‌فرورفته پر از هموگلوبین؛ گلبول‌های قرمز بالغ انسان هسته ندارند.',
+    },
+  },
 ];
 
 export const ORGANELLES: Organelle[] = [
@@ -81,7 +111,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'The nucleus has pores that let molecules move in and out.',
       fa: 'هسته منفذهایی دارد که رفت‌وآمد مولکول‌ها را ممکن می‌کند.',
     },
-    presentIn: { animal: true, plant: true, bacteria: false },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: false,
+      neuron: true,
+      muscle: true,
+      'red-blood': false,
+    },
     note: {
       en: 'Bacteria have no nucleus; their DNA lies in a region called the nucleoid.',
       fa: 'باکتری‌ها هسته ندارند؛ DNA آن‌ها در ناحیه‌ای به نام نوکلئوئید است.',
@@ -102,7 +139,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'They have their own small DNA and divide inside the cell.',
       fa: 'آن‌ها DNA کوچک خودشان را دارند و درون سلول تقسیم می‌شوند.',
     },
-    presentIn: { animal: true, plant: true, bacteria: false },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: false,
+      neuron: true,
+      muscle: true,
+      'red-blood': false,
+    },
   },
   {
     id: 'ribosome',
@@ -119,7 +163,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'Ribosomes are found in every cell type, including bacteria.',
       fa: 'ریبوزوم‌ها در همهٔ انواع سلول، از جمله باکتری‌ها، وجود دارند.',
     },
-    presentIn: { animal: true, plant: true, bacteria: true },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: true,
+      neuron: true,
+      muscle: true,
+      'red-blood': false,
+    },
   },
   {
     id: 'er',
@@ -136,7 +187,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'Rough ER is studded with ribosomes; smooth ER is not.',
       fa: 'شبکهٔ آندوپلاسمی زبر ریبوزوم دارد؛ شبکهٔ صاف ندارد.',
     },
-    presentIn: { animal: true, plant: true, bacteria: false },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: false,
+      neuron: true,
+      muscle: true,
+      'red-blood': false,
+    },
   },
   {
     id: 'golgi',
@@ -153,7 +211,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'It looks like a stack of flattened pouches.',
       fa: 'شبیه دسته‌ای از کیسه‌های پهن‌شده است.',
     },
-    presentIn: { animal: true, plant: true, bacteria: false },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: false,
+      neuron: true,
+      muscle: true,
+      'red-blood': false,
+    },
   },
   {
     id: 'lysosome',
@@ -170,7 +235,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'It keeps digestive enzymes safely inside a membrane.',
       fa: 'آنزیم‌های گوارشی را با خیال راحت داخل یک غشا نگه می‌دارد.',
     },
-    presentIn: { animal: true, plant: true, bacteria: false },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: false,
+      neuron: true,
+      muscle: true,
+      'red-blood': false,
+    },
   },
   {
     id: 'vacuole',
@@ -187,7 +259,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'A plant’s large central vacuole can take up most of the cell volume.',
       fa: 'واکوئل مرکزی بزرگ گیاه می‌تواند بیشتر حجم سلول را بگیرد.',
     },
-    presentIn: { animal: true, plant: true, bacteria: false },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: false,
+      neuron: false,
+      muscle: false,
+      'red-blood': false,
+    },
     note: {
       en: 'Animal cells have small vacuoles; the huge central vacuole is typical of plant cells.',
       fa: 'سلول‌های جانوری واکوئل‌های کوچک دارند؛ واکوئل مرکزی بسیار بزرگ ویژهٔ سلول گیاهی است.',
@@ -208,7 +287,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'Chlorophyll inside chloroplasts gives plants their green color.',
       fa: 'کلروفیل درون کلروپلاست‌ها رنگ سبز گیاهان را می‌سازد.',
     },
-    presentIn: { animal: false, plant: true, bacteria: false },
+    presentIn: {
+      animal: false,
+      plant: true,
+      bacteria: false,
+      neuron: false,
+      muscle: false,
+      'red-blood': false,
+    },
   },
   {
     id: 'cell-wall',
@@ -225,7 +311,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'Plant cell walls are made mostly of cellulose; bacterial walls use peptidoglycan.',
       fa: 'دیوارهٔ گیاهی بیشتر از سلولز و دیوارهٔ باکتری از پپتیدوگلیکان ساخته شده است.',
     },
-    presentIn: { animal: false, plant: true, bacteria: true },
+    presentIn: {
+      animal: false,
+      plant: true,
+      bacteria: true,
+      neuron: false,
+      muscle: false,
+      'red-blood': false,
+    },
   },
   {
     id: 'membrane',
@@ -242,7 +335,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'It is mainly a double layer of lipids with proteins embedded in it.',
       fa: 'عمدتاً دولایه‌ای از لیپیدها با پروتئین‌های جای‌گرفته در آن است.',
     },
-    presentIn: { animal: true, plant: true, bacteria: true },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: true,
+      neuron: true,
+      muscle: true,
+      'red-blood': true,
+    },
   },
   {
     id: 'cytoskeleton',
@@ -259,7 +359,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'Some fibres act like tracks that motor proteins walk along.',
       fa: 'برخی رشته‌ها مثل ریل‌اند و پروتئین‌های حرکتی روی آن‌ها راه می‌روند.',
     },
-    presentIn: { animal: true, plant: true, bacteria: true },
+    presentIn: {
+      animal: true,
+      plant: true,
+      bacteria: true,
+      neuron: true,
+      muscle: true,
+      'red-blood': true,
+    },
   },
   {
     id: 'flagellum',
@@ -276,7 +383,14 @@ export const ORGANELLES: Organelle[] = [
       en: 'Bacterial flagella work like a rotary motor; sperm flagella bend.',
       fa: 'تاژک باکتری مثل موتور چرخان کار می‌کند؛ تاژک اسپرم خم می‌شود.',
     },
-    presentIn: { animal: false, plant: false, bacteria: true },
+    presentIn: {
+      animal: false,
+      plant: false,
+      bacteria: true,
+      neuron: false,
+      muscle: false,
+      'red-blood': false,
+    },
     note: {
       en: 'Some animal sperm cells have a flagellum, but a typical animal body cell does not.',
       fa: 'برخی سلول‌های اسپرم جانوری تاژک دارند، اما سلول معمولی بدن جانوری ندارد.',
