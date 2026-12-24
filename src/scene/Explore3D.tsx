@@ -8,7 +8,13 @@ import { Fallback2D } from '@/scene/Fallback2D';
 import { LoadingSkeleton, ErrorState } from '@/design/states/States';
 import { Button, Panel, Progress, Slider, Toggle } from '@/design/components';
 import { Inspector } from '@/app/shell/Inspector';
-import { ATLAS_ITEMS, BODY_SYSTEMS, atlasItemById, type BodySystem } from '@/content/atlas';
+import {
+  ATLAS_ITEMS,
+  BODY_SYSTEMS,
+  atlasItemById,
+  type AtlasLayer,
+  type BodySystem,
+} from '@/content/atlas';
 import { GUIDED_TOURS } from '@/content/tours';
 import { loadSceneAsset } from '@/scene/assetPipeline';
 import { emitAppEvent } from '@/lib/events';
@@ -20,6 +26,7 @@ export default function Explore3D() {
   const engineRef = useRef<SceneEngine | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [system, setSystem] = useState<BodySystem | 'all'>('all');
+  const [layer, setLayer] = useState<AtlasLayer | 'all'>('all');
   const [showMore, setShowMore] = useState(false);
   const [panelOpen, setPanelOpen] = useState(true);
   const [explode, setExplode] = useState(0);
@@ -147,12 +154,13 @@ export default function Explore3D() {
   useEffect(() => {
     engineRef.current?.setViewState({
       system,
+      layer,
       explode,
       isolateId: isolate && selected ? selected : null,
       fadeOthers,
       xray,
     });
-  }, [system, explode, isolate, selected, fadeOthers, xray]);
+  }, [system, layer, explode, isolate, selected, fadeOthers, xray]);
 
   useEffect(() => {
     engineRef.current?.setSlice(sliceEnabled, slicePos);
@@ -308,6 +316,23 @@ export default function Explore3D() {
                   {stats?.tier ?? tier}
                 </p>
               </details>
+              <div
+                className="row"
+                role="group"
+                aria-label={t('layer.label')}
+                data-testid="layer-controls"
+              >
+                {(['all', 'skin', 'muscular', 'skeleton', 'organs'] as const).map((l) => (
+                  <Button
+                    key={l}
+                    variant={layer === l ? 'primary' : 'default'}
+                    onClick={() => setLayer(l)}
+                    aria-pressed={layer === l}
+                  >
+                    {t(`layer.${l}` as Parameters<typeof t>[0])}
+                  </Button>
+                ))}
+              </div>
               <Slider
                 label={t('view.explode')}
                 value={Math.round(explode * 100)}

@@ -1,11 +1,23 @@
 import * as THREE from 'three';
-import { ATLAS_ITEMS, BODY_SYSTEMS, type AtlasItem, type BodySystem } from '@/content/atlas';
-import { createPBRMaterial, disposePbrCache, fresnelShellMaterial } from '@/scene/materials';
+import {
+  ATLAS_ITEMS,
+  BODY_SYSTEMS,
+  type AtlasItem,
+  type AtlasLayer,
+  type BodySystem,
+} from '@/content/atlas';
+import {
+  createPBRMaterial,
+  disposePbrCache,
+  fresnelShellMaterial,
+  skinSubsurfaceMaterial,
+} from '@/scene/materials';
 import { createAmbientMotes, createBloodCells } from '@/scene/particles';
 import type { QualityTier } from '@/features/quality/quality';
 
 export interface BodyViewState {
   system: BodySystem | 'all';
+  layer: AtlasLayer | 'all';
   explode: number;
   isolateId: string | null;
   fadeOthers: boolean;
@@ -13,7 +25,14 @@ export interface BodyViewState {
 }
 
 export function defaultViewState(): BodyViewState {
-  return { system: 'all', explode: 0, isolateId: null, fadeOthers: false, xray: false };
+  return {
+    system: 'all',
+    layer: 'all',
+    explode: 0,
+    isolateId: null,
+    fadeOthers: false,
+    xray: false,
+  };
 }
 
 export interface PartEntry {
@@ -23,6 +42,7 @@ export interface PartEntry {
   material: THREE.MeshPhysicalMaterial;
   basePosition: THREE.Vector3;
   baseOpacity: number;
+  targetOpacity: number;
 }
 
 export interface BodySceneResult {
@@ -73,19 +93,47 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
   disposables.push(headGeo, headMat);
 
   const armMat = createPBRMaterial('skin', tier, 0x8fd3c1);
+  armMat.transparent = true;
+  headMat.transparent = true;
+  torsoMat.transparent = true;
   disposables.push(armMat);
+  const limbMeshes: THREE.Mesh[] = [];
+  const armMeshes: THREE.Mesh[] = [];
   for (const side of [-1, 1]) {
     const armGeo = new THREE.CapsuleGeometry(0.095, 0.62, 6, 12);
     const arm = new THREE.Mesh(armGeo, armMat);
     arm.position.set(side * 0.54, 1.15, 0);
     arm.rotation.z = side * -0.18;
+    arm.userData.baseRotZ = arm.rotation.z;
     group.add(arm);
+    limbMeshes.push(arm);
+    armMeshes.push(arm);
     disposables.push(armGeo);
     const legGeo = new THREE.CapsuleGeometry(0.13, 0.62, 6, 12);
     const leg = new THREE.Mesh(legGeo, armMat);
     leg.position.set(side * 0.2, 0.36, 0);
     group.add(leg);
+    limbMeshes.push(leg);
     disposables.push(legGeo);
+  }
+
+  // Approximate skin SSS rim shells only on high/ultra (skipped on weak tiers).
+  const skinShellMat = qualityLevel >= 3 ? skinSubsurfaceMaterial(1) : null;
+  const skinShells: THREE.Mesh[] = [];
+  if (skinShellMat) {
+    disposables.push(skinShellMat);
+    const torsoShell = new THREE.Mesh(bodyGeo, skinShellMat);
+    torsoShell.position.copy(torso.position);
+    torsoShell.scale.copy(torso.scale).multiplyScalar(1.035);
+    torsoShell.renderOrder = 2;
+    group.add(torsoShell);
+    skinShells.push(torsoShell);
+    const headShell = new THREE.Mesh(headGeo, skinShellMat);
+    headShell.position.copy(head.position);
+    headShell.scale.setScalar(1.05);
+    headShell.renderOrder = 2;
+    group.add(headShell);
+    skinShells.push(headShell);
   }
 
   for (const item of ATLAS_ITEMS) {
@@ -127,6 +175,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
       material: mat,
       basePosition,
       baseOpacity: item.layer === 'skin' ? 0.86 : 1,
+      targetOpacity: item.layer === 'skin' ? 0.86 : 1,
     });
     pickables.push(mesh);
     disposables.push(geo, mat);
@@ -158,25 +207,28 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
   const center = new THREE.Vector3(0, 1.1, 0);
   let currentState = defaultViewState();
 
+  let skinTargetOpacity = 0.86;
+  let skinVisible = true;
+
   const setViewState = (state: BodyViewState) => {
     currentState = state;
     for (const [id, entry] of parts) {
       const { item, mesh, lod, material } = entry;
       const matchesSystem =
         state.system === 'all' || item.layer === 'skin' || item.systems.includes(state.system);
+      const matchesLayer = state.layer === 'all' || item.layer === state.layer;
       const isolated = state.isolateId === null || state.isolateId === id;
-      const visible = matchesSystem && (state.isolateId === null || isolated || state.fadeOthers);
+      const visible =
+        matchesSystem && matchesLayer && (state.isolateId === null || isolated || state.fadeOthers);
       if (lod) lod.visible = visible;
       else mesh.visible = visible;
       material.wireframe = state.xray;
       material.transparent = true;
-      if (state.isolateId !== null && !isolated) {
-        material.opacity = state.fadeOthers ? 0.08 : 0;
-      } else if (state.xray) {
-        material.opacity = 0.28;
-      } else {
-        material.opacity = entry.baseOpacity;
-      }
+      let target = entry.baseOpacity;
+      if (!matchesLayer) target = 0;
+      else if (state.isolateId !== null && !isolated) target = state.fadeOthers ? 0.08 : 0;
+      else if (state.xray) target = 0.28;
+      entry.targetOpacity = target;
       material.needsUpdate = true;
       const offset = entry.basePosition
         .clone()
@@ -187,29 +239,70 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
         lod.children[1].position.copy(mesh.position);
       }
     }
+    const skinLayerMatch = state.layer === 'all' || state.layer === 'skin';
+    skinVisible = skinLayerMatch && (state.isolateId === null || state.isolateId === 'skin');
+    skinTargetOpacity =
+      !skinLayerMatch || (state.isolateId !== null && state.isolateId !== 'skin')
+        ? 0
+        : state.xray
+          ? 0.2
+          : 0.86;
     pickables.forEach((m) => {
       const id = String(m.userData.entityId ?? '');
-      if (id === 'skin') m.visible = state.isolateId === null || state.isolateId === 'skin';
+      if (id === 'skin') m.visible = skinVisible || skinTargetOpacity > 0.01;
     });
     torsoMat.wireframe = state.xray;
-    torsoMat.opacity = state.xray ? 0.2 : 0.86;
     torsoMat.transparent = true;
     torsoMat.needsUpdate = true;
+    headMat.wireframe = state.xray;
+    headMat.transparent = true;
+    armMat.wireframe = state.xray;
+    armMat.transparent = true;
+    skinShells.forEach((shell) => {
+      shell.visible = skinLayerMatch && (state.isolateId === null || state.isolateId === 'skin');
+    });
   };
 
+  let lastElapsed = 0;
   const update = (elapsed: number, nextTier: QualityTier, calm = false) => {
     if (nextTier !== lastTier) {
       lastTier = nextTier;
       blood.setCount(nextTier);
       motesBundle.setCount(nextTier);
     }
+    const delta = Math.max(0, Math.min(0.05, elapsed - lastElapsed));
+    lastElapsed = elapsed;
+    const blend = 1 - Math.exp(-delta * 9);
     // Reduced motion calms ambient drift: hold the shader clock at a static pose.
     if (!calm) motionTime = elapsed;
-    blood.setTime(calm ? 0 : motionTime);
-    motesBundle.setTime(calm ? 0 : motionTime);
-    if (!calm && currentState.isolateId === null && currentState.explode === 0) {
+    const t = calm ? 0 : motionTime;
+    blood.setTime(t);
+    motesBundle.setTime(t);
+    // Smooth layer/isolate opacity transitions.
+    for (const entry of parts.values()) {
+      entry.material.opacity += (entry.targetOpacity - entry.material.opacity) * blend;
+    }
+    for (const mat of [torsoMat, headMat, armMat]) {
+      mat.opacity += (skinTargetOpacity - mat.opacity) * blend;
+    }
+    // Living idle: breathing chest, subtle posture sway and heartbeat pulse.
+    const breath = Math.sin(t * 1.15) * 0.012;
+    torso.scale.set(1 + breath * 0.45, 1 + breath, 0.72 + breath * 0.45);
+    head.position.y = 1.78 + breath * 0.35;
+    armMeshes.forEach((arm, i) => {
+      arm.rotation.z = Number(arm.userData.baseRotZ ?? 0) + Math.sin(t * 0.8 + i * 1.7) * 0.008;
+    });
+    group.rotation.y = Math.sin(t * 0.16) * 0.012;
+    if (skinShells[0]) {
+      skinShells[0].scale
+        .set(1 + breath * 0.45, 1 + breath, 0.72 + breath * 0.45)
+        .multiplyScalar(1.035);
+      skinShells[0].position.y = 1.1 + breath * 0.06;
+    }
+    if (skinShells[1]) skinShells[1].position.y = head.position.y;
+    if (currentState.isolateId === null && currentState.explode === 0) {
       const heart = parts.get('heart');
-      if (heart) heart.mesh.rotation.x = Math.sin(motionTime * 2.2) * 0.03;
+      if (heart) heart.mesh.rotation.x = Math.sin(t * 2.2) * 0.03;
     }
   };
 

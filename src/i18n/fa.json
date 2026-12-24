@@ -963,5 +963,11 @@
   "help.verified": "تأییدشده در این نسخه",
   "help.simplified": "ساده‌شده یا تصویری",
   "help.limits": "محدودیت‌های شناخته‌شده",
-  "settings.postEffects": "پس‌پردازش سینمایی"
+  "settings.postEffects": "پس‌پردازش سینمایی",
+  "layer.all": "همهٔ لایه‌ها",
+  "layer.label": "لایه‌های بدن",
+  "layer.skin": "پوست",
+  "layer.muscular": "عضله",
+  "layer.skeleton": "اسکلت",
+  "layer.organs": "اندام‌ها"
 }

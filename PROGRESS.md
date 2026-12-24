@@ -319,6 +319,7 @@ For whoever picks this up next, human or agent.
 | 46 | Cinematic lighting | done | `docs/stage-reports/stage-46.md`, `docs/screenshots/stage-46/`, `docs/perf/stage-46.json`, 201 unit pass, CI green on stage commit |
 | 47 | Post-processing chain | done | `docs/stage-reports/stage-47.md`, `docs/screenshots/stage-47/`, `docs/perf/stage-47.json`, 204 unit pass, CI green on stage commit |
 | 48 | Particles & instanced life | done | `docs/stage-reports/stage-48.md`, `docs/screenshots/stage-48/`, `docs/perf/stage-48.json`, 209 unit pass, CI green on stage commit |
+| 49 | Body scale skin SSS & living idle | done | `docs/stage-reports/stage-49.md`, `docs/screenshots/stage-49/`, `docs/perf/stage-49.json`, 212 unit pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -416,6 +417,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 46 | `docs/stage-reports/stage-46.md`, `docs/screenshots/stage-46/`, `docs/perf/stage-46.json` | SwiftShader + 4x CPU: high 1.6 fps (26,561 tris/55 draws) / potato 6.5 fps (25,292 tris/24 draws) | Per-tier lighting rig, fog, soft shadows, shafts, exposure adaptation; 201 unit pass |
 | 2026-12-24 | 47 | `docs/stage-reports/stage-47.md`, `docs/screenshots/stage-47/`, `docs/perf/stage-47.json` | SwiftShader + 4x CPU: high post-on 0.7 fps / post-off 2.2 fps / potato 6.1 fps | DOF+bloom+FXAA+grade chain, env probe, postEffects toggle, disable order; 204 unit pass |
 | 2026-12-24 | 48 | `docs/stage-reports/stage-48.md`, `docs/screenshots/stage-48/`, `docs/perf/stage-48.json` | SwiftShader + 4x CPU: high 0.8 fps (53,108 tris/98 draws) / potato 7 fps (14,540 tris/25 draws) | GPU-animated instanced blood cells + motes, static matrices, visibility/offscreen pause, calm motion; 209 unit pass |
+| 2026-12-24 | 49 | `docs/stage-reports/stage-49.md`, `docs/screenshots/stage-49/`, `docs/perf/stage-49.json` | SwiftShader + 4x CPU: high 0.8 fps (57,572 tris/102 draws) / potato 6.5 fps (14,540 tris/25 draws) | Skin SSS rim approximation, layer fade transitions + layer chips, breathing/posture idle; 212 unit pass |
 
 ## Decision summary
 

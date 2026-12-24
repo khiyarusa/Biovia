@@ -963,5 +963,11 @@
   "help.verified": "Verified in this release",
   "help.simplified": "Simplified or illustrative",
   "help.limits": "Known limits",
-  "settings.postEffects": "Cinematic post-processing"
+  "settings.postEffects": "Cinematic post-processing",
+  "layer.all": "All layers",
+  "layer.label": "Body layers",
+  "layer.skin": "Skin",
+  "layer.muscular": "Muscle",
+  "layer.skeleton": "Skeleton",
+  "layer.organs": "Organs"
 }

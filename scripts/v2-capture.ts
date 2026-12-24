@@ -291,6 +291,25 @@ try {
         theme: 'dark',
         quality: 'ultra',
       },
+      {
+        name: 'body-layers-muscle-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'high',
+        act: async (p) => {
+          await p.getByRole('button', { name: 'More', exact: true }).click();
+          await p.getByRole('button', { name: 'Muscle', exact: true }).click();
+          await p.waitForTimeout(500);
+        },
+      },
+      {
+        name: 'body-high-fa',
+        url: exploreUrl('body', 'fa'),
+        lang: 'fa',
+        theme: 'light',
+        quality: 'high',
+      },
     ],
     '50': [
       {

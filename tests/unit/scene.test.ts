@@ -11,7 +11,7 @@ import {
 } from '@/scene/cameraRig';
 import { loadSceneAsset } from '@/scene/assetPipeline';
 import { detectCapabilities } from '@/scene/capabilities';
-import { buildBodyScene } from '@/scene/bodyModel';
+import { buildBodyScene, defaultViewState } from '@/scene/bodyModel';
 import { shouldPauseFrame } from '@/scene/particles';
 import { QUALITY_PRESETS } from '@/features/quality/quality';
 
@@ -146,6 +146,50 @@ describe('ambient particles and instanced life', () => {
     body.update(9.0, 'medium', true);
     // Calm mode keeps the shared shader clock at zero and never mutates CPU buffers.
     expect(Array.from(positions.array.slice(0, 6))).toEqual(Array.from(before));
+    body.dispose();
+  });
+});
+
+describe('body scale skin and living idle', () => {
+  it('adds skin SSS rim shells only on high/ultra tiers', () => {
+    const high = buildBodyScene('high');
+    const highShells = high.group.children.filter(
+      (c) => (c as THREE.Mesh).renderOrder === 2,
+    ).length;
+    expect(highShells).toBe(2);
+    high.dispose();
+    const potato = buildBodyScene('potato');
+    const potatoShells = potato.group.children.filter(
+      (c) => (c as THREE.Mesh).renderOrder === 2,
+    ).length;
+    expect(potatoShells).toBe(0);
+    potato.dispose();
+  });
+
+  it('fades non-matching layers smoothly to zero opacity', () => {
+    const body = buildBodyScene('high');
+    const heart = body.parts.get('heart')!;
+    body.setViewState({ ...defaultViewState(), layer: 'skin' });
+    expect(heart.targetOpacity).toBe(0);
+    for (let i = 0; i < 40; i++) body.update(i * 0.05, 'high');
+    expect(heart.material.opacity).toBeLessThan(0.2);
+    body.setViewState({ ...defaultViewState(), layer: 'organs' });
+    for (let i = 40; i < 120; i++) body.update(i * 0.05, 'high');
+    expect(heart.material.opacity).toBeGreaterThan(0.8);
+    body.dispose();
+  });
+
+  it('breathes when motion is allowed and holds still when reduced motion calms it', () => {
+    const body = buildBodyScene('high');
+    const torso = body.group.children.find((c) => c.userData.entityId === 'skin') as THREE.Mesh;
+    body.update(0.4, 'high', false);
+    const breathing = torso.scale.y;
+    expect(Math.abs(breathing - 1)).toBeGreaterThan(0.001);
+    body.update(9.2, 'high', true);
+    const paused = torso.scale.y;
+    body.update(12.7, 'high', true);
+    expect(torso.scale.y).toBe(paused);
+    expect(paused).toBeCloseTo(1, 3);
     body.dispose();
   });
 });

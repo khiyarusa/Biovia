@@ -395,6 +395,7 @@ export class SceneEngine {
       const entry = this.body.parts.get(id);
       if (entry && ((entry.lod && !entry.lod.visible) || (!entry.lod && !entry.mesh.visible)))
         continue;
+      if (entry && entry.material.opacity < 0.15) continue;
       this.opts.onSelect(id);
       return;
     }

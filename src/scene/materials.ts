@@ -354,6 +354,44 @@ export function fresnelShellMaterial(color: number): THREE.ShaderMaterial {
   });
 }
 
+/**
+ * Approximate subsurface scattering for skin: an additive warm rim shell that
+ * brightens grazing angles where light scatters through tissue. Not a real
+ * diffusion/SSS shader; labelled `[Simplification]` in the stage report and
+ * skipped on weak tiers to save a draw call.
+ */
+export function skinSubsurfaceMaterial(strength = 1): THREE.ShaderMaterial | null {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      rimColor: { value: new THREE.Color(0xffb59a) },
+      strength: { value: strength },
+    },
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        vNormal = normalize(normalMatrix * normal);
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vView = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 rimColor;
+      uniform float strength;
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        float rim = pow(1.0 - max(dot(vNormal, vView), 0.0), 2.2);
+        gl_FragColor = vec4(rimColor * rim, rim * 0.55 * strength);
+      }
+    `,
+  });
+}
+
 export function disposeMaterial(mat: THREE.Material): void {
   mat.dispose();
 }
