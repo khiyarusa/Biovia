@@ -97,6 +97,7 @@ export default function Explore3D() {
         tier: initialTier,
         manualTier: settings.quality !== 'auto',
         preferWebGPU: settings.webgpuOptIn,
+        postEffects: settings.postEffects,
         onSelect: (id) => setSelected(id),
         onLabels: handleLabels,
         onTier: (next) => setTier(next),
@@ -124,6 +125,10 @@ export default function Explore3D() {
     settings.reduceMotion,
     settings.webgpuOptIn,
   ]);
+
+  useEffect(() => {
+    engineRef.current?.setPostEffects(settings.postEffects);
+  }, [settings.postEffects]);
 
   useEffect(() => {
     const engine = engineRef.current;

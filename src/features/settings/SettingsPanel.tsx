@@ -71,6 +71,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
         onChange={(v) => set({ colorblindSafe: v })}
       />
       <Toggle
+        label={t('settings.postEffects')}
+        checked={s.postEffects}
+        onChange={(v) => set({ postEffects: v })}
+      />
+      <Toggle
         label={t('settings.persianNumerals')}
         checked={s.persianNumerals}
         onChange={(v) => set({ persianNumerals: v })}

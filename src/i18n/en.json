@@ -962,5 +962,6 @@
   "help.releaseNotes": "Release notes",
   "help.verified": "Verified in this release",
   "help.simplified": "Simplified or illustrative",
-  "help.limits": "Known limits"
+  "help.limits": "Known limits",
+  "settings.postEffects": "Cinematic post-processing"
 }

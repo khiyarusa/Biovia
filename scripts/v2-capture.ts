@@ -111,9 +111,14 @@ function homeUrl(lang: 'en' | 'fa' = 'en') {
   return `${BASE}/${lang === 'fa' ? '?lang=fa' : ''}#/`;
 }
 
-async function measureScene(quality: string) {
+async function measureScene(quality: string, postEffects = true) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  await seed(ctx, { language: 'en', theme: 'dark', quality });
+  await seed(ctx, {
+    language: 'en',
+    theme: 'dark',
+    quality,
+    ...(postEffects ? {} : { postEffects: false }),
+  });
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
@@ -152,7 +157,7 @@ async function measureScene(quality: string) {
     return perf.memory ? Number((perf.memory.usedJSHeapSize / (1024 * 1024)).toFixed(1)) : null;
   });
   await ctx.close();
-  return { quality, cpuThrottle: 4, dclMs: dcl, wallMs, fps, heapMb, diagnostics };
+  return { quality, postEffects, cpuThrottle: 4, dclMs: dcl, wallMs, fps, heapMb, diagnostics };
 }
 
 try {
@@ -359,7 +364,11 @@ try {
     date: new Date().toISOString(),
     profile: 'Chromium headless SwiftShader WebGL + 4x CPU throttle (container lower bound)',
     bundle: bundleMetrics(),
-    scenes: [await measureScene('high'), await measureScene('potato')],
+    scenes: [
+      await measureScene('high'),
+      await measureScene('potato'),
+      ...(stage === '47' ? [await measureScene('high', false)] : []),
+    ],
   };
   writeFileSync(`${perfDir}/stage-${stage}.json`, JSON.stringify(perf, null, 2) + '\n');
   console.log(

@@ -15,11 +15,11 @@ import {
   type SphericalCamera,
 } from '@/scene/cameraRig';
 import { createLightShafts, exposureFor, lightingFor, type LightingConfig } from '@/scene/lighting';
+import { createEnvProbeTexture, postChainFor } from '@/scene/post';
 import {
   QUALITY_PRESETS,
   evaluateGovernor,
   nextLowerTier,
-  postFlagsFor,
   type QualityTier,
 } from '@/features/quality/quality';
 
@@ -41,6 +41,7 @@ export interface SceneEngineOptions {
   tier: QualityTier;
   manualTier: boolean;
   preferWebGPU?: boolean;
+  postEffects?: boolean;
   onSelect: (id: string) => void;
   onLabels: (labels: ProjectedLabel[]) => void;
   onTier: (tier: QualityTier) => void;
@@ -49,9 +50,10 @@ export interface SceneEngineOptions {
 
 interface PostBundle {
   composer: import('three/addons/postprocessing/EffectComposer.js').EffectComposer;
+  bokeh: import('three/addons/postprocessing/BokehPass.js').BokehPass | null;
   bloom: import('three/addons/postprocessing/UnrealBloomPass.js').UnrealBloomPass;
   fxaa: import('three/addons/postprocessing/ShaderPass.js').ShaderPass;
-  vignette: import('three/addons/postprocessing/ShaderPass.js').ShaderPass;
+  grade: import('three/addons/postprocessing/ShaderPass.js').ShaderPass;
 }
 
 export class SceneEngine {
@@ -79,6 +81,9 @@ export class SceneEngine {
   private boundHandlers: Array<() => void> = [];
   private stats: SceneStats;
   private shafts: ReturnType<typeof createLightShafts> | null = null;
+  private envProbe: THREE.DataTexture | null = null;
+  private postEnabled = true;
+  private postTime = 0;
   private lightCfg: LightingConfig;
   private fpsFrames = 0;
   private fpsSince = 0;
@@ -89,6 +94,7 @@ export class SceneEngine {
     this.tier = opts.tier;
     this.manualTier = opts.manualTier;
     this.lightCfg = lightingFor(opts.tier);
+    this.postEnabled = opts.postEffects ?? true;
     this.stats = { triangles: 0, drawCalls: 0, fps: 0, tier: opts.tier };
   }
 
@@ -133,6 +139,11 @@ export class SceneEngine {
         this.scene.add(this.shafts.group);
       }
 
+      if (QUALITY_PRESETS[this.tier].envMap) {
+        this.envProbe = createEnvProbeTexture();
+        this.scene.environment = this.envProbe;
+        this.scene.environmentIntensity = 0.55;
+      }
       this.body = buildBodyScene(this.tier);
       this.body.setViewState(this.viewState);
       this.scene.add(this.body.group);
@@ -181,41 +192,70 @@ export class SceneEngine {
     const [
       { EffectComposer },
       { RenderPass },
+      { BokehPass },
       { UnrealBloomPass },
       { ShaderPass },
       { FXAAShader },
     ] = await Promise.all([
       import('three/addons/postprocessing/EffectComposer.js'),
       import('three/addons/postprocessing/RenderPass.js'),
+      import('three/addons/postprocessing/BokehPass.js'),
       import('three/addons/postprocessing/UnrealBloomPass.js'),
       import('three/addons/postprocessing/ShaderPass.js'),
       import('three/addons/shaders/FXAAShader.js'),
     ]);
     const composer = new EffectComposer(this.renderer);
     composer.addPass(new RenderPass(this.scene, this.camera));
+    const bokeh = new BokehPass(this.scene, this.camera, {
+      focus: 6.5,
+      aperture: 0.00035,
+      maxblur: 0.006,
+    });
+    composer.addPass(bokeh);
     const bloom = new UnrealBloomPass(new THREE.Vector2(1280, 800), 0.42, 0.6, 1.1);
     composer.addPass(bloom);
     const fxaa = new ShaderPass(FXAAShader);
     composer.addPass(fxaa);
-    const VignetteShader = {
-      uniforms: { tDiffuse: { value: null }, strength: { value: 0.32 } },
+    const GradeShader = {
+      uniforms: {
+        tDiffuse: { value: null },
+        strength: { value: 0.32 },
+        grain: { value: 0.035 },
+        time: { value: 0 },
+      },
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float strength; varying vec2 vUv;
-        void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 q = vUv - 0.5; float v = smoothstep(0.85, 0.25, length(q)); c.rgb *= mix(1.0, v, strength); gl_FragColor = c; }`,
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float strength; uniform float grain; uniform float time; varying vec2 vUv;
+        float hash(vec2 p){ return fract(sin(dot(p + time, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 q = vUv - 0.5; float v = smoothstep(0.85, 0.25, length(q)); c.rgb *= mix(1.0, v, strength); c.rgb += (hash(vUv * 420.0) - 0.5) * grain; gl_FragColor = c; }`,
     };
-    const vignette = new ShaderPass(VignetteShader);
-    composer.addPass(vignette);
-    this.post = { composer, bloom, fxaa, vignette };
+    const grade = new ShaderPass(GradeShader);
+    composer.addPass(grade);
+    this.post = { composer, bokeh, bloom, fxaa, grade };
     this.applyPostFlags();
   }
 
   private applyPostFlags(): void {
     if (!this.post) return;
-    const flags = postFlagsFor(this.tier);
+    const flags = postChainFor(this.tier, this.postEnabled);
+    if (this.post.bokeh) this.post.bokeh.enabled = flags.dof;
     this.post.bloom.enabled = flags.bloom;
     this.post.fxaa.enabled = flags.fxaa;
-    this.post.vignette.enabled = flags.vignette;
+    this.post.grade.enabled = flags.vignette || flags.grain;
+    const uniforms = this.post.grade.material.uniforms as Record<
+      string,
+      { value: number } | undefined
+    >;
+    if (uniforms.strength) uniforms.strength.value = flags.vignette ? 0.32 : 0;
+    if (uniforms.grain) uniforms.grain.value = flags.grain ? 0.035 : 0;
     this.post.composer.renderToScreen = true;
+    this.post.composer.passes.forEach((pass) => {
+      if (pass === this.post?.bokeh) pass.enabled = flags.dof;
+    });
+  }
+
+  setPostEffects(enabled: boolean): void {
+    this.postEnabled = enabled;
+    this.applyPostFlags();
   }
 
   setTier(tier: QualityTier, manual = false): void {
@@ -399,6 +439,11 @@ export class SceneEngine {
     const elapsed = this.clock.elapsedTime;
     if (this.body) this.body.update(elapsed, this.tier);
     this.shafts?.update(elapsed);
+    if (this.post) {
+      this.postTime += delta;
+      const timeUniform = this.post.grade.material.uniforms['time'];
+      if (timeUniform) timeUniform.value = this.postTime;
+    }
     this.opts.onLabels(this.projectLabels());
 
     if (!document.hidden) {
@@ -448,10 +493,10 @@ export class SceneEngine {
 
   private render(): void {
     if (!this.renderer) return;
-    const flags = QUALITY_PRESETS[this.tier];
+    const flags = postChainFor(this.tier, this.postEnabled);
     const usePost =
       this.post &&
-      (flags.bloom || flags.fxaa || flags.vignette) &&
+      (flags.bloom || flags.fxaa || flags.vignette || flags.dof || flags.grain) &&
       !this.renderer.constructor.name.includes('WebGPU');
     this.renderer.info.reset();
     if (usePost && this.post) this.post.composer.render();
@@ -465,6 +510,7 @@ export class SceneEngine {
     this.resizeObserver?.disconnect();
     this.post?.composer.dispose();
     this.shafts?.dispose();
+    this.envProbe?.dispose();
     this.body?.dispose();
     this.renderer?.dispose();
     this.scene.clear();
