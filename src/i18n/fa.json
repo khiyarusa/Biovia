@@ -976,5 +976,6 @@
   "tissue.glyphs": "نمادهای سلولی نمونه",
   "tissue.didYouKnow": "نکتهٔ بافت",
   "dna.legend": "راهنمای بازها",
-  "dna.centralDogma": "DNA ← mRNA ← پروتئین"
+  "dna.centralDogma": "DNA ← mRNA ← پروتئین",
+  "molecular.title": "عددها در این مقیاس"
 }

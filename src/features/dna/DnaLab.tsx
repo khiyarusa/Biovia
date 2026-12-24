@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { MOLECULAR_FACTS } from '@/content/molecular';
 import { useSettings } from '@/features/settings/useSettings';
 import { Button, Panel, Slider, Tabs, Toggle } from '@/design/components';
 import {
@@ -30,7 +31,7 @@ const BASE_COLORS: Record<string, string> = {
 };
 
 export function DnaLab() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const settings = useSettings();
   const [tab, setTab] = useState<DnaTab>('build');
   const [dna, setDna] = useState<DnaBase[]>(() => makeDefaultDna());
@@ -119,6 +120,28 @@ export function DnaLab() {
       {tab === 'build' && (
         <Panel title={t('dna.builder.title')}>
           <p>{t('dna.builder.hint')}</p>
+          <details
+            style={{ marginBlock: '0.5rem', fontSize: 'var(--text-small)' }}
+            data-testid="molecular-facts"
+          >
+            <summary>{t('molecular.title')}</summary>
+            <ul>
+              {MOLECULAR_FACTS.filter((f) => f.scale === 'dna' || f.scale === 'protein').map(
+                (f) => (
+                  <li key={f.id}>
+                    {f.statement[locale]}{' '}
+                    <span className="badge">
+                      {t(
+                        `honesty.${f.label === 'Verified fact' ? 'verified' : f.label === 'Estimate' ? 'estimate' : 'simplification'}` as Parameters<
+                          typeof t
+                        >[0],
+                      )}
+                    </span>
+                  </li>
+                ),
+              )}
+            </ul>
+          </details>
           <Toggle
             label={t('dna.autofill')}
             checked={autoFill}

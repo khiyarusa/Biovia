@@ -494,4 +494,60 @@ export const MISCONCEPTIONS: Misconception[] = [
     label: 'Verified fact',
     source: SRC_BIO,
   },
+  {
+    id: 'ribosome-membrane',
+    organelleId: 'ribosome',
+    myth: {
+      en: 'Ribosomes are membrane-bound organelles like mitochondria.',
+      fa: 'ریبوزوم‌ها هم مانند میتوکندری اندامک‌های غشادار هستند.',
+    },
+    fact: {
+      en: 'Ribosomes are complexes of RNA and protein with no surrounding membrane.',
+      fa: 'ریبوزوم‌ها مجموعه‌ای از RNA و پروتئین‌اند و غشای پوششی ندارند.',
+    },
+    label: 'Verified fact',
+    source: SRC_ALBERTS,
+  },
+  {
+    id: 'dna-direct-protein',
+    organelleId: 'ribosome',
+    myth: {
+      en: 'Ribosomes read DNA directly to build proteins.',
+      fa: 'ریبوزوم‌ها برای ساختن پروتئین مستقیم DNA را می‌خوانند.',
+    },
+    fact: {
+      en: 'Ribosomes read messenger RNA (mRNA) copied from DNA during transcription.',
+      fa: 'ریبوزوم‌ها RNAی پیام‌رسان (mRNA) را می‌خوانند که هنگام رونویسی از DNA کپی شده است.',
+    },
+    label: 'Verified fact',
+    source: SRC_ALBERTS,
+  },
+  {
+    id: 'lysosome-energy',
+    organelleId: 'lysosome',
+    myth: {
+      en: 'Lysosomes make most of the cell’s ATP energy.',
+      fa: 'لیزوزوم‌ها بیشتر ATP سلول را می‌سازند.',
+    },
+    fact: {
+      en: 'Lysosomes break down material with digestive enzymes; mitochondria make most ATP during respiration.',
+      fa: 'لیزوزوم‌ها مواد را با آنزیم‌های گوارشی تجزیه می‌کنند؛ میتوکندری بیشتر ATP را در تنفس می‌سازد.',
+    },
+    label: 'Verified fact',
+    source: SRC_ALBERTS,
+  },
+  {
+    id: 'mutation-always-harmful',
+    organelleId: 'nucleus',
+    myth: {
+      en: 'Every mutation is harmful.',
+      fa: 'هر جهش زیان‌آور است.',
+    },
+    fact: {
+      en: 'Mutations can be neutral, harmful or helpful depending on their effect; some do not change the protein at all (silent mutations).',
+      fa: 'جهش‌ها بسته به اثرشان می‌توانند بی‌اثر، زیان‌آور یا سودمند باشند؛ برخی هیچ تغییری در پروتئین ایجاد نمی‌کنند (جهش خاموش).',
+    },
+    label: 'Verified fact',
+    source: SRC_BIO,
+  },
 ];

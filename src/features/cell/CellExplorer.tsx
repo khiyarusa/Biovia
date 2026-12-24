@@ -3,6 +3,7 @@ import { useSettings } from '@/features/settings/useSettings';
 import { pickInitialTier, QUALITY_PRESETS } from '@/features/quality/quality';
 import { useI18n } from '@/lib/i18n';
 import { Button, Panel, Slider, Tabs, Tooltip } from '@/design/components';
+import { MOLECULAR_FACTS } from '@/content/molecular';
 import {
   CELL_TYPES,
   MISCONCEPTIONS,
@@ -889,6 +890,24 @@ export function CellExplorer() {
                 </span>
               </details>
             )}
+            <details
+              style={{ marginBlock: '0.5rem', fontSize: 'var(--text-small)' }}
+              data-testid="molecular-facts"
+            >
+              <summary>{t('molecular.title')}</summary>
+              <ul>
+                {MOLECULAR_FACTS.filter((f) => f.scale === 'organelle' || f.scale === 'cell').map(
+                  (f) => (
+                    <li key={f.id}>
+                      {f.statement[locale]}{' '}
+                      <span className="badge">
+                        {t(`honesty.${honestyKey(f.label)}` as Parameters<typeof t>[0])}
+                      </span>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </details>
             <details style={{ marginBlockStart: '0.5rem', fontSize: 'var(--text-small)' }}>
               <summary>{t('part.source')}</summary>
               <p>{selected.function.source}</p>

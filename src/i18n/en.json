@@ -976,5 +976,6 @@
   "tissue.glyphs": "Illustrative cell glyphs",
   "tissue.didYouKnow": "Tissue fact",
   "dna.legend": "Base legend",
-  "dna.centralDogma": "DNA → mRNA → protein"
+  "dna.centralDogma": "DNA → mRNA → protein",
+  "molecular.title": "Numbers at this scale"
 }
