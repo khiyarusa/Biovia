@@ -1,6 +1,6 @@
-# Biovia 2.0.0 — Release notes (DRAFT, published at Stage 69)
+# Biovia 2.0.0 — Release notes
 
-Date: 2026-12-24 (draft while stages 40–69 complete; version remains 1.0.0 until Stage 68).
+Date: 2026-12-24 (version 2.0.0 is single-source across package/Cargo/Tauri from Stage 68; published at Stage 69).
 
 ## Verified in this release
 - Stages 40–69 of the v2 combined huge update: design system 2.0, spacious shell, animated UI, graphics engine tiers, procedural PBR materials, cinematic lighting, post-processing chain, GPU-instanced particles, body/organ/tissue/cell/organelle/DNA scale refreshes, micro/plants/ecology/evolution/physiology graphics refresh.

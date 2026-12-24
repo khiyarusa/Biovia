@@ -106,6 +106,27 @@ export const HELP_TROUBLESHOOTING: HelpEntry[] = [
   },
 ];
 
+export const RELEASE_NOTES_2_0 = {
+  version: '2.0.0',
+  date: '2026-12-24',
+  summary: {
+    en: 'Graphics-first v2 update: procedural PBR materials, cinematic lighting, optional post-processing, GPU-instanced particles, living scenes at every scale, spacious canvas-dominant UI with animated micro-interactions, deeper sourced biology hidden until needed, full FA/EN parity and accessibility options.',
+    fa: 'به‌روزرسانی گرافیکی v2: مواد PBR رویه‌ای، نورپردازی سینمایی، پس‌پردازش اختیاری، ذرات نمونه‌سازی‌شده روی GPU، صحنه‌های زنده در همهٔ مقیاس‌ها، رابط جادار با بوم غالب و ریزتعامل‌های متحرک، عمق زیستی بیشتر منبع‌دار و پنهان تا زمان نیاز، تطابق کامل فارسی/انگلیسی و گزینه‌های دسترس‌پذیری.',
+  },
+  verified: {
+    en: 'Stages 40–69 built with tests, screenshots, perf gates and green CI; adaptive quality tiers potato–ultra, pause when hidden/off-screen, lazy routes, 18/18 atlas expert layers, 5 tissue scenes, 51 glossary terms, 319 quiz questions, 30 missions and full FA/EN key parity.',
+    fa: 'مرحله‌های ۴۰ تا ۶۹ با آزمون، تصویر، دروازهٔ کارایی و CI سبز ساخته شد؛ سطوح کیفیت تطبیقی potato تا ultra، توقف هنگام پنهان‌شدن/خارج از صفحه، مسیرهای تنبل، ۱۸ از ۱۸ لایهٔ تخصصی اطلس، ۵ صحنهٔ بافت، ۵۱ واژهٔ واژه‌نامه، ۳۱۹ پرسش آزمون، ۳۰ مأموریت و تطابق کامل کلیدهای فارسی/انگلیسی.',
+  },
+  simplified: {
+    en: '3D body/organs are procedural and illustrative, not a licensed medical atlas; skin SSS is a rim-shell approximation and reflections use an environment probe; SVG/DOM labs are animated illustrations; simulations are labelled teaching toys.',
+    fa: 'بدن/اندام‌های سه‌بعدی رویه‌ای و تصویری‌اند، نه اطلس پزشکی دارای مجوز؛ SSS پوست تقریب پوستهٔ لبه‌ای است و بازتاب‌ها با پروب محیط کار می‌کنند؛ آزمایشگاه‌های SVG/DOM تصویرسازی متحرک‌اند؛ شبیه‌سازها اسباب‌بازی آموزشی برچسب‌خورده‌اند.',
+  },
+  limits: {
+    en: 'Desktop installers are built unsigned on GitHub Actions unless signing certificates are supplied and are not signed here; real-GPU/device FPS, human screen-reader pass and independent biology review remain open gaps. See docs/release-notes-2.0.0.md.',
+    fa: 'بسته‌های دسکتاپ روی GitHub Actions بدون امضا ساخته می‌شوند مگر گواهی امضا فراهم شود و اینجا امضا نشده‌اند؛ FPS روی GPU واقعی/دستگاه، آزمون انسانی صفحه‌خوان و بازبینی مستقل علوم هنوز باز است. docs/release-notes-2.0.0.md را ببین.',
+  },
+};
+
 export const RELEASE_NOTES_1_0 = {
   version: '1.0.0',
   date: '2026-12-23',

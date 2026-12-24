@@ -1,6 +1,6 @@
 import { useI18n } from '@/lib/i18n';
 import { Panel } from '@/design/components';
-import { HELP_FAQ, HELP_GUIDE, HELP_TROUBLESHOOTING, RELEASE_NOTES_1_0 } from '@/content/help';
+import { HELP_FAQ, HELP_GUIDE, HELP_TROUBLESHOOTING, RELEASE_NOTES_2_0 } from '@/content/help';
 import { appVersion } from '@/lib/version';
 
 export function HelpView() {
@@ -43,16 +43,16 @@ export function HelpView() {
         <div data-testid="release-notes">
           <p>
             <strong>
-              v{RELEASE_NOTES_1_0.version} — {RELEASE_NOTES_1_0.date}
+              v{RELEASE_NOTES_2_0.version} — {RELEASE_NOTES_2_0.date}
             </strong>
           </p>
-          <p>{L(RELEASE_NOTES_1_0.summary)}</p>
+          <p>{L(RELEASE_NOTES_2_0.summary)}</p>
           <h3>{t('help.verified')}</h3>
-          <p>{L(RELEASE_NOTES_1_0.verified)}</p>
+          <p>{L(RELEASE_NOTES_2_0.verified)}</p>
           <h3>{t('help.simplified')}</h3>
-          <p>{L(RELEASE_NOTES_1_0.simplified)}</p>
+          <p>{L(RELEASE_NOTES_2_0.simplified)}</p>
           <h3>{t('help.limits')}</h3>
-          <p>{L(RELEASE_NOTES_1_0.limits)}</p>
+          <p>{L(RELEASE_NOTES_2_0.limits)}</p>
         </div>
       </Panel>
     </div>
