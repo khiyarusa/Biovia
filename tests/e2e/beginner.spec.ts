@@ -6,6 +6,10 @@ async function openHome(page: import('@playwright/test').Page, fa = false) {
       'biovia:onboarding',
       JSON.stringify({ version: 1, step: 0, completed: true }),
     );
+    localStorage.setItem(
+      'biovia:settings',
+      JSON.stringify({ version: 1, data: { quality: 'potato', reduceMotion: true } }),
+    );
   });
   await page.goto(fa ? '/?lang=fa#/' : '/#/');
 }
@@ -43,6 +47,10 @@ test('keyboard-only beginner journey reaches heart, cell and DNA', async ({ page
     localStorage.setItem(
       'biovia:onboarding',
       JSON.stringify({ version: 1, step: 0, completed: true }),
+    );
+    localStorage.setItem(
+      'biovia:settings',
+      JSON.stringify({ version: 1, data: { quality: 'potato', reduceMotion: true } }),
     );
   });
   await page.goto('/#/');
