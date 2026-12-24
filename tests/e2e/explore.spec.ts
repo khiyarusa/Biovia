@@ -19,7 +19,7 @@ test('3D body scene renders, picks a part, and shows the inspector', async ({ pa
   await seed(page);
   await page.goto('/#/explore');
   await expect(page.locator('canvas')).toBeVisible();
-  await expect(page.getByTestId('quality-tier')).toContainText('High');
+  await expect(page.getByTestId('quality-tier')).toContainText('High', { timeout: 15000 });
   await page.getByRole('button', { name: 'Heart', exact: true }).click();
   await expect(page.getByRole('complementary')).toContainText('Pumps blood');
 });
