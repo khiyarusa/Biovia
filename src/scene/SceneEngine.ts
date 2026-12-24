@@ -16,6 +16,7 @@ import {
 } from '@/scene/cameraRig';
 import { createLightShafts, exposureFor, lightingFor, type LightingConfig } from '@/scene/lighting';
 import { createEnvProbeTexture, postChainFor } from '@/scene/post';
+import { shouldPauseFrame } from '@/scene/particles';
 import {
   QUALITY_PRESETS,
   evaluateGovernor,
@@ -42,6 +43,7 @@ export interface SceneEngineOptions {
   manualTier: boolean;
   preferWebGPU?: boolean;
   postEffects?: boolean;
+  reduceMotion?: boolean;
   onSelect: (id: string) => void;
   onLabels: (labels: ProjectedLabel[]) => void;
   onTier: (tier: QualityTier) => void;
@@ -83,6 +85,9 @@ export class SceneEngine {
   private shafts: ReturnType<typeof createLightShafts> | null = null;
   private envProbe: THREE.DataTexture | null = null;
   private postEnabled = true;
+  private calmMotion = false;
+  private canvasVisible = true;
+  private intersectionObserver: IntersectionObserver | null = null;
   private postTime = 0;
   private lightCfg: LightingConfig;
   private fpsFrames = 0;
@@ -95,6 +100,7 @@ export class SceneEngine {
     this.manualTier = opts.manualTier;
     this.lightCfg = lightingFor(opts.tier);
     this.postEnabled = opts.postEffects ?? true;
+    this.calmMotion = opts.reduceMotion ?? false;
     this.stats = { triangles: 0, drawCalls: 0, fps: 0, tier: opts.tier };
   }
 
@@ -258,6 +264,10 @@ export class SceneEngine {
     this.applyPostFlags();
   }
 
+  setCalmMotion(calm: boolean): void {
+    this.calmMotion = calm;
+  }
+
   setTier(tier: QualityTier, manual = false): void {
     this.tier = tier;
     this.manualTier = manual;
@@ -363,6 +373,13 @@ export class SceneEngine {
       this.resizeObserver = new ResizeObserver(() => this.resize());
       if (this.canvas.parentElement) this.resizeObserver.observe(this.canvas.parentElement);
     }
+    if (typeof IntersectionObserver !== 'undefined') {
+      this.intersectionObserver = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        this.canvasVisible = entry ? entry.isIntersecting : true;
+      });
+      this.intersectionObserver.observe(this.canvas);
+    }
   }
 
   private pick(clientX: number, clientY: number): void {
@@ -436,11 +453,12 @@ export class SceneEngine {
     if (this.disposed) return;
     this.raf = requestAnimationFrame(this.loop);
     const delta = Math.min(this.clock.getDelta(), 0.05);
+    if (shouldPauseFrame(document.hidden, this.canvasVisible)) return;
     const elapsed = this.clock.elapsedTime;
-    if (this.body) this.body.update(elapsed, this.tier);
-    this.shafts?.update(elapsed);
+    if (this.body) this.body.update(elapsed, this.tier, this.calmMotion);
+    if (!this.calmMotion) this.shafts?.update(elapsed);
     if (this.post) {
-      this.postTime += delta;
+      if (!this.calmMotion) this.postTime += delta;
       const timeUniform = this.post.grade.material.uniforms['time'];
       if (timeUniform) timeUniform.value = this.postTime;
     }
@@ -508,6 +526,7 @@ export class SceneEngine {
     cancelAnimationFrame(this.raf);
     for (const off of this.boundHandlers) off();
     this.resizeObserver?.disconnect();
+    this.intersectionObserver?.disconnect();
     this.post?.composer.dispose();
     this.shafts?.dispose();
     this.envProbe?.dispose();

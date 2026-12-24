@@ -235,6 +235,7 @@ Why things are the way they are, so they are not re-argued weekly.
 - 2026-12-23 (Stage 37): Display options are local settings with CSS token overrides; colorblind mode adds patterned progress bars and badge borders as second cues; bug-bash left real-device FPS as the remaining honest gap.
 - 2026-12-23 (Stage 38): Version 1.0.0 is single-source across package/Cargo/Tauri; desktop bundle targets and icons are configured and CI-checked, but no installer was built or signed in this container (no Rust toolchain/certs) and no fake installer screenshot was produced.
 - 2026-12-23 (Stage 39): v1.0.0 GitHub Release ships the web bundle zip and SHA256SUMS only; desktop installers remain unbuilt/unsigned and are clearly labelled in release notes and QA matrix, not hidden.
+- 2026-12-24 (Stage 48): Blood cells animate entirely in the vertex shader from static instance matrices (no CPU per-particle loop); tier density differs 36→260 cells and 30→320 motes. Reduced motion holds shader time static, and rendering pauses when tab hidden or canvas off-screen.
 
 - Home has three choices — Explore, Missions, Library — to prevent clutter creep
   - Boundary: if this cannot be shown honestly at this scale, label it instead of faking detail.
@@ -317,6 +318,7 @@ For whoever picks this up next, human or agent.
 | 45 | PBR materials & textures | done | `docs/stage-reports/stage-45.md`, `docs/procedural-materials.md`, `docs/screenshots/stage-45/`, `docs/perf/stage-45.json`, 198 unit pass, CI green on stage commit |
 | 46 | Cinematic lighting | done | `docs/stage-reports/stage-46.md`, `docs/screenshots/stage-46/`, `docs/perf/stage-46.json`, 201 unit pass, CI green on stage commit |
 | 47 | Post-processing chain | done | `docs/stage-reports/stage-47.md`, `docs/screenshots/stage-47/`, `docs/perf/stage-47.json`, 204 unit pass, CI green on stage commit |
+| 48 | Particles & instanced life | done | `docs/stage-reports/stage-48.md`, `docs/screenshots/stage-48/`, `docs/perf/stage-48.json`, 209 unit pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -413,6 +415,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 45 | `docs/stage-reports/stage-45.md`, `docs/procedural-materials.md`, `docs/screenshots/stage-45/`, `docs/perf/stage-45.json` | SwiftShader + 4x CPU: high 1.6 fps / potato 7.1 fps; texture mem 4.0 MB high / 0.25 MB potato | Procedural 9-kind PBR library, tier caps, memory estimator + dispose; 198 unit pass |
 | 2026-12-24 | 46 | `docs/stage-reports/stage-46.md`, `docs/screenshots/stage-46/`, `docs/perf/stage-46.json` | SwiftShader + 4x CPU: high 1.6 fps (26,561 tris/55 draws) / potato 6.5 fps (25,292 tris/24 draws) | Per-tier lighting rig, fog, soft shadows, shafts, exposure adaptation; 201 unit pass |
 | 2026-12-24 | 47 | `docs/stage-reports/stage-47.md`, `docs/screenshots/stage-47/`, `docs/perf/stage-47.json` | SwiftShader + 4x CPU: high post-on 0.7 fps / post-off 2.2 fps / potato 6.1 fps | DOF+bloom+FXAA+grade chain, env probe, postEffects toggle, disable order; 204 unit pass |
+| 2026-12-24 | 48 | `docs/stage-reports/stage-48.md`, `docs/screenshots/stage-48/`, `docs/perf/stage-48.json` | SwiftShader + 4x CPU: high 0.8 fps (53,108 tris/98 draws) / potato 7 fps (14,540 tris/25 draws) | GPU-animated instanced blood cells + motes, static matrices, visibility/offscreen pause, calm motion; 209 unit pass |
 
 ## Decision summary
 

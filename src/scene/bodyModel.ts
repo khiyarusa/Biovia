@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { ATLAS_ITEMS, BODY_SYSTEMS, type AtlasItem, type BodySystem } from '@/content/atlas';
 import { createPBRMaterial, disposePbrCache, fresnelShellMaterial } from '@/scene/materials';
-import { QUALITY_PRESETS, type QualityTier } from '@/features/quality/quality';
+import { createAmbientMotes, createBloodCells } from '@/scene/particles';
+import type { QualityTier } from '@/features/quality/quality';
 
 export interface BodyViewState {
   system: BodySystem | 'all';
@@ -29,9 +30,10 @@ export interface BodySceneResult {
   parts: Map<string, PartEntry>;
   pickables: THREE.Mesh[];
   bloodCells: THREE.InstancedMesh;
+  motes: THREE.Points;
   setViewState: (state: BodyViewState) => void;
   focusTarget: (id: string) => THREE.Vector3 | null;
-  update: (elapsed: number, tier: QualityTier) => void;
+  update: (elapsed: number, tier: QualityTier, calm?: boolean) => void;
   dispose: () => void;
 }
 
@@ -47,7 +49,6 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
   const disposables: Array<{ dispose: () => void }> = [];
   const parts = new Map<string, PartEntry>();
   const pickables: THREE.Mesh[] = [];
-  const q = QUALITY_PRESETS[tier];
   const qualityLevel = ['potato', 'low', 'medium', 'high', 'ultra'].indexOf(tier);
 
   // Skin silhouette
@@ -141,17 +142,19 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
     }
   }
 
-  const maxCells = Math.min(260, q.maxInstances);
-  const cellGeo = new THREE.SphereGeometry(0.022, 6, 5);
-  const cellMat = createPBRMaterial('blood', tier, 0xd7263d);
-  const bloodCells = new THREE.InstancedMesh(cellGeo, cellMat, maxCells);
-  bloodCells.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  bloodCells.frustumCulled = false;
+  const blood = createBloodCells(tier);
+  const bloodCells = blood.mesh;
   group.add(bloodCells);
-  disposables.push(cellGeo, cellMat);
+  disposables.push(blood);
 
-  const dummy = new THREE.Object3D();
+  // GPU-instanced ambient motes (single Points draw call, tier-capped).
+  const motesBundle = createAmbientMotes(tier);
+  const motes = motesBundle.points;
+  group.add(motes);
+  disposables.push(motesBundle);
+
   let lastTier = tier;
+  let motionTime = 0;
   const center = new THREE.Vector3(0, 1.1, 0);
   let currentState = defaultViewState();
 
@@ -194,31 +197,19 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
     torsoMat.needsUpdate = true;
   };
 
-  const update = (elapsed: number, nextTier: QualityTier) => {
+  const update = (elapsed: number, nextTier: QualityTier, calm = false) => {
     if (nextTier !== lastTier) {
       lastTier = nextTier;
-      const count = Math.min(maxCells, QUALITY_PRESETS[nextTier].maxInstances);
-      bloodCells.count = count;
+      blood.setCount(nextTier);
+      motesBundle.setCount(nextTier);
     }
-    const count = bloodCells.count;
-    for (let i = 0; i < count; i++) {
-      const t = elapsed * 0.22 + (i / Math.max(1, count)) * Math.PI * 2;
-      const ring = 1 + 0.18 * Math.sin(i * 1.7);
-      dummy.position.set(
-        Math.cos(t) * 0.45 * ring,
-        1.1 + Math.sin(t * 2.1 + i) * 0.36,
-        Math.sin(t) * 0.26,
-      );
-      const s = 0.7 + 0.5 * Math.abs(Math.sin(i * 0.37));
-      dummy.scale.setScalar(s);
-      dummy.updateMatrix();
-      bloodCells.setMatrixAt(i, dummy.matrix);
-    }
-    bloodCells.instanceMatrix.needsUpdate = true;
-    if (currentState.isolateId === null && currentState.explode === 0) {
-      // keep heart shell roughly in place while pulsing subtly
+    // Reduced motion calms ambient drift: hold the shader clock at a static pose.
+    if (!calm) motionTime = elapsed;
+    blood.setTime(calm ? 0 : motionTime);
+    motesBundle.setTime(calm ? 0 : motionTime);
+    if (!calm && currentState.isolateId === null && currentState.explode === 0) {
       const heart = parts.get('heart');
-      if (heart) heart.mesh.rotation.x = Math.sin(elapsed * 2.2) * 0.03;
+      if (heart) heart.mesh.rotation.x = Math.sin(motionTime * 2.2) * 0.03;
     }
   };
 
@@ -235,6 +226,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
     parts,
     pickables,
     bloodCells,
+    motes,
     setViewState,
     focusTarget,
     update,

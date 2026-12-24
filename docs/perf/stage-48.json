@@ -1,0 +1,32 @@
+{
+  "stage": "48",
+  "date": "2026-12-24T04:10:23.606Z",
+  "profile": "Chromium headless SwiftShader WebGL + 4x CPU throttle (container lower bound)",
+  "bundle": {
+    "entryJsKb": 111.5,
+    "lazyJsKb": 460.6,
+    "cssKb": 4.8
+  },
+  "scenes": [
+    {
+      "quality": "high",
+      "postEffects": true,
+      "cpuThrottle": 4,
+      "dclMs": 131,
+      "wallMs": 268,
+      "fps": 0.8,
+      "heapMb": 13.6,
+      "diagnostics": "PerformanceTriangles: 53108 · Draw calls: 98 · FPS: 0 · Tier: high"
+    },
+    {
+      "quality": "potato",
+      "postEffects": true,
+      "cpuThrottle": 4,
+      "dclMs": 406,
+      "wallMs": 550,
+      "fps": 7,
+      "heapMb": 12.8,
+      "diagnostics": "PerformanceTriangles: 14540 · Draw calls: 25 · FPS: 6 · Tier: potato"
+    }
+  ]
+}

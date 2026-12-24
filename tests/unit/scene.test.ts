@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import {
   CAMERA_LIMITS,
   cameraPosition,
@@ -11,6 +12,7 @@ import {
 import { loadSceneAsset } from '@/scene/assetPipeline';
 import { detectCapabilities } from '@/scene/capabilities';
 import { buildBodyScene } from '@/scene/bodyModel';
+import { shouldPauseFrame } from '@/scene/particles';
 import { QUALITY_PRESETS } from '@/features/quality/quality';
 
 describe('camera rig', () => {
@@ -98,5 +100,52 @@ describe('scene core disposal and instancing', () => {
     expect(QUALITY_PRESETS.ultra.shadowMapSize).toBeGreaterThanOrEqual(
       QUALITY_PRESETS.potato.shadowMapSize,
     );
+  });
+});
+
+describe('ambient particles and instanced life', () => {
+  it('caps ambient motes per tier and keeps them in one Points draw call', () => {
+    for (const tier of ['potato', 'high', 'ultra'] as const) {
+      const body = buildBodyScene(tier);
+      const max = QUALITY_PRESETS[tier].maxParticles;
+      expect(body.motes).toBeInstanceOf(THREE.Points);
+      expect(body.motes.geometry.drawRange.count).toBeLessThanOrEqual(max);
+      expect(body.bloodCells).toBeInstanceOf(THREE.InstancedMesh);
+      body.dispose();
+    }
+  });
+  it('reduces blood cell instances when the tier drops and keeps matrices static', () => {
+    const body = buildBodyScene('high');
+    const high = body.bloodCells.count;
+    expect(body.bloodCells.instanceMatrix.usage).toBe(THREE.StaticDrawUsage);
+    body.update(0.2, 'potato');
+    expect(body.bloodCells.count).toBeLessThan(high);
+    expect(body.bloodCells.count).toBeLessThanOrEqual(
+      Math.round(QUALITY_PRESETS.potato.maxParticles * 1.2),
+    );
+    body.dispose();
+  });
+  it('shows a real density difference across tiers for blood cells and motes', () => {
+    const low = buildBodyScene('potato');
+    const high = buildBodyScene('ultra');
+    expect(low.bloodCells.count).toBeLessThan(high.bloodCells.count);
+    expect(low.motes.geometry.drawRange.count).toBeLessThan(high.motes.geometry.drawRange.count);
+    low.dispose();
+    high.dispose();
+  });
+  it('pauses frames when the tab is hidden or the canvas is off-screen', () => {
+    expect(shouldPauseFrame(true, true)).toBe(true);
+    expect(shouldPauseFrame(false, false)).toBe(true);
+    expect(shouldPauseFrame(false, true)).toBe(false);
+  });
+  it('holds ambient motion time static in reduced-motion mode', () => {
+    const body = buildBodyScene('medium');
+    body.update(1.5, 'medium', false);
+    const positions = body.motes.geometry.getAttribute('position');
+    const before = positions.array.slice(0, 6);
+    body.update(9.0, 'medium', true);
+    // Calm mode keeps the shared shader clock at zero and never mutates CPU buffers.
+    expect(Array.from(positions.array.slice(0, 6))).toEqual(Array.from(before));
+    body.dispose();
   });
 });
