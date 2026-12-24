@@ -314,6 +314,7 @@ For whoever picks this up next, human or agent.
 | 42 | Spacious shell redesign | done | `docs/stage-reports/stage-42.md`, `docs/screenshots/stage-42/`, `docs/perf/stage-42.json`, 191 unit + 3 layout E2E pass, CI green on stage commit |
 | 43 | Animated UI system | done | `docs/stage-reports/stage-43.md`, `docs/screenshots/stage-43/`, `docs/perf/stage-43.json`, 192 unit + 2 motion E2E pass, CI green on stage commit |
 | 44 | Graphics engine core | done | `docs/stage-reports/stage-44.md`, `docs/screenshots/stage-44/`, `docs/perf/stage-44.json`, 195 unit pass, CI green on stage commit |
+| 45 | PBR materials & textures | done | `docs/stage-reports/stage-45.md`, `docs/procedural-materials.md`, `docs/screenshots/stage-45/`, `docs/perf/stage-45.json`, 198 unit pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -407,6 +408,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 42 | `docs/stage-reports/stage-42.md`, `docs/screenshots/stage-42/`, `docs/perf/stage-42.json` | SwiftShader + 4x CPU; canvas ≥75% viewport desktop+mobile | Canvas-dominant shell, collapsible floating controls, animated home hero; 191 unit + 3 layout E2E pass |
 | 2026-12-24 | 43 | `docs/stage-reports/stage-43.md`, `docs/screenshots/stage-43/`, `docs/perf/stage-43.json` | SwiftShader + 4x CPU: high 1.5 / potato 2.7 fps; CSS 4.8 KB gzip | Motion system, lively loading, reduced-motion E2E; 192 unit + 2 motion E2E pass |
 | 2026-12-24 | 44 | `docs/stage-reports/stage-44.md`, `docs/screenshots/stage-44/`, `docs/perf/stage-44.json` | SwiftShader + 4x CPU: high 1.7 fps (21,379 tris/40 draws) / potato 2.6 fps (38,684 tris/26 draws) | Tier config fields, frustum culling, hidden diagnostics, disposal/instancing tests; 195 unit pass |
+| 2026-12-24 | 45 | `docs/stage-reports/stage-45.md`, `docs/procedural-materials.md`, `docs/screenshots/stage-45/`, `docs/perf/stage-45.json` | SwiftShader + 4x CPU: high 1.6 fps / potato 7.1 fps; texture mem 4.0 MB high / 0.25 MB potato | Procedural 9-kind PBR library, tier caps, memory estimator + dispose; 198 unit pass |
 
 ## Decision summary
 

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { ATLAS_ITEMS, BODY_SYSTEMS, type AtlasItem, type BodySystem } from '@/content/atlas';
-import { fresnelShellMaterial, glossyOrganMaterial, tissueMaterial } from '@/scene/materials';
+import { createPBRMaterial, disposePbrCache, fresnelShellMaterial } from '@/scene/materials';
 import { QUALITY_PRESETS, type QualityTier } from '@/features/quality/quality';
 
 export interface BodyViewState {
@@ -52,7 +52,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
 
   // Skin silhouette
   const bodyGeo = new THREE.CapsuleGeometry(0.42, 0.95, 8, 20);
-  const torsoMat = tissueMaterial(0x8fd3c1, qualityLevel);
+  const torsoMat = createPBRMaterial('skin', tier, 0x8fd3c1);
   const torso = new THREE.Mesh(bodyGeo, torsoMat);
   torso.position.set(0, 1.1, 0);
   torso.scale.set(1, 1, 0.72);
@@ -62,13 +62,13 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
   disposables.push(bodyGeo, torsoMat);
 
   const headGeo = new THREE.SphereGeometry(0.25, 24, 20);
-  const headMat = glossyOrganMaterial(0xcfe8de);
+  const headMat = createPBRMaterial('skin', tier, 0xcfe8de);
   const head = new THREE.Mesh(headGeo, headMat);
   head.position.set(0, 1.78, 0);
   group.add(head);
   disposables.push(headGeo, headMat);
 
-  const armMat = tissueMaterial(0x8fd3c1, qualityLevel);
+  const armMat = createPBRMaterial('skin', tier, 0x8fd3c1);
   disposables.push(armMat);
   for (const side of [-1, 1]) {
     const armGeo = new THREE.CapsuleGeometry(0.095, 0.62, 6, 12);
@@ -88,7 +88,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
     if (!item.scene) continue;
     const spec = item.scene;
     const geo = geometryFor(spec.geometry);
-    const mat = glossyOrganMaterial(spec.color);
+    const mat = createPBRMaterial('organ', tier, spec.color);
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(...spec.position);
     mesh.scale.set(...spec.scale);
@@ -138,7 +138,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
 
   const maxCells = Math.min(260, q.maxInstances);
   const cellGeo = new THREE.SphereGeometry(0.022, 6, 5);
-  const cellMat = new THREE.MeshStandardMaterial({ color: 0xd7263d, roughness: 0.4 });
+  const cellMat = createPBRMaterial('blood', tier, 0xd7263d);
   const bloodCells = new THREE.InstancedMesh(cellGeo, cellMat, maxCells);
   bloodCells.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   bloodCells.frustumCulled = false;
@@ -235,6 +235,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
     update,
     dispose: () => {
       for (const d of disposables) d.dispose();
+      disposePbrCache();
       group.clear();
     },
   };
