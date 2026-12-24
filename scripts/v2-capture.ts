@@ -574,6 +574,43 @@ try {
       { name: 'physiology-en', url: exploreUrl('physiology', 'en'), lang: 'en', theme: 'light' },
       { name: 'physiology-fa', url: exploreUrl('physiology', 'fa'), lang: 'fa', theme: 'dark' },
     ],
+    '64': [
+      {
+        name: 'zoom-frame-1-body-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'potato',
+        act: async (p) =>
+          p
+            .getByRole('button', { name: 'Cell explorer', exact: true })
+            .click({ timeout: 8000 })
+            .catch(() => {}),
+      },
+      {
+        name: 'zoom-frame-2-mid-en',
+        url: exploreUrl('cell', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'potato',
+        act: async (p) => p.waitForTimeout(80),
+      },
+      {
+        name: 'zoom-frame-3-settled-en',
+        url: exploreUrl('cell', 'en'),
+        lang: 'en',
+        theme: 'dark',
+        quality: 'potato',
+        act: async (p) => p.waitForTimeout(520),
+      },
+      {
+        name: 'zoom-dna-frame-fa',
+        url: exploreUrl('dna', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        act: async (p) => p.waitForTimeout(120),
+      },
+    ],
     '60': [
       {
         name: 'journey-body-en',

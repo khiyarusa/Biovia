@@ -149,6 +149,7 @@ export function ExplorePage() {
         ))}
       </nav>
       <Suspense
+        key={section}
         fallback={
           <main id="main-content" tabIndex={-1} className="hero-canvas">
             <LoadingSkeleton label={t('loading.scene')} />

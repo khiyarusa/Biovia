@@ -1370,3 +1370,30 @@ button:hover:not([disabled]) {
 [data-reduce-motion='true'] .journey-badge {
   animation: none !important;
 }
+
+/* Stage 64 cinematic scale-change transitions (transform/opacity only) */
+@keyframes scaleInJourney {
+  0% {
+    opacity: 0;
+    transform: scale(0.965) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.explore-page main:not(.hero-canvas) {
+  animation: scaleInJourney 420ms var(--motion-ease) both;
+}
+.scene-genetics::before {
+  background:
+    radial-gradient(circle at 20% 12%, #f472b644, transparent 56%),
+    radial-gradient(circle at 80% 84%, #34d39933, transparent 56%);
+}
+.loading-overlay {
+  animation: softPulse 2.4s var(--motion-ease) infinite;
+}
+[data-reduce-motion='true'] .explore-page main:not(.hero-canvas),
+[data-reduce-motion='true'] .loading-overlay {
+  animation: none !important;
+}

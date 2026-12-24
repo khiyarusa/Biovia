@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useI18n } from '@/lib/i18n';
+import { AmbientLife } from '@/design/AmbientLife';
 import { Button, Panel, Slider, Tabs } from '@/design/components';
 import {
   childRisk,
@@ -59,7 +60,8 @@ export function GeneticsLab() {
   };
 
   return (
-    <section className="cell-explorer" data-testid="genetics-lab">
+    <section className="scene-v2 scene-genetics cell-explorer" data-testid="genetics-lab">
+      <AmbientLife scene="genetics" />
       <Tabs
         label={t('genetics.tabs')}
         value={tab}
