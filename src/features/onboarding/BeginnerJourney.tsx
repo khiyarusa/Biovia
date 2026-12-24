@@ -9,17 +9,19 @@ export function BeginnerJourney({
   step,
   onStep,
   onDismiss,
+  floating = false,
 }: {
   step: number;
   onStep: (next: number) => void;
   onDismiss: () => void;
+  floating?: boolean;
 }) {
   const { t, locale } = useI18n();
   const current = JOURNEY_STEPS[Math.min(step, JOURNEY_STEPS.length - 1)]!;
   const isLast = step >= JOURNEY_STEPS.length - 1;
   return (
     <section
-      className="panel journey-banner"
+      className={`panel journey-banner${floating ? ' journey-floating' : ''}`}
       data-testid="beginner-journey"
       data-step={current}
       aria-label={t('journey.title')}

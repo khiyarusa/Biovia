@@ -104,7 +104,12 @@ export function ExplorePage() {
   return (
     <div className="explore-page" data-testid="explore-page">
       {journeyStep !== null && (
-        <BeginnerJourney step={journeyStep} onStep={goJourney} onDismiss={finishJourney} />
+        <BeginnerJourney
+          step={journeyStep}
+          onStep={goJourney}
+          onDismiss={finishJourney}
+          floating={section === 'body'}
+        />
       )}
       <nav className="section-rail" aria-label={t('explore.sections')}>
         {NAV.map((item) => (
