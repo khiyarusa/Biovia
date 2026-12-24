@@ -19,7 +19,7 @@ import { GUIDED_TOURS } from '@/content/tours';
 import { loadSceneAsset } from '@/scene/assetPipeline';
 import { emitAppEvent } from '@/lib/events';
 
-export default function Explore3D() {
+export default function Explore3D({ initialPart = null }: { initialPart?: string | null } = {}) {
   const { t, locale } = useI18n();
   const settings = useSettings();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -142,6 +142,13 @@ export default function Explore3D() {
   useEffect(() => {
     engineRef.current?.setCalmMotion(settings.reduceMotion);
   }, [settings.reduceMotion]);
+
+  useEffect(() => {
+    if (!initialPart || loading) return;
+    setSelected(initialPart);
+    engineRef.current?.focusEntity(initialPart);
+    emitAppEvent({ type: 'select-part', target: initialPart });
+  }, [initialPart, loading]);
 
   useEffect(() => {
     const engine = engineRef.current;

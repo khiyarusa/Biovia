@@ -977,5 +977,20 @@
   "tissue.didYouKnow": "نکتهٔ بافت",
   "dna.legend": "راهنمای بازها",
   "dna.centralDogma": "DNA ← mRNA ← پروتئین",
-  "molecular.title": "عددها در این مقیاس"
+  "molecular.title": "عددها در این مقیاس",
+  "journey.title": "سفر نخست",
+  "journey.steps": "مرحله‌های سفر",
+  "journey.progress": "مرحلهٔ {current} از {total}",
+  "journey.name.body": "بدن",
+  "journey.name.heart": "قلب",
+  "journey.name.cell": "سلول",
+  "journey.name.dna": "DNA",
+  "journey.step.body": "با کل بدن شروع کن. برای گشتن بکش و سپس «بعدی» را بزن تا به قلب نزدیک شوی.",
+  "journey.step.heart": "این قلب است. خون را در بدن پمپ می‌کند. «بعدی» را بزن تا سلول‌هایی را ببینی که کار را انجام می‌دهند.",
+  "journey.step.cell": "سلول‌ها بلوک‌های سازندهٔ کوچک بدن‌اند. «بعدی» را بزن تا درون DNA را ببینی.",
+  "journey.step.dna": "DNA دستور ساخت پروتئین‌ها را نگه می‌دارد. به پایان سفر نخست رسیدی!",
+  "journey.next": "بعدی",
+  "journey.back": "قبلی",
+  "journey.done": "پایان سفر",
+  "journey.dismiss": "بستن سفر نخست"
 }

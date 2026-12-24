@@ -3,6 +3,7 @@ import { useI18n } from '@/lib/i18n';
 import { LoadingSkeleton } from '@/design/states/States';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { Button } from '@/design/components';
+import { BeginnerJourney, JOURNEY_STEPS } from '@/features/onboarding/BeginnerJourney';
 
 const Explore3D = lazy(() => import('@/scene/Explore3D'));
 const CellExplorer = lazy(() =>
@@ -74,12 +75,37 @@ const NAV: { id: ExploreSection; key: string }[] = [
 export function ExplorePage() {
   const { t } = useI18n();
   const [section, setSection] = useState<ExploreSection>(initialSection);
+  const [journeyStep, setJourneyStep] = useState<number | null>(() => {
+    if (typeof window === 'undefined') return 0;
+    return window.localStorage.getItem('biovia:beginner-journey') === 'done' ? null : 0;
+  });
   const go = (next: ExploreSection) => {
     setSection(next);
     window.history.replaceState(null, '', next === 'body' ? '#/explore' : `#/explore/${next}`);
   };
+  const finishJourney = () => {
+    try {
+      window.localStorage.setItem('biovia:beginner-journey', 'done');
+    } catch {
+      // ignore storage failures
+    }
+    setJourneyStep(null);
+  };
+  const goJourney = (next: number) => {
+    const clamped = Math.max(0, Math.min(JOURNEY_STEPS.length - 1, next));
+    setJourneyStep(clamped);
+    const step = JOURNEY_STEPS[clamped]!;
+    if (step === 'body' || step === 'heart') go('body');
+    else if (step === 'cell') go('cell');
+    else go('dna');
+  };
+  const journeyPart =
+    journeyStep !== null && JOURNEY_STEPS[journeyStep] === 'heart' ? 'heart' : null;
   return (
     <div className="explore-page" data-testid="explore-page">
+      {journeyStep !== null && (
+        <BeginnerJourney step={journeyStep} onStep={goJourney} onDismiss={finishJourney} />
+      )}
       <nav className="section-rail" aria-label={t('explore.sections')}>
         {NAV.map((item) => (
           <Button
@@ -105,7 +131,7 @@ export function ExplorePage() {
             fallbackBody={t('error.body')}
             retryLabel={t('error.retry')}
           >
-            <Explore3D />
+            <Explore3D initialPart={journeyPart} />
           </ErrorBoundary>
         ) : (
           <ErrorBoundary

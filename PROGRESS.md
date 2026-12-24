@@ -330,6 +330,7 @@ For whoever picks this up next, human or agent.
 | 57 | Biology depth I (body/organ/tissue) | done | `docs/stage-reports/stage-57.md`, `docs/screenshots/stage-57/`, `docs/perf/stage-57.json`, 221 unit pass, 18/18 atlas expert, 39 glossary terms, CI green on stage commit |
 | 58 | Biology depth II (cell/organelle/DNA) | done | `docs/stage-reports/stage-58.md`, `docs/screenshots/stage-58/`, `docs/perf/stage-58.json`, 223 unit pass, 6 molecular facts, 4 new misconceptions, 319 quiz, CI green on stage commit |
 | 59 | Biology depth III + honesty audit | done | `docs/stage-reports/stage-59.md`, `docs/honesty-audit-v2.md`, `docs/screenshots/stage-59/`, `docs/perf/stage-59.json`, 226 unit pass, 51 glossary terms, CI green on stage commit |
+| 60 | Beginner clarity & guided journey | done | `docs/stage-reports/stage-60.md`, `docs/screenshots/stage-60/`, `docs/perf/stage-60.json`, 226 unit + beginner E2E fa/en, CI green on stage commit |
 
 ## Evidence log
 
@@ -438,6 +439,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 57 | `docs/stage-reports/stage-57.md`, `docs/screenshots/stage-57/`, `docs/perf/stage-57.json` | SwiftShader + 4x CPU: high 0.8 / potato 7 fps; 18/18 atlas expert, 39 glossary terms | 13 atlas expert layers + 6 tissue glossary terms, bilingual/sourced; 221 unit pass |
 | 2026-12-24 | 58 | `docs/stage-reports/stage-58.md`, `docs/screenshots/stage-58/`, `docs/perf/stage-58.json` | SwiftShader + 4x CPU: high 0.8 / potato 8.4 fps; 6 molecular facts, 4 new misconceptions, 319 quiz | Molecular facts with ranged estimates, new misconception cards auto-flow to quiz, hidden scale panels; 223 unit pass |
 | 2026-12-24 | 59 | `docs/stage-reports/stage-59.md`, `docs/honesty-audit-v2.md`, `docs/screenshots/stage-59/`, `docs/perf/stage-59.json` | SwiftShader + 4x CPU: high 0.8 / potato 5.7 fps; 51 glossary, 319 quiz, 979 i18n keys | +12 area glossary terms, honesty audit table + guardrail tests; 226 unit pass |
+| 2026-12-24 | 60 | `docs/stage-reports/stage-60.md`, `docs/screenshots/stage-60/`, `docs/perf/stage-60.json` | SwiftShader + 4x CPU: high 1.0 / potato 10.1 fps; DCL 146/203 ms | Beginner journey overlay home→body→heart→cell→DNA, timed E2E fa+en, disclosure/state audit; 226 unit pass |
 
 ## Decision summary
 

@@ -1338,3 +1338,31 @@ button:hover:not([disabled]) {
 [data-reduce-motion='true'] .immune-signal {
   animation: none !important;
 }
+
+/* Stage 60 beginner journey banner: floating overlay so the canvas keeps >=75% */
+.explore-page {
+  position: relative;
+}
+.journey-banner {
+  position: absolute;
+  inset-block-start: 3.25rem;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  inline-size: min(34rem, calc(100% - 2rem));
+  max-block-size: 45vh;
+  overflow: auto;
+  border-color: var(--color-primary);
+  box-shadow: var(--elevation-2, 0 10px 30px rgba(0, 0, 0, 0.25));
+  animation: riseIn var(--motion-normal) var(--motion-ease) both;
+}
+[dir='rtl'] .journey-banner {
+  transform: translateX(50%);
+}
+.journey-badge {
+  animation: softPulse 3.2s var(--motion-ease) infinite;
+}
+[data-reduce-motion='true'] .journey-banner,
+[data-reduce-motion='true'] .journey-badge {
+  animation: none !important;
+}

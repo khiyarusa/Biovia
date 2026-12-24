@@ -574,6 +574,33 @@ try {
       { name: 'physiology-en', url: exploreUrl('physiology', 'en'), lang: 'en', theme: 'light' },
       { name: 'physiology-fa', url: exploreUrl('physiology', 'fa'), lang: 'fa', theme: 'dark' },
     ],
+    '60': [
+      {
+        name: 'journey-body-en',
+        url: exploreUrl('body', 'en'),
+        lang: 'en',
+        theme: 'dark',
+      },
+      {
+        name: 'journey-heart-fa',
+        url: exploreUrl('body', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+        act: async (p) => p.getByTestId('journey-next').click(),
+      },
+      {
+        name: 'journey-cell-en',
+        url: exploreUrl('cell', 'en'),
+        lang: 'en',
+        theme: 'light',
+      },
+      {
+        name: 'journey-dna-fa',
+        url: exploreUrl('dna', 'fa'),
+        lang: 'fa',
+        theme: 'dark',
+      },
+    ],
   };
   const defaultExtras: ShotSpec[] = [
     { name: 'cell-en', url: exploreUrl('cell', 'en'), lang: 'en', theme: 'light' },

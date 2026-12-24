@@ -977,5 +977,20 @@
   "tissue.didYouKnow": "Tissue fact",
   "dna.legend": "Base legend",
   "dna.centralDogma": "DNA → mRNA → protein",
-  "molecular.title": "Numbers at this scale"
+  "molecular.title": "Numbers at this scale",
+  "journey.title": "First journey",
+  "journey.steps": "Journey steps",
+  "journey.progress": "Step {current} of {total}",
+  "journey.name.body": "Body",
+  "journey.name.heart": "Heart",
+  "journey.name.cell": "Cell",
+  "journey.name.dna": "DNA",
+  "journey.step.body": "Start with the whole body. Drag to look around, then press Next to zoom to the heart.",
+  "journey.step.heart": "This is the heart. It pumps blood around the body. Press Next to see the cells that do the work.",
+  "journey.step.cell": "Cells are the tiny building blocks of the body. Press Next to look inside at DNA.",
+  "journey.step.dna": "DNA holds the instructions for building proteins. You reached the end of your first journey!",
+  "journey.next": "Next",
+  "journey.back": "Back",
+  "journey.done": "Finish journey",
+  "journey.dismiss": "Dismiss first journey"
 }
