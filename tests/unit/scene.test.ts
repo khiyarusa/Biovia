@@ -10,6 +10,8 @@ import {
 } from '@/scene/cameraRig';
 import { loadSceneAsset } from '@/scene/assetPipeline';
 import { detectCapabilities } from '@/scene/capabilities';
+import { buildBodyScene } from '@/scene/bodyModel';
+import { QUALITY_PRESETS } from '@/features/quality/quality';
 
 describe('camera rig', () => {
   it('clamps zoom radius inside limits', () => {
@@ -68,5 +70,33 @@ describe('capabilities detection', () => {
       getContext: () => ({ getExtension: () => lose }),
     } as unknown as HTMLCanvasElement;
     expect(detectCapabilities(() => fakeCanvas).webgl2).toBe(true);
+  });
+});
+
+describe('scene core disposal and instancing', () => {
+  it('disposes geometries/materials and clears the scene group', () => {
+    const body = buildBodyScene('potato');
+    expect(body.group.children.length).toBeGreaterThan(0);
+    expect(body.bloodCells.isInstancedMesh).toBe(true);
+    expect(body.bloodCells.count).toBeLessThanOrEqual(QUALITY_PRESETS.potato.maxInstances);
+    body.dispose();
+    expect(body.group.children.length).toBe(0);
+  });
+
+  it('repeated build/dispose journeys do not throw or leak group children', () => {
+    for (let i = 0; i < 3; i++) {
+      const body = buildBodyScene('low');
+      body.update(0.5, 'low');
+      body.dispose();
+      expect(body.group.children).toHaveLength(0);
+    }
+  });
+
+  it('potato draws no more instances than ultra and keeps DPR capped', () => {
+    expect(QUALITY_PRESETS.potato.maxParticles).toBeLessThan(QUALITY_PRESETS.ultra.maxParticles);
+    expect(QUALITY_PRESETS.potato.pixelRatioCap).toBeLessThanOrEqual(1);
+    expect(QUALITY_PRESETS.ultra.shadowMapSize).toBeGreaterThanOrEqual(
+      QUALITY_PRESETS.potato.shadowMapSize,
+    );
   });
 });

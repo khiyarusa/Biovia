@@ -126,6 +126,10 @@ async function measureScene(quality: string) {
   });
   const wallMs = Date.now() - start;
   await page.waitForTimeout(3200);
+  await page
+    .getByRole('button', { name: 'More', exact: true })
+    .click()
+    .catch(() => {});
   const fps = (await page.evaluate(`new Promise((resolve) => {
     let frames = 0;
     const start = performance.now();

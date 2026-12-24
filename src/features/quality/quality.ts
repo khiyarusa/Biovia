@@ -13,6 +13,12 @@ export interface QualitySettings {
   textureSize: number;
   labelDensity: number;
   targetFps: number;
+  dof: boolean;
+  grain: boolean;
+  envMap: boolean;
+  volumetric: boolean;
+  maxParticles: number;
+  shadowMapSize: number;
 }
 
 export const QUALITY_PRESETS: Record<QualityTier, QualitySettings> = {
@@ -28,6 +34,12 @@ export const QUALITY_PRESETS: Record<QualityTier, QualitySettings> = {
     textureSize: 2048,
     labelDensity: 1,
     targetFps: 60,
+    dof: true,
+    grain: true,
+    envMap: true,
+    volumetric: true,
+    maxParticles: 320,
+    shadowMapSize: 2048,
   },
   high: {
     tier: 'high',
@@ -41,6 +53,12 @@ export const QUALITY_PRESETS: Record<QualityTier, QualitySettings> = {
     textureSize: 1024,
     labelDensity: 0.9,
     targetFps: 60,
+    dof: true,
+    grain: true,
+    envMap: true,
+    volumetric: true,
+    maxParticles: 220,
+    shadowMapSize: 1024,
   },
   medium: {
     tier: 'medium',
@@ -54,6 +72,12 @@ export const QUALITY_PRESETS: Record<QualityTier, QualitySettings> = {
     textureSize: 512,
     labelDensity: 0.75,
     targetFps: 60,
+    dof: false,
+    grain: false,
+    envMap: true,
+    volumetric: false,
+    maxParticles: 120,
+    shadowMapSize: 512,
   },
   low: {
     tier: 'low',
@@ -67,6 +91,12 @@ export const QUALITY_PRESETS: Record<QualityTier, QualitySettings> = {
     textureSize: 256,
     labelDensity: 0.5,
     targetFps: 45,
+    dof: false,
+    grain: false,
+    envMap: false,
+    volumetric: false,
+    maxParticles: 60,
+    shadowMapSize: 256,
   },
   potato: {
     tier: 'potato',
@@ -80,6 +110,12 @@ export const QUALITY_PRESETS: Record<QualityTier, QualitySettings> = {
     textureSize: 128,
     labelDensity: 0.3,
     targetFps: 30,
+    dof: false,
+    grain: false,
+    envMap: false,
+    volumetric: false,
+    maxParticles: 30,
+    shadowMapSize: 128,
   },
 };
 

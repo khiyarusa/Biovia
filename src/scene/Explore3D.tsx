@@ -279,14 +279,6 @@ export default function Explore3D() {
             <span className="badge">
               {t('scale.label')} {t('honesty.illustrative')}
             </span>
-            <details data-testid="perf-diagnostics" style={{ fontSize: 'var(--text-small)' }}>
-              <summary>{t('perf.diagnostics')}</summary>
-              <p>
-                {t('perf.tris')}: {stats?.triangles ?? 0} · {t('perf.draws')}:{' '}
-                {stats?.drawCalls ?? 0} · FPS: {stats?.fps ?? 0} · {t('perf.tier')}:{' '}
-                {stats?.tier ?? tier}
-              </p>
-            </details>
             <Button
               variant="primary"
               onClick={() => setShowMore((v) => !v)}
@@ -297,6 +289,14 @@ export default function Explore3D() {
           </div>
           {showMore && (
             <Panel title={t('explore.moreControls')}>
+              <details data-testid="perf-diagnostics" style={{ fontSize: 'var(--text-small)' }}>
+                <summary>{t('perf.diagnostics')}</summary>
+                <p>
+                  {t('perf.tris')}: {stats?.triangles ?? 0} · {t('perf.draws')}:{' '}
+                  {stats?.drawCalls ?? 0} · FPS: {stats?.fps ?? 0} · {t('perf.tier')}:{' '}
+                  {stats?.tier ?? tier}
+                </p>
+              </details>
               <Slider
                 label={t('view.explode')}
                 value={Math.round(explode * 100)}

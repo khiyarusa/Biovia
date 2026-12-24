@@ -13,6 +13,7 @@ test('explore diagnostics expose scene stats inside budgets', async ({ page }) =
   });
   await page.goto('/#/explore/body');
   await page.waitForTimeout(1800);
+  await page.getByRole('button', { name: 'More', exact: true }).click();
   const diag = page.getByTestId('perf-diagnostics');
   await expect(diag).toBeVisible();
   const text = (await diag.textContent()) ?? '';

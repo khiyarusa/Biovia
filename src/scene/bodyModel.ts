@@ -95,8 +95,10 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
     mesh.rotation.z = spec.rotationZ ?? 0;
     mesh.userData.entityId = item.id;
     mesh.name = item.id;
+    mesh.frustumCulled = true;
     let lod: THREE.LOD | null = null;
     if (item.layer === 'organs' && qualityLevel >= 2) {
+      mesh.frustumCulled = true;
       const lodObj = new THREE.LOD();
       lodObj.addLevel(mesh, 0);
       const lowGeo = new THREE.SphereGeometry(1, 8, 6);
@@ -139,6 +141,7 @@ export function buildBodyScene(tier: QualityTier): BodySceneResult {
   const cellMat = new THREE.MeshStandardMaterial({ color: 0xd7263d, roughness: 0.4 });
   const bloodCells = new THREE.InstancedMesh(cellGeo, cellMat, maxCells);
   bloodCells.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  bloodCells.frustumCulled = false;
   group.add(bloodCells);
   disposables.push(cellGeo, cellMat);
 
