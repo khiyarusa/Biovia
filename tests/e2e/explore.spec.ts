@@ -63,7 +63,7 @@ test('explore canvas is keyboard focusable with an accessible name', async ({ pa
 test('system filter narrows the atlas and inspector shows sourced part detail', async ({
   page,
 }) => {
-  await seed(page);
+  await seed(page, 'potato');
   await page.goto('/#/explore');
   await page.getByRole('button', { name: 'Skeleton', exact: true }).click();
   await page.getByRole('button', { name: 'Skull', exact: true }).click();
