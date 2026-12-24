@@ -57,6 +57,7 @@ test('loading state shows progress and skeleton, never a lone spinner', async ({
   const gate = new Promise<void>((r) => {
     release = r;
   });
+  await page.route('**/sw.js', (route) => route.abort());
   await page.route('**/assets/body.glb', async (route) => {
     await gate;
     await route.continue();
