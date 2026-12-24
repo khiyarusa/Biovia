@@ -327,6 +327,7 @@ For whoever picks this up next, human or agent.
 | 54 | DNA/RNA/protein central dogma visuals | done | `docs/stage-reports/stage-54.md`, `docs/screenshots/stage-54/`, `docs/perf/stage-54.json`, 219 unit + guided DNA E2E, CI green on stage commit |
 | 55 | Microbes/plants/ecology/evolution graphics refresh | done | `docs/stage-reports/stage-55.md`, `docs/screenshots/stage-55/`, `docs/perf/stage-55.json`, 220 unit pass, CI green on stage commit |
 | 56 | Physiology labs visuals | done | `docs/stage-reports/stage-56.md`, `docs/screenshots/stage-56/`, `docs/perf/stage-56.json`, 220 unit + physiology reduced-motion E2E, CI green on stage commit |
+| 57 | Biology depth I (body/organ/tissue) | done | `docs/stage-reports/stage-57.md`, `docs/screenshots/stage-57/`, `docs/perf/stage-57.json`, 221 unit pass, 18/18 atlas expert, 39 glossary terms, CI green on stage commit |
 
 ## Evidence log
 
@@ -432,6 +433,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 54 | `docs/stage-reports/stage-54.md`, `docs/screenshots/stage-54/`, `docs/perf/stage-54.json` | SwiftShader + 4x CPU: body high 0.8 / potato 7.3 fps; DNA step screenshots en+fa | Helix shimmer/legend, transcription bubble, ribosome/tRNA animation, folding glow, central dogma E2E; 219 unit pass |
 | 2026-12-24 | 55 | `docs/stage-reports/stage-55.md`, `docs/screenshots/stage-55/`, `docs/perf/stage-55.json` | SwiftShader + 4x CPU: high 0.7 / potato 4.9 fps; ambient particles 27 high vs 9 potato | v2 fog/glow backdrops, tier ambient life, sunlight play, luminous tree nodes; before/after audit; 220 unit pass |
 | 2026-12-24 | 56 | `docs/stage-reports/stage-56.md`, `docs/screenshots/stage-56/`, `docs/perf/stage-56.json` | SwiftShader + 4x CPU: high 0.7 / potato 7 fps; physiology SVG/DOM visuals | Heart flow, neuron pulse, digestion journey, immune mini-scene, ambient life, reduced-motion E2E; 220 unit pass |
+| 2026-12-24 | 57 | `docs/stage-reports/stage-57.md`, `docs/screenshots/stage-57/`, `docs/perf/stage-57.json` | SwiftShader + 4x CPU: high 0.8 / potato 7 fps; 18/18 atlas expert, 39 glossary terms | 13 atlas expert layers + 6 tissue glossary terms, bilingual/sourced; 221 unit pass |
 
 ## Decision summary
 

@@ -37,3 +37,15 @@ describe('body atlas data', () => {
     expect(() => validateAtlas(bad)).toThrow();
   });
 });
+
+describe('atlas depth expansion', () => {
+  it('every atlas part has a sourced bilingual expert layer', () => {
+    for (const item of ATLAS_ITEMS) {
+      expect(item.expert, item.id).toBeDefined();
+      expect(item.expert!.en.length).toBeGreaterThan(25);
+      expect(item.expert!.fa.length).toBeGreaterThan(15);
+      expect(item.expert!.source.length).toBeGreaterThan(3);
+      expect(['Verified fact', 'Simplification', 'Estimate']).toContain(item.expert!.label);
+    }
+  });
+});

@@ -60,6 +60,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       source: SOURCE_ANATOMY,
     },
     funFact: { en: 'Skin is the body’s largest organ.', fa: 'پوست بزرگ‌ترین اندام بدن است.' },
+    expert: {
+      en: 'The skin has an outer epidermis and a thicker dermis containing blood vessels, nerves and glands. It helps control temperature and makes vitamin D with sunlight.',
+      fa: 'پوست یک لایهٔ بیرونی به نام اپیدرم و لایهٔ ضخیم\u200cتر درم دارد که رگ\u200cها، اعصاب و غده\u200cها را در خود جای داده است. پوست به تنظیم دما کمک می\u200cکند و با نور خورشید ویتامین D می\u200cسازد.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
+    },
     related: ['heart', 'skull'],
     difficulty: 'beginner',
     size: { min: 1.5, max: 2.0, unit: 'm²', label: 'Estimate' },
@@ -79,6 +85,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'The lower jaw is the only skull bone that moves a lot.',
       fa: 'آروارهٔ پایین تنها استخوان جمجمه است که زیاد حرکت می‌کند.',
+    },
+    expert: {
+      en: 'The skull includes the cranium that surrounds the brain and the facial bones, including the movable lower jaw (mandible).',
+      fa: 'جمجمه شامل کاسهٔ سر است که مغز را در بر می\u200cگیرد و استخوان\u200cهای صورت، از جمله آروارهٔ پایین متحرک (مندبول).',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
     },
     related: ['brain', 'spine'],
     difficulty: 'beginner',
@@ -105,6 +117,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       en: 'The spine is made of many small bones called vertebrae.',
       fa: 'ستون مهره‌ها از استخوان‌های کوچک بسیاری به نام مهره ساخته شده است.',
     },
+    expert: {
+      en: 'The spine is a column of vertebrae separated by discs. Its curves help balance the body, and the canal through the vertebrae protects the spinal cord.',
+      fa: 'ستون مهره\u200cها ستونی از مهره\u200cها است که با دیسک\u200cها از هم جدا شده\u200cاند. خمیدگی\u200cهای آن به تعادل بدن کمک می\u200cکند و کانال میان مهره\u200cها از نخاع محافظت می\u200cکند.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
+    },
     related: ['skull', 'brain'],
     difficulty: 'beginner',
     scene: {
@@ -129,6 +147,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'Ribs move a little as you breathe.',
       fa: 'دنده‌ها هنگام تنفس کمی حرکت می‌کنند.',
+    },
+    expert: {
+      en: 'Ribs connect at the back to the thoracic vertebrae and in front mostly to the sternum by cartilage. They protect the heart and lungs and lift during breathing.',
+      fa: 'دنده\u200cها در پشت به مهره\u200cهای سینه\u200cای و در جلو بیشتر با غضروف به جناغ می\u200cچسبند. از قلب و شش\u200cها محافظت می\u200cکنند و هنگام تنفس بالا می\u200cروند.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
     },
     related: ['heart', 'lungs'],
     difficulty: 'beginner',
@@ -155,6 +179,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       en: 'The pelvis is a ring of bones, not one bone.',
       fa: 'لگن یک حلقه از استخوان‌هاست، نه یک استخوان.',
     },
+    expert: {
+      en: 'The pelvis is a ring of bones linking the spine to the legs. It supports the lower trunk and protects organs such as the bladder.',
+      fa: 'لگن حلقه\u200cای از استخوان\u200cها است که ستون مهره\u200cها را به پاها وصل می\u200cکند. تنهٔ پایینی را نگه می\u200cدارد و از اندام\u200cهایی مانند مثانه محافظت می\u200cکند.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
+    },
     related: ['spine', 'femur', 'kidneys'],
     difficulty: 'beginner',
     scene: { geometry: 'box', position: [0, 0.72, 0], scale: [0.42, 0.16, 0.26], color: 0xddd6c2 },
@@ -174,6 +204,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'The femur is the longest bone in a typical adult body.',
       fa: 'استخوان ران بلندترین استخوان بدن بزرگسال است.',
+    },
+    expert: {
+      en: 'The femur is the thigh bone and the longest bone in the body. Its head fits into the hip socket and its lower end meets the tibia at the knee.',
+      fa: 'استخوان ران بلندترین استخوان بدن است. سر آن در حفرهٔ لگن می\u200cنشیند و انتهای پایینی\u200cاش در زانو به درشت\u200cنی می\u200cرسد.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
     },
     related: ['pelvis'],
     difficulty: 'beginner',
@@ -199,6 +235,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'Muscles pull on it to bend and straighten the elbow.',
       fa: 'ماهیچه‌ها آن را می‌کشند تا آرنج خم و راست شود.',
+    },
+    expert: {
+      en: 'The humerus is the upper arm bone. It joins the shoulder blade at the shoulder and the radius and ulna at the elbow.',
+      fa: 'استخوان بازو استخوان بالای بازو است. در شانه به کتف و در آرنج به زند زبرین و زیرین وصل می\u200cشود.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
     },
     related: ['biceps'],
     difficulty: 'school',
@@ -226,6 +268,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       en: 'These are the large fan-shaped muscles of the chest.',
       fa: 'این‌ها ماهیچه‌های بزرگ بادبزنی‌شکل سینه هستند.',
     },
+    expert: {
+      en: 'The pectoralis major is a broad chest muscle that moves the upper arm at the shoulder, for example when pushing or lifting the arm forward.',
+      fa: 'ماهیچهٔ سینه\u200cای بزرگ ماهیچه\u200cای پهن در سینه است که بازو را در مفصل شانه حرکت می\u200cدهد؛ مثلاً هنگام هل دادن یا بالا بردن بازو به جلو.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
+    },
     related: ['humerus'],
     difficulty: 'beginner',
     scene: {
@@ -250,6 +298,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'Its name means “two heads” because it attaches at two places.',
       fa: 'نامش یعنی «دو سر» چون در دو نقطه می‌چسبد.',
+    },
+    expert: {
+      en: 'The biceps brachii spans the shoulder and elbow. It bends the elbow and also helps rotate the forearm palm-up.',
+      fa: 'ماهیچهٔ دوسر بازو از شانه تا آرنج کشیده شده است. آرنج را خم می\u200cکند و به چرخش ساعد به\u200cسمت کف دست رو به بالا کمک می\u200cکند.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
     },
     related: ['humerus'],
     difficulty: 'beginner',
@@ -277,6 +331,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       en: 'They help hold the abdominal organs in place.',
       fa: 'به نگه‌داشتن اندام‌های شکم در جای خود کمک می‌کنند.',
     },
+    expert: {
+      en: 'The abdominal wall muscles support the trunk, bend it forward and help raise pressure inside the abdomen during breathing out and coughing.',
+      fa: 'ماهیچه\u200cهای دیوارهٔ شکم تنه را نگه می\u200cدارند، آن را به جلو خم می\u200cکنند و هنگام بازدم و سرفه به بالا بردن فشار درون شکم کمک می\u200cکنند.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
+    },
     related: ['stomach', 'intestines'],
     difficulty: 'beginner',
     scene: {
@@ -301,6 +361,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'This group has four parts, which is what “quadriceps” means.',
       fa: 'این گروه چهار بخش دارد و معنی «کوادریسپس» همین است.',
+    },
+    expert: {
+      en: 'The quadriceps is a group of four thigh muscles at the front. They straighten the knee and help stabilize the knee joint.',
+      fa: 'ماهیچهٔ چهارسر گروهی از چهار ماهیچهٔ جلوی ران است. زانو را صاف می\u200cکنند و به پایداری مفصل زانو کمک می\u200cکنند.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
     },
     related: ['femur'],
     difficulty: 'school',
@@ -485,6 +551,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
       en: 'Its lining makes a new layer of mucus to protect itself from acid.',
       fa: 'دیوارهٔ آن لایهٔ تازه‌ای از مخاط می‌سازد تا از خود در برابر اسید محافظت کند.',
     },
+    expert: {
+      en: 'The stomach is a muscular sac with an acidic lining. Its walls churn food into chyme and its lining renews itself to resist acid.',
+      fa: 'معده کیسه\u200cای ماهیچه\u200cای با پوشش اسیدی است. دیوارهٔ آن غذا را به کیموس تبدیل می\u200cکند و پوشش آن برای مقاومت در برابر اسید بازسازی می\u200cشود.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
+    },
     related: ['liver', 'intestines'],
     difficulty: 'beginner',
     scene: {
@@ -509,6 +581,12 @@ export const ATLAS_ITEMS: AtlasItem[] = [
     funFact: {
       en: 'The small intestine is long and folded so more nutrients can be absorbed.',
       fa: 'رودهٔ باریک بلند و چین‌خورده است تا مواد مغذی بیشتری جذب شود.',
+    },
+    expert: {
+      en: 'The small intestine absorbs most nutrients through folds and villi; the large intestine absorbs water and salts and forms stool.',
+      fa: 'رودهٔ باریک بیشتر مواد مغذی را از طریق چین\u200cها و پرزها جذب می\u200cکند؛ رودهٔ بزرگ آب و نمک\u200cها را جذب و مدفوع را شکل می\u200cدهد.',
+      label: 'Verified fact',
+      source: SOURCE_ANATOMY,
     },
     related: ['stomach', 'liver'],
     difficulty: 'beginner',

@@ -464,4 +464,88 @@ export const GLOSSARY: GlossaryTerm[] = [
     source: BIO,
     label: 'Simplification',
   },
+  {
+    id: 'tissue',
+    term: { en: 'Tissue', fa: 'بافت' },
+    definition: {
+      en: 'A group of similar cells working together on a shared job.',
+      fa: 'گروهی از سلول‌های مشابه که با هم کاری مشترک انجام می‌دهند.',
+    },
+    example: {
+      en: 'Muscle tissue contracts to move the body.',
+      fa: 'بافت ماهیچه‌ای منقبض می‌شود تا بدن حرکت کند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'epithelium',
+    term: { en: 'Epithelium', fa: 'بافت پوششی' },
+    definition: {
+      en: 'A tightly packed sheet of cells that covers surfaces and lines cavities.',
+      fa: 'لایه‌ای از سلول‌های نزدیک به هم که سطح‌ها را می‌پوشاند و حفره‌ها را مفروش می‌کند.',
+    },
+    example: {
+      en: 'The skin surface is covered by epithelium.',
+      fa: 'سطح پوست با بافت پوششی پوشیده شده است.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'muscle-tissue',
+    term: { en: 'Muscle tissue', fa: 'بافت ماهیچه‌ای' },
+    definition: {
+      en: 'Tissue made of contractile fibers that shorten to produce force.',
+      fa: 'بافتی از فیبرهای انقباضی که برای تولید نیرو کوتاه می‌شوند.',
+    },
+    example: {
+      en: 'Skeletal muscle tissue moves bones at joints.',
+      fa: 'بافت ماهیچه‌ای اسکلتی استخوان‌ها را در مفصل‌ها حرکت می‌دهد.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'nerve-tissue',
+    term: { en: 'Nerve tissue', fa: 'بافت عصبی' },
+    definition: {
+      en: 'Tissue of neurons and supporting cells that carries electrical signals.',
+      fa: 'بافتی از نورون‌ها و سلول‌های پشتیبان که پیام‌های الکتریکی را می‌برد.',
+    },
+    example: {
+      en: 'Nerve tissue in the brain processes signals from the senses.',
+      fa: 'بافت عصبی مغز پیام‌های حس‌ها را پردازش می‌کند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'blood-tissue',
+    term: { en: 'Blood tissue', fa: 'بافت خون' },
+    definition: {
+      en: 'A liquid tissue of cells and plasma that transports substances around the body.',
+      fa: 'بافتی مایع از سلول‌ها و پلاسما که مواد را در بدن جابه‌جا می‌کند.',
+    },
+    example: {
+      en: 'Red blood cells in blood tissue carry oxygen.',
+      fa: 'گلبول‌های قرمز در بافت خون اکسیژن می‌برند.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
+  {
+    id: 'bone-tissue',
+    term: { en: 'Bone tissue', fa: 'بافت استخوان' },
+    definition: {
+      en: 'Hard living tissue with a mineral matrix and remodelling cells.',
+      fa: 'بافت زندهٔ سختی با زمینهٔ معدنی و سلول‌هایی که آن را بازسازی می‌کنند.',
+    },
+    example: {
+      en: 'Spongy bone tissue forms a lattice of trabeculae.',
+      fa: 'بافت استخوان اسفنجی شبکه‌ای از ترابکول‌ها می‌سازد.',
+    },
+    source: ANA,
+    label: 'Verified fact',
+  },
 ];
