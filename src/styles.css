@@ -736,3 +736,147 @@ select {
     padding: var(--space-4);
   }
 }
+
+/* Stage 43: motion system (transform/opacity-first, reduced-motion safe) */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes softPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--color-glow);
+  }
+  50% {
+    box-shadow: 0 0 0 0.5rem transparent;
+  }
+}
+@keyframes progressSlide {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 2rem 0;
+  }
+}
+.choice-card {
+  animation: riseIn var(--motion-slow) var(--motion-ease) both;
+  transition:
+    transform var(--motion-normal) var(--motion-spring),
+    box-shadow var(--motion-normal) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease);
+}
+.choice-card:nth-child(2) {
+  animation-delay: 60ms;
+}
+.choice-card:nth-child(3) {
+  animation-delay: 120ms;
+}
+.choice-card:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+.choice-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+.choice-icon {
+  transition: transform var(--motion-normal) var(--motion-spring);
+  display: inline-block;
+}
+.choice-card:hover .choice-icon {
+  transform: scale(1.15) rotate(-4deg);
+}
+.panel {
+  animation: riseIn var(--motion-normal) var(--motion-ease) both;
+}
+.hero-canvas > .panel,
+.floating-controls {
+  animation: riseIn var(--motion-normal) var(--motion-ease) both;
+}
+.scene-canvas {
+  animation: fadeIn var(--motion-slow) var(--motion-ease) both;
+}
+.badge {
+  transition:
+    transform var(--motion-fast) var(--motion-ease),
+    background var(--motion-fast) var(--motion-ease);
+}
+.btn-primary:not([disabled]) {
+  animation: softPulse 3.6s var(--motion-ease) infinite;
+}
+.progress-fill {
+  background: repeating-linear-gradient(
+    120deg,
+    var(--color-primary),
+    var(--color-primary) 0.55rem,
+    color-mix(in srgb, var(--color-primary) 70%, var(--color-accent)) 0.55rem,
+    color-mix(in srgb, var(--color-primary) 70%, var(--color-accent)) 1.1rem
+  );
+  background-size: 2rem 100%;
+  animation: progressSlide 1.1s linear infinite;
+  transition: inline-size var(--motion-normal) var(--motion-ease);
+}
+.skeleton-row {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2) 20%,
+    var(--color-surface) 40%,
+    var(--color-surface-2) 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.tab,
+.field,
+input,
+select,
+a {
+  transition:
+    background var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease),
+    border-color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
+}
+.tab:hover,
+button:hover:not([disabled]) {
+  transform: translateY(-1px);
+}
+.dialog {
+  animation: riseIn var(--motion-normal) var(--motion-ease) both;
+}
+.dialog-backdrop {
+  animation: fadeIn var(--motion-fast) var(--motion-ease) both;
+}
+.toast {
+  animation: riseIn var(--motion-normal) var(--motion-ease) both;
+}
+[data-reduce-motion='true'] .panel,
+[data-reduce-motion='true'] .choice-card,
+[data-reduce-motion='true'] .btn,
+[data-reduce-motion='true'] .scene-canvas,
+[data-reduce-motion='true'] .dialog,
+[data-reduce-motion='true'] .toast {
+  animation: none !important;
+  transform: none !important;
+}

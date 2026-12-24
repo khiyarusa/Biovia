@@ -312,6 +312,7 @@ For whoever picks this up next, human or agent.
 | 40 | v2 truth audit, baseline, budgets & harness | done | `docs/stage-reports/stage-40.md`, `docs/v2-audit-v1.md`, `docs/budgets-v2.md`, `docs/screenshots/stage-40/`, `docs/perf/stage-40.json`, 188 unit pass, CI green on stage commit |
 | 41 | Design system 2.0 tokens/components | done | `docs/stage-reports/stage-41.md`, `docs/screenshots/stage-41/`, `docs/perf/stage-41.json`, 191 unit pass, CI green on stage commit |
 | 42 | Spacious shell redesign | done | `docs/stage-reports/stage-42.md`, `docs/screenshots/stage-42/`, `docs/perf/stage-42.json`, 191 unit + 3 layout E2E pass, CI green on stage commit |
+| 43 | Animated UI system | done | `docs/stage-reports/stage-43.md`, `docs/screenshots/stage-43/`, `docs/perf/stage-43.json`, 191 unit + 3 motion E2E pass, CI green on stage commit |
 
 ## Evidence log
 
@@ -403,6 +404,7 @@ Append one row per completed stage; never rewrite history.
 | 2026-12-24 | 40 | `docs/stage-reports/stage-40.md`, `docs/v2-audit-v1.md`, `docs/budgets-v2.md`, `docs/screenshots/stage-40/`, `docs/perf/stage-40.json` | SwiftShader + 4x CPU: high 1.8 fps / potato 3.3 fps; entry JS 111.3 KB gzip | Audit, per-tier budget table, generic v2 harness + CI artifact job; 188 unit tests pass |
 | 2026-12-24 | 41 | `docs/stage-reports/stage-41.md`, `docs/screenshots/stage-41/`, `docs/perf/stage-41.json` | SwiftShader + 4x CPU: high 1.7 / potato 2.9 fps; entry JS 111.4 KB gzip | Design tokens 2.0 typed+CSS, rebuilt components, contrast+token parity tests; 191 unit tests pass |
 | 2026-12-24 | 42 | `docs/stage-reports/stage-42.md`, `docs/screenshots/stage-42/`, `docs/perf/stage-42.json` | SwiftShader + 4x CPU; canvas ≥75% viewport desktop+mobile | Canvas-dominant shell, collapsible floating controls, animated home hero; 191 unit + 3 layout E2E pass |
+| 2026-12-24 | 43 | `docs/stage-reports/stage-43.md`, `docs/screenshots/stage-43/`, `docs/perf/stage-43.json` | SwiftShader + 4x CPU: high 1.5 / potato 2.7 fps; CSS 4.8 KB gzip | Motion system, lively loading, reduced-motion E2E; 191 unit + 3 motion E2E pass |
 
 ## Decision summary
 
